@@ -58,6 +58,7 @@
       const body = (s) => labelIcons(esc(s));
       let m;
       if ((m = ln.match(/^([①-⑳])\s*/))) h += `<div class="row"><span class="n">${m[1]}</span><span class="t">${body(ln.slice(m[0].length))}</span></div>`;
+      else if (/^[・•]/.test(ln)) h += `<div class="row bul"><span class="n">・</span><span class="t">${body(ln.replace(/^[・•]\s*/, ""))}</span></div>`;
       else if ((m = ln.match(/^(\d{1,2})[.．）)]\s*/))) h += `<div class="row"><span class="n">${m[1]}.</span><span class="t">${body(ln.slice(m[0].length))}</span></div>`;
       else if (/^[＊*]/.test(ln)) h += `<div class="ast">${body(ln.replace(/^[＊*]\s*/, "＊ "))}</div>`;
       else if (/^【マニュアル外/.test(ln)) { const rest = ln.replace(/^【[^】]*】\s*/, ""); if (rest) h += `<p>${body(rest)}</p>`; }
@@ -172,6 +173,12 @@
   // ---------- AI answer ----------
   function aiCard(res, q) {
     const c = el("div", "card");
+    if (res.ask) {
+      const opts = (res.next || []).slice(0, 4);
+      c.innerHTML = `<p class="ask-h">確認させてください</p><div class="ans">${aiHTML(res.answer)}</div>` +
+        (opts.length ? `<div class="chips ask-opts">${opts.map((t) => `<button class="chip" type="button" data-q="${esc(t)}">${esc(t)}</button>`).join("")}</div><p class="note-ai">あてはまるものを押すか、入力してください。</p>` : "");
+      return c;
+    }
     let h = (res.general ? `<p class="gen-note">マニュアル外の一般的な手順です。機種やOSによって画面が違うことがあります。</p>` : "") +
       `<div class="ans">${aiHTML(res.answer)}</div>`;
     let refs = (res.refs || []).filter((id) => SEC[id]);
@@ -436,7 +443,7 @@
   window.yuiDebug = { search: (q) => search(q).map((r) => [r.s.id, r.s.title, Math.round(r.sc * 10) / 10]) };
 
   // ---------- start ----------
-  fetch("kb.json?v=8").then((r) => r.json()).then((kb) => {
+  fetch("kb.json?v=9").then((r) => r.json()).then((kb) => {
     KB = kb;
     ORDER = kb.secs.map((s) => s.id);
     for (const s of kb.secs) SEC[s.id] = s;
