@@ -443,10 +443,10 @@
   window.yuiDebug = { search: (q) => search(q).map((r) => [r.s.id, r.s.title, Math.round(r.sc * 10) / 10]) };
 
   // ---------- start ----------
-  fetch("kb.json?v=9").then((r) => r.json()).then((kb) => {
+  fetch("kb.json?v=10").then((r) => r.json()).then((kb) => {
     KB = kb;
     ORDER = kb.secs.map((s) => s.id);
-    for (const s of kb.secs) SEC[s.id] = s;
+    for (const s of kb.secs) { s.figs = s.figs || []; s.paras = s.paras || []; SEC[s.id] = s; }
     for (const [id, ic] of Object.entries(kb.icons)) if (ic.label && !ICON_BY_LABEL[ic.label]) ICON_BY_LABEL[ic.label] = id;
     renderTOC();
     welcome();
