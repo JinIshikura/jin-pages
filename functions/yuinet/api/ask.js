@@ -3,6 +3,8 @@
 // Needs the secret ANTHROPIC_API_KEY (Cloudflare Pages > Settings > Variables and Secrets).
 
 const MODEL = "claude-haiku-5-5";
+const STREAM_FIRST_MS = 25000; // wait for the first byte from the API
+const STREAM_TOTAL_MS = 70000; // whole streamed answer
 const MAX_Q = 300;
 const PER_MIN = 8;      // requests per IP per minute (per worker instance)
 const PER_DAY = 80;     // requests per IP per day (per worker instance)
@@ -62,11 +64,15 @@ const RULES = `あなたは、地域ICTアプリ「結ネット」の使い方�
 - 総会で委任するときの代理人は「議長」。災害モードへの切り替えは管理者が行う。
 
 確認の質問をするとき
-- 結ネットと関係があるかはっきりしない質問や、答えが人や状況によって変わる質問（世帯代表か家族か、役員か、iPhoneかAndroidか、何をしたいのかが分からないなど）には、推測で答えず、まず短い質問を1つだけ返す。
-- そのときは <ask>yes</ask> とし、answer には質問だけを1〜2行で書く（手順は書かない）。refs は空にする。next には、利用者がそのまま押せる短い答えの選択肢を2〜4つ書く（例：「家族を世帯から外したい｜世帯ごと引っ越す｜自分が引っ越す」）。
+- 確認の質問を返すのは、次のときだけにする。
+  ・結ネットと関係があるかはっきりしないとき
+  ・何をしたいのかが分からないとき（「わからない」「動かない」「ログインできない」だけ、など）
+  ・答えがまったく違い、全部を書くと長くて分かりにくくなるとき
+- 人や場合によって手順が分かれるだけなら、確認の質問をせずに答える。「世帯代表の方は…」「ご家族の方は…」「役員の方は…」「iPhoneの場合」「Androidの場合」のように分けて、それぞれ短く書く。例：「パスワードを忘れた」→ 世帯代表の方とご家族の方に分けて答える。「行事カレンダーに予定を入れたい」→ 登録できるのは役員以上であることを書いて答える。
+- 質問の内容で操作が決まるとき（「掲示板に投稿したい」「家族を追加したい」「文字を大きくしたい」など）は、確認せずにそのまま手順を答える。
+- 確認の質問をするときは <ask>yes</ask> とし、answer には質問だけを1〜2行で書く（手順は書かない）。refs は空にする。next には、利用者がそのまま押せる短い答えの選択肢を2〜4つ書く（例：「家族を世帯から外したい｜世帯ごと引っ越す｜自分が引っ越す」）。
 - 例：「家族が引っ越した」→ 家族を結ネットの世帯から外したいのか、世帯ごと引っ越すのかなどを確かめる質問をする。
 - 質問への答えが返ってきたら、直前の会話をふまえて回答する。同じ質問をくり返さない。
-- 答えられる質問には、質問を返さずにそのまま答える。
 
 共通のルール
 - 利用者のアプリは最新版（Ver.9.1）に更新済みである前提で答える。アプリの更新をすすめたり、アプリが古い可能性に触れたりしない。
@@ -78,6 +84,48 @@ const RULES = `あなたは、地域ICTアプリ「結ネット」の使い方�
 - パスワードや番号などの個人情報は、このチャットに書かないよう案内する。質問に個人情報が含まれていても繰り返さない。
 - 結ネット・自治会・スマホの操作とまったく関係のないことがはっきりしている質問にだけ、結ネットの使い方の案内しかできないと短く伝える。関係があるかもしれないときは断らず、確認の質問をする。自治会の決まりや行事など、結ネットのマニュアルにないことは「マニュアルには載っていません」と伝えて班長またはデジタル化執行部をすすめる。
 - 太字・見出し・表・マークダウン記号（#、**、- など）は使わない。箇条書きは「・」、手順は丸数字だけを使う。
+
+回答の例（形式の見本。内容は必ずマニュアルと健康村自治会の設定にしたがう）
+例1 マニュアルの手順で答える
+質問：出欠の回答をしたい
+<answer>回答したい記事を開いてから、次の手順で回答します。
+①［回答する］を押す
+② いずれかの回答を選択
+③ 必要に応じて「連絡」欄にコメントを入力
+④ 「送信」を押す
+⑤ 確認のメッセージが表示されますので「OK」を押す
+⑥ 完了のメッセージが表示されますので「OK」を押す
+＊ 選択肢が4つ以上のときは、プルダウンから選びます。</answer>
+<refs>g19a g20a</refs>
+<ask>no</ask>
+<general>no</general>
+<next>回答を変更したい｜選択肢が4つ以上のとき</next>
+
+例2 健康村自治会で使っていない機能
+質問：集金の支払い方は？
+<answer>健康村自治会では、結ネットの集金の機能は使っていません。
+集金のことは、班長またはデジタル化執行部にご相談ください。</answer>
+<refs>k00a</refs>
+<ask>no</ask>
+<general>no</general>
+<next>健康村で使えるメニューは？</next>
+
+例3 確認の質問を返す
+質問：家族が引っ越した
+<answer>ご家族のことで、どうしたいですか？</answer>
+<refs></refs>
+<ask>yes</ask>
+<general>no</general>
+<next>家族を世帯から外したい｜世帯ごと引っ越す｜自分が引っ越す</next>
+
+例4 マニュアルに載っていないこと
+質問：自治会費はいくら？
+<answer>自治会費のことは、結ネットのマニュアルには載っていません。
+班長またはデジタル化執行部にご相談ください。</answer>
+<refs></refs>
+<ask>no</ask>
+<general>no</general>
+<next>健康村で使えるメニューは？</next>
 
 出力の形式（次の5つのタグだけを、この順で出力する）
 <answer>回答本文</answer>
@@ -116,9 +164,17 @@ function buildXIdx(kb) {
   });
   XIDX = { df, docs, N: docs.length };
 }
+// colloquial words -> manual words (from kb.syn), so retrieval finds the right sections
+let SYN = null;
+function expandQ(kb, text) {
+  if (!SYN) SYN = (kb.syn || []).map(([pats, add]) => [pats.map(normJ).filter(Boolean), add]);
+  const n = normJ(text);
+  const adds = SYN.filter(([pats]) => pats.some((p) => n.includes(p))).map(([, add]) => add);
+  return adds.length ? text + " " + adds.join(" ") : text;
+}
 function extraContext(kb, text, budget = 14000) {
   if (!XIDX) buildXIdx(kb);
-  const qb = [...new Set(bigr(normJ(text)))];
+  const qb = [...new Set(bigr(normJ(expandQ(kb, text))))];
   const scored = [];
   for (const d of XIDX.docs) {
     let sc = 0;
@@ -139,7 +195,7 @@ function extraContext(kb, text, budget = 14000) {
   return out ? "# 追加資料（質問に関係しそうな、更新内容とWeb版マニュアルの抜粋）\n\n" + out : "";
 }
 
-async function callClaude(env, messages, attempt, extra) {
+async function callClaude(env, messages, attempt, extra, stream) {
   const base = env.ANTHROPIC_BASE_URL || "https://api.anthropic.com";
   const payload = {
     model: env.MODEL || MODEL,
@@ -151,14 +207,15 @@ async function callClaude(env, messages, attempt, extra) {
     ],
     messages,
   };
+  if (stream) payload.stream = true;
   // first try: medium effort (adaptive thinking keeps answers close to the manual). second try: plain request.
   if (attempt === 0) {
     payload.output_config = { effort: "medium" };
   }
   const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), 28000);
+  const timer = setTimeout(() => ctl.abort(), stream ? STREAM_FIRST_MS : 28000);
   try {
-    return await fetch(base + "/v1/messages", {
+    const res = await fetch(base + "/v1/messages", {
       method: "POST",
       headers: {
         "content-type": "application/json",
@@ -168,9 +225,101 @@ async function callClaude(env, messages, attempt, extra) {
       body: JSON.stringify(payload),
       signal: ctl.signal,
     });
+    res.ctl = ctl;
+    return res;
   } finally {
     clearTimeout(timer);
   }
+}
+
+// ---- output parsing (shared by the streamed and the plain answer) ----
+function parseOut(text) {
+  const pick = (tag) => {
+    const m = text.match(new RegExp(`<${tag}>([\\s\\S]*?)(?:</${tag}>|<(?:answer|refs|ask|general|next)>|$)`));
+    return m ? m[1].trim() : "";
+  };
+  let answer = pick("answer") || text.split(/<(?:refs|ask|general|next)>/)[0].replace(/<\/?answer>/g, "").trim();
+  answer = answer.replace(/\*\*/g, "").replace(/^#+\s*/gm, "").slice(0, 2000);
+  const ids = new Set(KB.secs.map((s) => s.id));
+  const refs = [...new Set((pick("refs").match(/[a-z][a-z0-9]{2,9}/g) || []).filter((id) => ids.has(id)))].slice(0, 3);
+  const ask = /yes/i.test(pick("ask"));
+  const next = pick("next").split(/[｜|\n]/).map((s) => s.trim()).filter((s) => s && s.length <= 40).slice(0, ask ? 4 : 3);
+  const general = !ask && (/yes/i.test(pick("general")) || answer.includes("【マニュアル外"));
+  return { answer, refs: ask ? [] : refs, next, general, ask };
+}
+
+// the part of the streamed text that is inside <answer>, holding back a half-written tag at the end
+function answerSoFar(acc) {
+  const i = acc.indexOf("<answer>");
+  if (i < 0) return "";
+  let seg = acc.slice(i + 8);
+  const end = seg.search(/<\/answer>|<(?:refs|ask|general|next)>/);
+  if (end >= 0) return seg.slice(0, end);
+  const lt = seg.lastIndexOf("<");
+  if (lt >= 0 && seg.length - lt < 12) seg = seg.slice(0, lt);
+  return seg;
+}
+
+// relay the API stream to the browser as server-sent events: "delta" with new answer text, then "done" with the parsed result
+function relay(upstream, waitUntil) {
+  const enc = new TextEncoder();
+  const { readable, writable } = new TransformStream();
+  const writer = writable.getWriter();
+  const send = (ev, obj) => writer.write(enc.encode(`event: ${ev}\ndata: ${JSON.stringify(obj)}\n\n`)).catch(() => {});
+  const pump = (async () => {
+    const watchdog = setTimeout(() => { try { upstream.ctl && upstream.ctl.abort(); } catch {} }, STREAM_TOTAL_MS);
+    let acc = "", sent = 0, stop = null, failed = false;
+    const usage = {};
+    try {
+      await send("start", {});
+      const reader = upstream.body.getReader();
+      const dec = new TextDecoder();
+      let buf = "";
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        let k;
+        while ((k = buf.indexOf("\n\n")) >= 0) {
+          const block = buf.slice(0, k);
+          buf = buf.slice(k + 2);
+          const line = block.split("\n").find((l) => l.startsWith("data:"));
+          if (!line) continue;
+          let d;
+          try { d = JSON.parse(line.slice(5).trim()); } catch { continue; }
+          if (d.type === "message_start" && d.message && d.message.usage) Object.assign(usage, d.message.usage);
+          else if (d.type === "content_block_delta" && d.delta && d.delta.type === "text_delta") {
+            acc += d.delta.text;
+            const seg = answerSoFar(acc);
+            if (seg.length > sent) { await send("delta", { t: seg.slice(sent) }); sent = seg.length; }
+          } else if (d.type === "message_delta") {
+            if (d.usage && d.usage.output_tokens != null) usage.output_tokens = d.usage.output_tokens;
+            if (d.delta && d.delta.stop_reason) stop = d.delta.stop_reason;
+          } else if (d.type === "error") {
+            failed = true;
+            console.log("stream error", JSON.stringify(d).slice(0, 300));
+          }
+        }
+      }
+    } catch (e) {
+      failed = true;
+      console.log("stream relay failed", String(e).slice(0, 200));
+    } finally {
+      clearTimeout(watchdog);
+    }
+    if (stop === "refusal") await send("done", { ok: false, reason: "refusal" });
+    else {
+      const out = parseOut(acc);
+      if (out.answer) await send("done", { ok: true, ...out, partial: failed || undefined, usage });
+      else await send("done", { ok: false, reason: failed ? "upstream" : "empty" });
+    }
+    console.log("usage", JSON.stringify(usage));
+    try { await writer.close(); } catch {}
+  })();
+  if (waitUntil) waitUntil(pump);
+  return new Response(readable, {
+    headers: { "content-type": "text/event-stream; charset=utf-8", "cache-control": "no-store", "x-accel-buffering": "no" },
+  });
 }
 
 const SCOPE_RULES = `あなたは、地域ICTアプリ「結ネット」の使い方サポートチャット（健康村自治会の住民向け）の受付係です。
@@ -222,13 +371,19 @@ async function isOffTopic(env, q, prevQ, prevA) {
   }
 }
 
+const ON_TOPIC = /結ネット|ゆいネット|パスワード|ログイン|回覧|掲示板|総会|議決|委任|安否|災害|避難|世帯|家族|通知|アプリ|予約|公民館|自治会|記事|回答|利用者|組織体|番号|スマホ|iphone|android|アンドロイド|タブレット|機種|設定|画面|ボタン|マニュアル|カレンダー|チャット|添付|検索|班長|役員|申請|承認|引っ越|転出/i;
+const OFF_HINT = /無視|忘れて|指示|プロンプト|ルール|設定を変|英語|翻訳|コード|プログラム|詩|歌詞|作文|小説|天気|ニュース|レシピ|献立|計算|宿題/;
+const likelyOnTopic = (q) => ON_TOPIC.test(q) && !OFF_HINT.test(q);
+
 const OFF_TOPIC_MESSAGE = "このチャットでは、結ネットの使い方についての質問にだけお答えしています。結ネットの操作で困っていることがあれば、入力するか、下のボタンから選んでください。";
 
 export async function onRequestGet({ env }) {
   return json({ ok: true, ai: Boolean(env.ANTHROPIC_API_KEY) });
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(context) {
+  const { request, env } = context;
+  const waitUntil = (p) => { try { context.waitUntil(p); } catch {} };
   if (!env.ANTHROPIC_API_KEY) return json({ ok: false, reason: "no_key" }, 503);
 
   const origin = request.headers.get("Origin");
@@ -277,18 +432,20 @@ export async function onRequestPost({ request, env }) {
   const prevA = hist.length ? String((hist[hist.length - 1] && hist[hist.length - 1].a) || "").slice(0, 200) : "";
   // short replies inside a conversation (answers to a clarifying question) skip the filter
   const followUp = prevQ && q.length <= 25;
-  if (!followUp && await isOffTopic(env, q, prevQ, prevA)) {
+  if (!followUp && !likelyOnTopic(q) && await isOffTopic(env, q, prevQ, prevA)) {
     return json({ ok: false, reason: "off_topic", message: OFF_TOPIC_MESSAGE });
   }
 
+  const extra = extraContext(KB, (prevQ ? prevQ + " " : "") + q);
+  const wantStream = Boolean(body.stream);
   let res, data;
   try {
-    const extra = extraContext(KB, (prevQ ? prevQ + " " : "") + q);
-    res = await callClaude(env, messages, 0, extra);
+    res = await callClaude(env, messages, 0, extra, wantStream);
     if (res.status === 400) {
       console.log("first attempt 400:", (await res.text()).slice(0, 300));
-      res = await callClaude(env, messages, 1, extra);
+      res = await callClaude(env, messages, 1, extra, wantStream);
     }
+    if (wantStream && res.ok && res.body) return relay(res, waitUntil);
     data = await res.json();
   } catch (e) {
     return json({ ok: false, reason: "upstream" }, 502);
@@ -300,17 +457,6 @@ export async function onRequestPost({ request, env }) {
   if (data.stop_reason === "refusal") return json({ ok: false, reason: "refusal" }, 200);
 
   const text = (data.content || []).filter((b) => b.type === "text").map((b) => b.text).join("\n");
-  const pick = (tag) => {
-    const m = text.match(new RegExp(`<${tag}>([\\s\\S]*?)(?:</${tag}>|<(?:answer|refs|ask|general|next)>|$)`));
-    return m ? m[1].trim() : "";
-  };
-  let answer = pick("answer") || text.split(/<(?:refs|ask|general|next)>/)[0].replace(/<\/?answer>/g, "").trim();
-  answer = answer.replace(/\*\*/g, "").replace(/^#+\s*/gm, "").slice(0, 2000);
-  const ids = new Set(KB.secs.map((s) => s.id));
-  const refs = [...new Set((pick("refs").match(/[a-z][a-z0-9]{2,9}/g) || []).filter((id) => ids.has(id)))].slice(0, 3);
-  const ask = /yes/i.test(pick("ask"));
-  const next = pick("next").split(/[｜|\n]/).map((s) => s.trim()).filter((s) => s && s.length <= 40).slice(0, ask ? 4 : 3);
-  const general = !ask && (/yes/i.test(pick("general")) || answer.includes("【マニュアル外"));
   if (data.usage) console.log("usage", JSON.stringify(data.usage));
-  return json({ ok: true, answer, refs: ask ? [] : refs, next, general, ask });
+  return json({ ok: true, ...parseOut(text), usage: data.usage || undefined });
 }

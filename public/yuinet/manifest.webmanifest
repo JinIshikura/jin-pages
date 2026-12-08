@@ -1,0 +1,28 @@
+{
+ "name": "結ネット 使い方サポート（健康村自治会）",
+ "short_name": "結ネット相談",
+ "start_url": "/yuinet/",
+ "scope": "/yuinet/",
+ "display": "standalone",
+ "background_color": "#f4f6f9",
+ "theme_color": "#ffffff",
+ "lang": "ja",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

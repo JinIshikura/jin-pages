@@ -7,6 +7,8 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 <title>結ネット 使い方サポート｜健康村自治会</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%231565c0%22/%3E%3Ctext x=%2232%22 y=%2246%22 font-size=%2238%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22bold%22%3E%E7%B5%90%3C/text%3E%3C/svg%3E">
 <style>
 :root{
@@ -138,6 +140,33 @@ img{max-width:100%}
 .toc-foot{font-size:13.5px;color:var(--sub);line-height:1.7;padding:4px 4px 0}
 .toc-foot a{color:var(--blue);font-weight:700}
 
+/* text size */
+.fs{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0 2px;font-size:15px;color:var(--sub)}
+.fs-b{border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:10px;padding:3px 14px;font-weight:700;font-size:15px;min-height:40px}
+.fs-b[aria-pressed="true"]{background:var(--blue);color:#fff}
+.toc-fs{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 14px 10px;margin-bottom:12px}
+html.big #log,html.big .sheet-in{zoom:1.2}
+html.big #q{font-size:20px}
+html.big #send{font-size:19px}
+html.big .bar-note{font-size:14px}
+
+/* streaming answer, read aloud, message to a person */
+.live-note{font-size:14px;color:var(--sub);margin:8px 0 0}
+.live-note .dots span{width:6px;height:6px}
+.tools{margin-top:8px}
+.tool{border:1px solid var(--line);background:#f6f8fa;color:var(--ink);border-radius:999px;padding:4px 14px;font-size:14.5px;min-height:38px}
+.tool.on{background:var(--blue-l);border-color:var(--blue);color:var(--blue-d);font-weight:700}
+.act.sub{border-width:1px;border-color:var(--line);color:var(--sub);font-weight:700;background:#fff}
+a.act{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.ho{width:100%;border:2px solid #b4c0cd;border-radius:10px;padding:8px 10px;font:inherit;font-size:16px;line-height:1.6;resize:vertical;color:var(--ink);background:#fff}
+
+/* voice input */
+.mic{flex:0 0 48px;width:48px;min-height:48px;border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:12px;display:flex;align-items:center;justify-content:center;padding:0}
+.mic[hidden]{display:none}
+.mic svg{width:22px;height:22px}
+.mic.on{background:#c62828;border-color:#c62828;color:#fff;animation:mp 1.2s infinite ease-in-out}
+@keyframes mp{0%,100%{box-shadow:0 0 0 0 rgba(198,40,40,.45)}50%{box-shadow:0 0 0 6px rgba(198,40,40,0)}}
+
 @media (min-width:720px){
   .fig.tall img{height:380px}
   .cats{grid-template-columns:repeat(4,1fr)}
@@ -158,6 +187,7 @@ img{max-width:100%}
 <form id="ask" class="bar" autocomplete="off">
   <div class="bar-in">
     <input id="q" type="text" enterkeyhint="send" maxlength="200" placeholder="例：パスワードを忘れた" aria-label="質問を入力">
+    <button id="mic" class="mic" type="button" hidden aria-label="声で入力する"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg></button>
     <button id="send" type="submit">送信</button>
   </div>
   <p class="bar-note">AIの回答はまちがえることがあります。画面図やマニュアルとあわせてご確認ください。</p>
@@ -188,6 +218,6 @@ img{max-width:100%}
   <div class="sheet-in" id="tocBody"></div>
 </div>
 
-<script src="app.js?v=14" defer></script>
+<script src="app.js?v=15" defer></script>
 </body>
 </html>

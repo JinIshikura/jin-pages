@@ -12,6 +12,9 @@
   let aiState = "unknown"; // on | off | unknown
   const chatHist = [];     // last answers for follow-up questions
   let busy = false;
+  let SYNJ = [];           // [normalized patterns, expansion] from kb.syn
+  const FS_KEY = "yui-fs";
+  const canSpeak = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
 
   // ---------- helpers ----------
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -43,6 +46,7 @@
       else if ((m = p.match(/^(\d+）)\s*/))) h += `<div class="row"><span class="n">${m[1]}</span><span class="t">${richText(p.slice(m[0].length))}</span></div>`;
       else if (/^[＊*]/.test(p)) h += `<div class="ast">${richText(p.replace(/^[＊*]\s*/, "＊ "))}</div>`;
       else if (/^＜.*＞/.test(p)) h += `<div class="sub-h">${richText(p)}</div>`;
+      else if (!faq && /^[•・]/.test(p)) h += `<div class="row bul"><span class="n">・</span><span class="t">${richText(p.replace(/^[•・]\s*/, ""))}</span></div>`;
       else if (faq && /^[•・]/.test(p)) h += `<p><span class="qa">Q</span>${richText(p.replace(/^[•・]\s*/, ""))}</p>`;
       else if (faq && /^Ａ/.test(p)) h += `<p><span class="qa">A</span>${richText(p.replace(/^Ａ\s*/, ""))}</p>`;
       else h += `<p>${richText(p)}</p>`;
@@ -150,13 +154,28 @@
     const c = el("div", "card");
     c.innerHTML =
       `<h2>結ネットの使い方をご案内します</h2>` +
-      `<p class="lead">知りたいことを下の欄に入力するか、ボタンを押してください。</p>` +
+      `<p class="lead">知りたいことを下の欄に入力するか、ボタンを押してください。</p>` + fsControl() +
       `<div class="chips">${KB.quick.map((x) => `<button class="chip" type="button" data-sec="${x.sec}">${esc(x.label)}</button>`).join("")}</div>` +
       `<hr class="sep"><b>分野から探す</b>${catButtons()}` +
       `<p class="note-ai" id="modeNote"></p>`;
     log.appendChild(c);
     updateModeNote();
   }
+  // ---------- text size ----------
+  const isBig = () => document.documentElement.classList.contains("big");
+  function fsControl() {
+    const big = isBig();
+    return `<div class="fs" role="group" aria-label="文字の大きさ"><span>文字の大きさ</span>` +
+      `<button class="fs-b" type="button" data-fs="n" aria-pressed="${!big}">標準</button>` +
+      `<button class="fs-b" type="button" data-fs="l" aria-pressed="${big}">大きく</button></div>`;
+  }
+  function setFs(big) {
+    document.documentElement.classList.toggle("big", big);
+    try { localStorage.setItem(FS_KEY, big ? "l" : "n"); } catch (e) { /* storage may be off */ }
+    document.querySelectorAll("[data-fs]").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.fs === "l") === big)));
+  }
+  try { if (localStorage.getItem(FS_KEY) === "l") document.documentElement.classList.add("big"); } catch (e) { /* ignore */ }
+
   function updateModeNote() {
     const n = $("#modeNote");
     if (!n) return;
@@ -165,22 +184,27 @@
       : "文章で質問すると、AIがマニュアル（利用者ガイド・災害モードマニュアル）をもとに答えます。";
   }
   function addLoading() {
-    const c = el("div", "card", `<span class="dots" aria-label="回答を作成中"><span></span><span></span><span></span></span> <span class="muted">回答を作成しています…</span>`);
+    const c = el("div", "card", `<span class="dots" aria-label="回答を作成中"><span></span><span></span><span></span></span> <span class="muted">マニュアルを確認しています…</span>`);
     log.appendChild(c);
     return c;
   }
 
   // ---------- AI answer ----------
+  const speakBtn = () => (canSpeak ? `<div class="tools"><button class="tool" type="button" data-speak="1">🔊 読み上げる</button></div>` : "");
+  const handoffBtn = () => `<div class="acts"><button class="act sub" type="button" data-handoff="1">相談するための文面をつくる</button></div>`;
   function aiCard(res, q) {
     const c = el("div", "card");
+    c.dataset.say = res.answer || "";
+    c.dataset.q = q;
     if (res.ask) {
       const opts = (res.next || []).slice(0, 4);
-      c.innerHTML = `<p class="ask-h">確認させてください</p><div class="ans">${aiHTML(res.answer)}</div>` +
+      c.innerHTML = `<p class="ask-h">確認させてください</p><div class="ans">${aiHTML(res.answer)}</div>` + speakBtn() +
         (opts.length ? `<div class="chips ask-opts">${opts.map((t) => `<button class="chip" type="button" data-q="${esc(t)}">${esc(t)}</button>`).join("")}</div><p class="note-ai">あてはまるものを押すか、入力してください。</p>` : "");
       return c;
     }
     let h = (res.general ? `<p class="gen-note">マニュアル外の一般的な手順です。機種やOSによって画面が違うことがあります。</p>` : "") +
-      `<div class="ans">${aiHTML(res.answer)}</div>`;
+      `<div class="ans">${aiHTML(res.answer)}</div>` + speakBtn() +
+      (res.partial ? `<p class="gen-note">通信が途中で切れたため、回答が最後まで表示されていない可能性があります。</p>` : "");
     let refs = (res.refs || []).filter((id) => SEC[id]);
     if (!refs.length) refs = search(q, 2).filter((r) => r.sc >= THRESH).map((r) => r.s.id);
     refs = refs.slice(0, 3);
@@ -197,7 +221,7 @@
     });
     const next = (res.next || []).slice(0, 3);
     if (next.length) h += `<div class="chips">${next.map((t) => `<button class="chip" type="button" data-q="${esc(t)}">${esc(t)}</button>`).join("")}</div>`;
-    h += `<p class="note-ai">AIがマニュアルをもとに作った回答です。画面図とあわせてご確認ください。</p><p class="help">${esc(KB.help)}</p>`;
+    h += `<p class="note-ai">AIがマニュアルをもとに作った回答です。画面図とあわせてご確認ください。</p><p class="help">${esc(KB.help)}</p>` + handoffBtn();
     c.innerHTML = h;
     return c;
   }
@@ -227,8 +251,10 @@
   }
   function search(q, n = 4) {
     if (!IDX) buildIndex();
-    const nq = norm(q);
-    if (nq.length < 2) return [];
+    const nq0 = norm(q);
+    if (nq0.length < 2) return [];
+    const adds = SYNJ.filter(([pats]) => pats.some((p) => nq0.includes(p))).map(([, add]) => add);
+    const nq = adds.length ? nq0 + norm(adds.join(" ")) : nq0;
     const qb = [...new Set(bigrams(nq))];
     const out = [];
     for (const d of IDX.docs) {
@@ -248,7 +274,8 @@
     if (!hits.length) {
       const c = el("div", "card");
       c.innerHTML = `<p>すみません。「${esc(q)}」に合う項目が見つかりませんでした。短い言葉にするか、分野から探してください。</p>` +
-        (note ? `<p class="muted">${esc(note)}</p>` : "") + catButtons() + `<p class="help">${esc(KB.help)}</p>`;
+        (note ? `<p class="muted">${esc(note)}</p>` : "") + catButtons() + `<p class="help">${esc(KB.help)}</p>` + handoffBtn();
+      c.dataset.q = q;
       return c;
     }
     const c = sectionCard(hits[0].s, (note ? note + " " : "") + `「${q}」に近い項目です。`);
@@ -261,18 +288,47 @@
   }
 
   // ---------- asking ----------
-  async function callAI(q) {
+  // streamed answer (server-sent events). falls back to a plain JSON answer if the server sends one.
+  async function callAI(q, onDelta) {
     const ctl = new AbortController();
-    const t = setTimeout(() => ctl.abort(), 35000);
+    let t = setTimeout(() => ctl.abort(), 35000);
+    let text = "";
     try {
       const r = await fetch(API, {
         method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ q, history: chatHist }), signal: ctl.signal,
+        body: JSON.stringify({ q, history: chatHist, stream: true }), signal: ctl.signal,
       });
-      const j = await r.json().catch(() => null);
-      return j || { ok: false, reason: "http" + r.status };
+      const ct = r.headers.get("content-type") || "";
+      if (!ct.includes("text/event-stream") || !r.body || !r.body.getReader) {
+        const j = await r.json().catch(() => null);
+        return j || { ok: false, reason: "http" + r.status };
+      }
+      clearTimeout(t);
+      t = setTimeout(() => ctl.abort(), 75000);
+      const reader = r.body.getReader();
+      const dec = new TextDecoder();
+      let buf = "", final = null;
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        let k;
+        while ((k = buf.indexOf("\n\n")) >= 0) {
+          const block = buf.slice(0, k);
+          buf = buf.slice(k + 2);
+          const ev = (block.match(/^event: *(.+)$/m) || [])[1];
+          const data = (block.match(/^data: *(.*)$/m) || [])[1];
+          if (!data) continue;
+          let obj;
+          try { obj = JSON.parse(data); } catch (e) { continue; }
+          if (ev === "delta" && obj.t) { text += obj.t; if (onDelta) onDelta(text); }
+          else if (ev === "done") final = obj;
+        }
+      }
+      if (final) return final;
+      return text ? { ok: true, answer: text, refs: [], next: [], partial: true } : { ok: false, reason: "network" };
     } catch (e) {
-      return { ok: false, reason: "network" };
+      return text ? { ok: true, answer: text, refs: [], next: [], partial: true } : { ok: false, reason: "network" };
     } finally {
       clearTimeout(t);
     }
@@ -290,19 +346,35 @@
     const loading = addLoading();
     scrollToEl(me);
     setBusy(true);
+    let live = null, pending = null, raf = 0;
+    const paint = () => {
+      raf = 0;
+      if (!live) {
+        loading.innerHTML = `<div class="ans"></div><p class="live-note"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span> 回答を書いています…</p>`;
+        loading.setAttribute("aria-busy", "true");
+        live = loading.querySelector(".ans");
+        live.innerHTML = aiHTML(pending.replace(/\*\*/g, "").replace(/^#+\s*/gm, ""));
+        scrollToEl(me);
+        return;
+      }
+      live.innerHTML = aiHTML(pending.replace(/\*\*/g, "").replace(/^#+\s*/gm, ""));
+    };
+    const onDelta = (text) => { pending = text; if (!raf) raf = requestAnimationFrame(paint); };
     try {
-      const res = await callAI(q);
-      loading.remove();
+      const res = await callAI(q, onDelta);
+      if (raf) cancelAnimationFrame(raf);
       if (res && res.ok && res.answer) {
         chatHist.push({ q, a: String(res.answer).slice(0, 800) });
         while (chatHist.length > 2) chatHist.shift();
-        log.appendChild(aiCard(res, q));
+        loading.replaceWith(aiCard(res, q));
         scrollToEl(me);
       } else if (res && res.reason === "off_topic") {
+        loading.remove();
         const c = el("div", "card", `<p style="margin:0">${esc(res.message || "このチャットでは、結ネットの使い方についての質問にだけお答えしています。")}</p>${catButtons()}`);
         log.appendChild(c);
         scrollToEl(me);
       } else {
+        loading.remove();
         if (res && res.reason === "no_key") { aiState = "off"; updateModeNote(); }
         const note = res && res.reason === "busy" ? "いま混み合っているため、キーワードで探しました。" :
           (aiState === "off" ? "" : "AIが使えなかったため、キーワードで探しました。");
@@ -312,6 +384,103 @@
     } finally {
       setBusy(false);
     }
+  }
+
+  // ---------- read aloud ----------
+  let speaking = null;
+  const sayText = (t) => String(t)
+    .replace(/【[^】]*】/g, "")
+    .replace(/［([^［］]+)］/g, "$1")
+    .replace(/[①-⑳]/g, (m) => (m.charCodeAt(0) - 0x2460 + 1) + "、")
+    .replace(/^[＊*・•]\s*/gm, "")
+    .replace(/。?\s*\n+\s*/g, "。");
+  function stopSpeak() {
+    if (speaking) { speaking.textContent = "🔊 読み上げる"; speaking.classList.remove("on"); }
+    speaking = null;
+  }
+  function toggleSpeak(btn, text) {
+    const ss = window.speechSynthesis;
+    const same = speaking === btn;
+    ss.cancel();
+    stopSpeak();
+    if (same || !text) return;
+    const u = new SpeechSynthesisUtterance(sayText(text));
+    u.lang = "ja-JP";
+    u.rate = 0.95;
+    const v = ss.getVoices().find((x) => /^ja/i.test(x.lang));
+    if (v) u.voice = v;
+    u.onend = u.onerror = () => { if (speaking === btn) stopSpeak(); };
+    speaking = btn;
+    btn.textContent = "■ 読み上げを止める";
+    btn.classList.add("on");
+    ss.speak(u);
+  }
+
+  // ---------- message to ask a person (班長など) ----------
+  function handoffText(q) {
+    const ua = navigator.userAgent;
+    const dev = /iPhone|iPad|iPod/.test(ua) ? "iPhone" : /Android/.test(ua) ? "Android" : "";
+    return `結ネットの使い方で相談です。\n「${q}」について、使い方サポートのチャットで調べましたが、解決しませんでした。` +
+      (dev ? `\n使っているスマホ：${dev}` : "") + `\nお手すきのときに教えていただけると助かります。`;
+  }
+  const lineURL = (t) => "https://line.me/R/share?text=" + encodeURIComponent(t);
+  function handoffCard(q) {
+    const text = handoffText(q);
+    const c = el("div", "card");
+    c.innerHTML = `<b>相談するための文面（例）</b>` +
+      `<p class="muted" style="margin:4px 0 8px">班長やデジタル化執行部に、LINEなどで送ってください。書きかえてもかまいません。パスワードなどは書かないでください。</p>` +
+      `<textarea class="ho" rows="6" aria-label="相談の文面">${esc(text)}</textarea>` +
+      `<div class="acts"><button class="act" type="button" data-copy="1">コピーする</button>` +
+      `<a class="act fill" data-line="1" href="${esc(lineURL(text))}" target="_blank" rel="noopener">LINEで送る</a></div>`;
+    const ta = c.querySelector("textarea");
+    const a = c.querySelector("[data-line]");
+    ta.addEventListener("input", () => { a.href = lineURL(ta.value); });
+    return c;
+  }
+  async function copyFrom(btn) {
+    const ta = btn.closest(".card").querySelector("textarea");
+    let ok = false;
+    try { await navigator.clipboard.writeText(ta.value); ok = true; } catch (e) {
+      try { ta.select(); ok = document.execCommand("copy"); } catch (e2) { ok = false; }
+    }
+    btn.textContent = ok ? "コピーしました" : "コピーできませんでした";
+    setTimeout(() => { btn.textContent = "コピーする"; }, 2500);
+  }
+
+  // ---------- voice input ----------
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const mic = $("#mic");
+  const PH = input.placeholder;
+  let rec = null, listening = false;
+  function flashPh(msg) { input.placeholder = msg; setTimeout(() => { if (!listening) input.placeholder = PH; }, 3500); }
+  if (SR && mic) {
+    mic.hidden = false;
+    mic.addEventListener("click", () => {
+      if (listening) { try { rec.stop(); } catch (e) { /* ignore */ } return; }
+      try { window.speechSynthesis && window.speechSynthesis.cancel(); stopSpeak(); } catch (e) { /* ignore */ }
+      rec = new SR();
+      rec.lang = "ja-JP";
+      rec.interimResults = true;
+      rec.continuous = false;
+      rec.maxAlternatives = 1;
+      rec.onstart = () => { listening = true; mic.classList.add("on"); mic.setAttribute("aria-label", "聞き取りを止める"); input.placeholder = "お話しください…"; };
+      rec.onresult = (e) => {
+        let t = "";
+        for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
+        input.value = t;
+      };
+      rec.onerror = (e) => {
+        if (e.error === "not-allowed" || e.error === "service-not-allowed") flashPh("マイクの使用が許可されていません");
+        else if (e.error === "no-speech") flashPh("聞き取れませんでした。もう一度どうぞ");
+      };
+      rec.onend = () => {
+        listening = false;
+        mic.classList.remove("on");
+        mic.setAttribute("aria-label", "声で入力する");
+        if (input.placeholder === "お話しください…") input.placeholder = input.value ? "内容を確かめて「送信」を押してください" : PH;
+      };
+      try { rec.start(); } catch (e) { flashPh("声の入力を始められませんでした"); }
+    });
   }
 
   // ---------- viewer ----------
@@ -386,7 +555,7 @@
 
   // ---------- table of contents ----------
   function renderTOC() {
-    let h = "";
+    let h = `<div class="toc-fs">${fsControl()}</div>`;
     for (const c of KB.cats) {
       h += `<div class="toc-cat"><h3>${esc(c.name)}<small>${esc(c.desc)}</small></h3>`;
       for (const sid of c.secs) {
@@ -401,6 +570,8 @@
   $("#tocBtn").addEventListener("click", () => { $("#toc").hidden = false; openOverlay("toc"); $("#toc").scrollTo(0, 0); });
   $("#tocClose").addEventListener("click", closeOverlay);
   $("#tocBody").addEventListener("click", (e) => {
+    const f = e.target.closest("[data-fs]");
+    if (f) { setFs(f.dataset.fs === "l"); return; }
     const b = e.target.closest("[data-toc]");
     if (!b) return;
     closeOverlay();
@@ -412,6 +583,18 @@
   log.addEventListener("click", (e) => {
     const t = e.target.closest("button");
     if (!t || busy && t.dataset.q) return;
+    if (t.dataset.fs) { setFs(t.dataset.fs === "l"); return; }
+    if (t.dataset.speak) { toggleSpeak(t, t.closest(".card").dataset.say); return; }
+    if (t.dataset.copy) { copyFrom(t); return; }
+    if (t.dataset.handoff) {
+      const card = t.closest(".card");
+      const q = card.dataset.q || "";
+      t.disabled = true;
+      const h = handoffCard(q);
+      card.after(h);
+      scrollToEl(h);
+      return;
+    }
     if (t.dataset.g != null && t.classList.contains("fig")) {
       const g = groups[+t.dataset.g];
       openViewer(g.items, +t.dataset.i, g.title);
@@ -440,13 +623,14 @@
     if (e.key === "Enter" && (e.isComposing || e.keyCode === 229)) e.preventDefault();
   });
 
-  window.yuiDebug = { search: (q) => search(q).map((r) => [r.s.id, r.s.title, Math.round(r.sc * 10) / 10]) };
+  window.yuiDebug = { ask: (q) => callAI(q), search: (q) => search(q).map((r) => [r.s.id, r.s.title, Math.round(r.sc * 10) / 10]) };
 
   // ---------- start ----------
-  fetch("kb.json?v=10").then((r) => r.json()).then((kb) => {
+  fetch("kb.json?v=11").then((r) => r.json()).then((kb) => {
     KB = kb;
     ORDER = kb.secs.map((s) => s.id);
     for (const s of kb.secs) { s.figs = s.figs || []; s.paras = s.paras || []; SEC[s.id] = s; }
+    SYNJ = (kb.syn || []).map(([pats, add]) => [pats.map(norm).filter(Boolean), add]);
     for (const [id, ic] of Object.entries(kb.icons)) if (ic.label && !ICON_BY_LABEL[ic.label]) ICON_BY_LABEL[ic.label] = id;
     renderTOC();
     welcome();

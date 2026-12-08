@@ -167,6 +167,7 @@ kb = {
     "help": C.HELP_NOTE,
     "cats": cats,
     "quick": [{"label": l, "sec": s} for l, s in C.QUICK],
+    "syn": [[pats, add] for pats, add in C.SYNONYMS],
     "secs": secs, "figs": figs, "icons": icons,
 }
 json.dump(kb, open(f"{OUT}/kb.json", "w"), ensure_ascii=False, separators=(",", ":"))
