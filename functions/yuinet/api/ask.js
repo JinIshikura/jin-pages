@@ -13,6 +13,59 @@ let KB = null;
 let SYSTEM = null;
 const hits = new Map();
 
+// ---- question log (Cloudflare D1, binding name "DB"). Personal-looking numbers are masked; rows older than 1 year are removed.
+const LOG_DDL = [
+  "CREATE TABLE IF NOT EXISTS qlog (id INTEGER PRIMARY KEY AUTOINCREMENT, ts TEXT NOT NULL, q TEXT NOT NULL, prev_q TEXT, via TEXT, outcome TEXT NOT NULL, refs TEXT, general INTEGER, partial INTEGER, answer TEXT, ms INTEGER, tok_in INTEGER, tok_cache INTEGER, tok_out INTEGER, device TEXT, visitor TEXT)",
+  "CREATE INDEX IF NOT EXISTS qlog_ts ON qlog(ts)",
+  "CREATE TABLE IF NOT EXISTS elog (id INTEGER PRIMARY KEY AUTOINCREMENT, ts TEXT NOT NULL, type TEXT NOT NULL, sec TEXT, q TEXT, via TEXT, device TEXT, visitor TEXT)",
+  "CREATE INDEX IF NOT EXISTS elog_ts ON elog(ts)",
+];
+let logReady = false;
+async function ensureLog(db) {
+  if (logReady) return;
+  await db.batch(LOG_DDL.map((s) => db.prepare(s)));
+  logReady = true;
+}
+const D = "[0-9０-９]";
+function mask(s) {
+  return String(s || "")
+    .replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, "＊＊＊")
+    .replace(/(パスワード|暗証番号|password|pw)(\s*[はがを:：=]?\s*)([!-~]{4,})/gi, "$1$2＊＊＊")
+    .replace(new RegExp(`${D}[0-9０-９\\-‐－ー\\s]{6,}${D}`, "g"), "＊＊＊")
+    .replace(new RegExp(`${D}{5,}`, "g"), "＊＊＊");
+}
+const deviceOf = (ua) => /iPhone|iPad|iPod/.test(ua) ? "iPhone" : /Android/.test(ua) ? "Android" : /Windows|Macintosh|CrOS|Linux/.test(ua) ? "PC" : "その他";
+// a daily-changing anonymous id, so we can count people per day without keeping IP addresses
+async function visitorOf(env, ip) {
+  try {
+    const enc = new TextEncoder();
+    const key = await crypto.subtle.importKey("raw", enc.encode(env.LOG_SALT || env.ANTHROPIC_API_KEY || "yuinet"), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+    const sig = await crypto.subtle.sign("HMAC", key, enc.encode(ip + "|" + day));
+    return [...new Uint8Array(sig)].slice(0, 6).map((b) => b.toString(16).padStart(2, "0")).join("");
+  } catch {
+    return "";
+  }
+}
+async function writeQ(env, r) {
+  try {
+    await ensureLog(env.DB);
+    const visitor = r.ip ? await visitorOf(env, r.ip) : "";
+    const u = r.usage || {};
+    await env.DB.prepare("INSERT INTO qlog (ts,q,prev_q,via,outcome,refs,general,partial,answer,ms,tok_in,tok_cache,tok_out,device,visitor) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
+      .bind(new Date().toISOString(), r.q || "", r.prev_q || null, r.via || null, r.outcome, (r.refs || []).join(" "),
+        r.general ? 1 : 0, r.partial ? 1 : 0, r.answer ? mask(r.answer).slice(0, 1000) : null, r.ms ?? null,
+        u.input_tokens ?? null, u.cache_read_input_tokens ?? null, u.output_tokens ?? null, r.device || null, visitor)
+      .run();
+    if (Math.random() < 0.02) {
+      const old = new Date(Date.now() - 365 * 86400e3).toISOString();
+      await env.DB.batch([env.DB.prepare("DELETE FROM qlog WHERE ts < ?").bind(old), env.DB.prepare("DELETE FROM elog WHERE ts < ?").bind(old)]);
+    }
+  } catch (e) {
+    console.log("qlog failed", String(e).slice(0, 200));
+  }
+}
+
 const json = (obj, status = 200) =>
   new Response(JSON.stringify(obj), {
     status,
@@ -272,7 +325,7 @@ function answerSoFar(acc) {
 }
 
 // relay the API stream to the browser as server-sent events: "delta" with new answer text, then "done" with the parsed result
-function relay(upstream, waitUntil) {
+function relay(upstream, waitUntil, onDone) {
   const enc = new TextEncoder();
   const { readable, writable } = new TransformStream();
   const writer = writable.getWriter();
@@ -322,16 +375,21 @@ function relay(upstream, waitUntil) {
     } finally {
       clearTimeout(watchdog);
     }
-    if (stop === "refusal") await send("done", { ok: false, reason: "refusal" });
+    let result;
+    if (stop === "refusal") { result = { ok: false, reason: "refusal" }; await send("done", result); }
     else {
       const out = parseOut(acc);
       stats.head = acc.slice(0, 12);
       stats.ms = Date.now() - stats.t0;
-      if (out.answer) await send("done", { ok: true, ...out, partial: failed || undefined, usage, stats });
-      else await send("done", { ok: false, reason: failed ? "upstream" : "empty" });
+      result = out.answer ? { ok: true, ...out, partial: failed || undefined, usage, stats } : { ok: false, reason: failed ? "upstream" : "empty" };
+      await send("done", result);
     }
     console.log("usage", JSON.stringify(usage));
     try { await writer.close(); } catch {}
+    if (onDone) {
+      if (result.ok) await onDone({ outcome: result.ask ? "ask" : "answer", refs: result.refs, general: result.general, partial: result.partial, answer: result.answer, usage });
+      else await onDone({ outcome: "error", answer: result.reason, usage });
+    }
   })();
   if (waitUntil) waitUntil(pump);
   return new Response(readable, {
@@ -395,7 +453,7 @@ const likelyOnTopic = (q) => ON_TOPIC.test(q) && !OFF_HINT.test(q);
 const OFF_TOPIC_MESSAGE = "このチャットでは、結ネットの使い方についての質問にだけお答えしています。結ネットの操作で困っていることがあれば、入力するか、下のボタンから選んでください。";
 
 export async function onRequestGet({ env }) {
-  return json({ ok: true, ai: Boolean(env.ANTHROPIC_API_KEY) });
+  return json({ ok: true, ai: Boolean(env.ANTHROPIC_API_KEY), log: Boolean(env.DB) });
 }
 
 export async function onRequestPost(context) {
@@ -447,9 +505,17 @@ export async function onRequestPost(context) {
 
   const prevQ = hist.length ? String((hist[hist.length - 1] && hist[hist.length - 1].q) || "").slice(0, MAX_Q) : "";
   const prevA = hist.length ? String((hist[hist.length - 1] && hist[hist.length - 1].a) || "").slice(0, 200) : "";
+  const t0 = Date.now();
+  const logBase = {
+    q: mask(q), prev_q: prevQ ? mask(prevQ) : null, ip,
+    via: ["typed", "chip"].includes(body.via) ? body.via : null,
+    device: deviceOf(request.headers.get("User-Agent") || ""),
+  };
+  const logRow = (row) => (env.DB ? writeQ(env, { ...logBase, ...row, ms: Date.now() - t0 }) : Promise.resolve());
   // short replies inside a conversation (answers to a clarifying question) skip the filter
   const followUp = prevQ && q.length <= 25;
   if (!followUp && !likelyOnTopic(q) && await isOffTopic(env, q, prevQ, prevA)) {
+    waitUntil(logRow({ outcome: "off_topic" }));
     return json({ ok: false, reason: "off_topic", message: OFF_TOPIC_MESSAGE });
   }
 
@@ -462,18 +528,25 @@ export async function onRequestPost(context) {
       console.log("first attempt 400:", (await res.text()).slice(0, 300));
       res = await callClaude(env, messages, 1, extra, wantStream);
     }
-    if (wantStream && res.ok && res.body) return relay(res, waitUntil);
+    if (wantStream && res.ok && res.body) return relay(res, waitUntil, logRow);
     data = await res.json();
   } catch (e) {
+    waitUntil(logRow({ outcome: "error", answer: "upstream" }));
     return json({ ok: false, reason: "upstream" }, 502);
   }
   if (!res.ok) {
     console.log("anthropic error", res.status, JSON.stringify(data).slice(0, 300));
+    waitUntil(logRow({ outcome: "error", answer: "api " + res.status }));
     return json({ ok: false, reason: res.status === 429 ? "busy" : "upstream" }, 502);
   }
-  if (data.stop_reason === "refusal") return json({ ok: false, reason: "refusal" }, 200);
+  if (data.stop_reason === "refusal") {
+    waitUntil(logRow({ outcome: "error", answer: "refusal" }));
+    return json({ ok: false, reason: "refusal" }, 200);
+  }
 
   const text = (data.content || []).filter((b) => b.type === "text").map((b) => b.text).join("\n");
   if (data.usage) console.log("usage", JSON.stringify(data.usage));
-  return json({ ok: true, ...parseOut(text), usage: data.usage || undefined });
+  const out = parseOut(text);
+  waitUntil(logRow({ outcome: out.ask ? "ask" : "answer", refs: out.refs, general: out.general, answer: out.answer, usage: data.usage }));
+  return json({ ok: true, ...out, usage: data.usage || undefined });
 }

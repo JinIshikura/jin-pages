@@ -10,6 +10,7 @@
   let ORDER = [];
   const ICON_BY_LABEL = {};
   let aiState = "unknown"; // on | off | unknown
+  let logOn = false;        // the server keeps a log of questions (shown to users)
   const chatHist = [];     // last answers for follow-up questions
   let busy = false;
   let SYNJ = [];           // [normalized patterns, expansion] from kb.syn
@@ -36,6 +37,12 @@
     const id = ICON_BY_LABEL[label];
     return id ? iconHTML(id) + all : all;
   });
+
+  // record what people open / search (only when the server keeps a log)
+  function track(type, data) {
+    if (!logOn || !navigator.sendBeacon) return;
+    try { navigator.sendBeacon("api/event", new Blob([JSON.stringify({ type, ...data })], { type: "application/json" })); } catch (e) { /* ignore */ }
+  }
 
   // ---------- text rendering ----------
   function parasHTML(paras, faq) {
@@ -111,8 +118,8 @@
     const i = list.indexOf(s.id);
     const out = [];
     const prev = SEC[list[i - 1]], next = SEC[list[i + 1]];
-    if (prev) out.push(`<button class="chip" type="button" data-sec="${prev.id}">← ${esc(prev.title)}</button>`);
-    if (next) out.push(`<button class="chip" type="button" data-sec="${next.id}">${esc(next.title)} →</button>`);
+    if (prev) out.push(`<button class="chip" type="button" data-sec="${prev.id}" data-via="related">← ${esc(prev.title)}</button>`);
+    if (next) out.push(`<button class="chip" type="button" data-sec="${next.id}" data-via="related">${esc(next.title)} →</button>`);
     return out.length ? `<p class="muted" style="margin:12px 0 0">同じ分野の前後の項目</p><div class="chips" style="margin-top:6px">${out.join("")}</div>` : "";
   }
   function sectionCard(s, lead) {
@@ -130,9 +137,10 @@
       `<p class="help">${esc(KB.help)}</p>`;
     return c;
   }
-  function showSection(sid, label) {
+  function showSection(sid, label, via) {
     const s = SEC[sid];
     if (!s) return;
+    track("view", { sec: sid, via: via || "other" });
     const me = addMe(label || s.title);
     log.appendChild(sectionCard(s));
     scrollToEl(me);
@@ -143,7 +151,7 @@
     const me = addMe(c.name);
     const card = el("div", "card");
     card.innerHTML = `<b>${esc(c.name)}</b>の項目です。見たいものを押してください。<div class="chips">` +
-      c.secs.map((sid) => `<button class="chip" type="button" data-sec="${sid}">${esc(SEC[sid].title)}</button>`).join("") + `</div>`;
+      c.secs.map((sid) => `<button class="chip" type="button" data-sec="${sid}" data-via="cat">${esc(SEC[sid].title)}</button>`).join("") + `</div>`;
     log.appendChild(card);
     scrollToEl(me);
   }
@@ -155,9 +163,10 @@
     c.innerHTML =
       `<h2>結ネットの使い方をご案内します</h2>` +
       `<p class="lead">知りたいことを下の欄に入力するか、ボタンを押してください。</p>` + fsControl() +
-      `<div class="chips">${KB.quick.map((x) => `<button class="chip" type="button" data-sec="${x.sec}">${esc(x.label)}</button>`).join("")}</div>` +
+      `<div class="chips">${KB.quick.map((x) => `<button class="chip" type="button" data-sec="${x.sec}" data-via="quick">${esc(x.label)}</button>`).join("")}</div>` +
       `<hr class="sep"><b>分野から探す</b>${catButtons()}` +
-      `<p class="note-ai" id="modeNote"></p>`;
+      `<p class="note-ai" id="modeNote"></p>` +
+      `<p class="note-ai" id="logNote" hidden>※ このチャットをよくするため、質問と回答を記録しています。名前・電話番号・パスワードなどは書かないでください。</p>`;
     log.appendChild(c);
     updateModeNote();
   }
@@ -178,6 +187,8 @@
 
   function updateModeNote() {
     const n = $("#modeNote");
+    const ln = $("#logNote");
+    if (ln) ln.hidden = !logOn;
     if (!n) return;
     n.textContent = aiState === "off"
       ? "入力した言葉から、マニュアル（利用者ガイド・災害モードマニュアル）の項目を探して表示します。"
@@ -217,7 +228,7 @@
         (s.links ? `<div class="links">${s.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("<br>")}</div>` : "") +
         `<div class="acts">` +
         (k !== stripAt && s.figs.length ? `<button class="act" type="button" data-g-open="${g}">画面図を見る（${s.figs.length}枚）</button>` : "") +
-        `<button class="act" type="button" data-sec="${s.id}">${noPage(s) ? "くわしく見る" : "マニュアルの説明を読む"}</button></div></div>`;
+        `<button class="act" type="button" data-sec="${s.id}" data-via="ref">${noPage(s) ? "くわしく見る" : "マニュアルの説明を読む"}</button></div></div>`;
     });
     const next = (res.next || []).slice(0, 3);
     if (next.length) h += `<div class="chips">${next.map((t) => `<button class="chip" type="button" data-q="${esc(t)}">${esc(t)}</button>`).join("")}</div>`;
@@ -271,6 +282,7 @@
   }
   function searchCard(q, results, note) {
     const hits = results.filter((r) => r.sc >= THRESH);
+    track("search", { q: String(q).slice(0, 200), sec: hits[0] ? hits[0].s.id : undefined });
     if (!hits.length) {
       const c = el("div", "card");
       c.innerHTML = `<p>すみません。「${esc(q)}」に合う項目が見つかりませんでした。短い言葉にするか、分野から探してください。</p>` +
@@ -281,7 +293,7 @@
     const c = sectionCard(hits[0].s, (note ? note + " " : "") + `「${q}」に近い項目です。`);
     const others = hits.slice(1, 4).filter((r) => r.sc >= hits[0].sc * 0.35);
     if (others.length) {
-      const box = el("div", "", `<p class="muted" style="margin:12px 0 0">ほかの候補</p><div class="chips" style="margin-top:6px">${others.map((r) => `<button class="chip" type="button" data-sec="${r.s.id}">${esc(r.s.title)}</button>`).join("")}</div>`);
+      const box = el("div", "", `<p class="muted" style="margin:12px 0 0">ほかの候補</p><div class="chips" style="margin-top:6px">${others.map((r) => `<button class="chip" type="button" data-sec="${r.s.id}" data-via="search">${esc(r.s.title)}</button>`).join("")}</div>`);
       c.insertBefore(box, c.querySelector(".help"));
     }
     return c;
@@ -289,14 +301,14 @@
 
   // ---------- asking ----------
   // streamed answer (server-sent events). falls back to a plain JSON answer if the server sends one.
-  async function callAI(q, onDelta) {
+  async function callAI(q, onDelta, via) {
     const ctl = new AbortController();
     let t = setTimeout(() => ctl.abort(), 35000);
     let text = "";
     try {
       const r = await fetch(API, {
         method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ q, history: chatHist, stream: true }), signal: ctl.signal,
+        body: JSON.stringify({ q, history: chatHist, stream: true, via }), signal: ctl.signal,
       });
       const ct = r.headers.get("content-type") || "";
       if (!ct.includes("text/event-stream") || !r.body || !r.body.getReader) {
@@ -334,7 +346,7 @@
     }
   }
   function setBusy(b) { busy = b; $("#send").disabled = b; }
-  async function ask(q) {
+  async function ask(q, via) {
     q = String(q || "").trim();
     if (!q || busy) return;
     const me = addMe(q);
@@ -361,7 +373,7 @@
     };
     const onDelta = (text) => { pending = text; if (!raf) raf = requestAnimationFrame(paint); };
     try {
-      const res = await callAI(q, onDelta);
+      const res = await callAI(q, onDelta, via);
       if (raf) cancelAnimationFrame(raf);
       if (res && res.ok && res.answer) {
         chatHist.push({ q, a: String(res.answer).slice(0, 800) });
@@ -564,7 +576,8 @@
       }
       h += `</div>`;
     }
-    h += `<p class="toc-foot">出典：結ネット 利用者ガイド（${esc(KB.docs.guide.ver)}）、災害モードマニュアル（${esc(KB.docs.disaster.ver)}）。開発元：株式会社シーピーユー。画面図は以前の版のマニュアルのもので、最新のアプリでは見た目が少し違うことがあります。画面や表示は、お使いの端末や組織体によっても異なります。<br><a href="https://www.cpu-net.co.jp/product/yui-net/yui-support.html" target="_blank" rel="noopener">開発元サポートページ（最新のマニュアル・更新履歴）↗</a></p>`;
+    h += `<p class="toc-foot">出典：結ネット 利用者ガイド（${esc(KB.docs.guide.ver)}）、災害モードマニュアル（${esc(KB.docs.disaster.ver)}）。開発元：株式会社シーピーユー。画面図は以前の版のマニュアルのもので、最新のアプリでは見た目が少し違うことがあります。画面や表示は、お使いの端末や組織体によっても異なります。<br><a href="https://www.cpu-net.co.jp/product/yui-net/yui-support.html" target="_blank" rel="noopener">開発元サポートページ（最新のマニュアル・更新履歴）↗</a></p>` +
+      `<p class="toc-foot">質問の記録について：このチャットの回答をよくするため、質問と回答、見た項目を記録し、健康村自治会の担当者が確認します。電話番号やメールアドレスなどの個人情報らしいものは伏せ字にして記録し、1年たつと自動で消えます。IPアドレスなど、個人を特定できる情報は保存しません。</p>`;
     $("#tocBody").innerHTML = h;
   }
   $("#tocBtn").addEventListener("click", () => { $("#toc").hidden = false; openOverlay("toc"); $("#toc").scrollTo(0, 0); });
@@ -575,7 +588,7 @@
     const b = e.target.closest("[data-toc]");
     if (!b) return;
     closeOverlay();
-    setTimeout(() => showSection(b.dataset.toc), 60);
+    setTimeout(() => showSection(b.dataset.toc, null, "toc"), 60);
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && overlayOpen) closeOverlay(); });
 
@@ -602,11 +615,11 @@
       const g = groups[+t.dataset.gOpen];
       openViewer(g.items, 0, g.title);
     } else if (t.dataset.sec) {
-      showSection(t.dataset.sec, t.classList.contains("chip") ? t.textContent.replace(/^← |\s→$/g, "") : null);
+      showSection(t.dataset.sec, t.classList.contains("chip") ? t.textContent.replace(/^← |\s→$/g, "") : null, t.dataset.via);
     } else if (t.dataset.cat) {
       showCategory(t.dataset.cat);
     } else if (t.dataset.q) {
-      ask(t.dataset.q);
+      ask(t.dataset.q, "chip");
     } else if (t.dataset.pages) {
       openPages(t.dataset.pages);
     }
@@ -617,7 +630,7 @@
     if (!q.trim() || busy) return;
     input.value = "";
     input.blur();
-    ask(q);
+    ask(q, "typed");
   });
   input.addEventListener("keydown", (e) => {
     if (e.key === "Enter" && (e.isComposing || e.keyCode === 229)) e.preventDefault();
@@ -636,7 +649,7 @@
     welcome();
     fetch(API, { method: "GET" })
       .then((r) => (r.ok ? r.json() : null))
-      .then((j) => { aiState = j && j.ai ? "on" : "off"; updateModeNote(); })
+      .then((j) => { aiState = j && j.ai ? "on" : "off"; logOn = Boolean(j && j.log); updateModeNote(); })
       .catch(() => { aiState = "off"; updateModeNote(); });
   }).catch(() => {
     log.appendChild(el("div", "card", "読み込みに失敗しました。通信状態を確認して、ページを再読み込みしてください。"));
