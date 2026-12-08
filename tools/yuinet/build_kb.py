@@ -93,7 +93,7 @@ for name, path in (("guide", "src/guide.pdf"), ("disaster", "src/disaster.pdf"))
 # ---- extra documents: web admin manuals and update notes (build2/extra.json) ----
 EXTRA_JSON = "build2/extra.json"
 docs = {k: dict(v) for k, v in C.DOCS.items()}
-docs["guide"]["pfx"] = "g"; docs["disaster"]["pfx"] = "d"; docs["support"]["pfx"] = "s"; docs["local"]["pfx"] = "k"
+docs["guide"]["pfx"] = "g"; docs["disaster"]["pfx"] = "d"; docs["support"]["pfx"] = "s"; docs["local"]["pfx"] = "k"; docs["shien"]["pfx"] = "h"
 cats = [{"id": c["id"], "name": c["name"], "desc": c["desc"], "secs": c["secs"].split()} for c in C.CATS]
 if os.path.exists(EXTRA_JSON):
     X = json.load(open(EXTRA_JSON))
@@ -175,7 +175,7 @@ json.dump(kb, open(f"{OUT}/kb.json", "w"), ensure_ascii=False, separators=(",", 
 # AI context size estimate
 def ai_text(s):
     body = "\n".join(TOKEN.sub(lambda m: "［" + (icons[m.group(1)]["label"] or "アイコン") + "］", p) for p in s["paras"])
-    pg = "" if s["doc"] in ("support", "local") else f"P.{s['p'][0]}" + (f"-{s['p'][1]}" if s['p'][1] != s['p'][0] else "")
+    pg = "" if s["doc"] in ("support", "local", "shien") else f"P.{s['p'][0]}" + (f"-{s['p'][1]}" if s['p'][1] != s['p'][0] else "")
     return f"[{s['id']}] {docs[s['doc']]['name']} {pg} ／ {s['crumb']}（{s['title']}）\n{body}"
 ctx = "\n\n".join(ai_text(s) for s in secs if s.get("group") != "extra")
 print("extra chars", sum(len("".join(s["paras"])) for s in secs if s.get("group") == "extra"))

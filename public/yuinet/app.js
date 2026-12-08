@@ -19,7 +19,7 @@
   // ---------- helpers ----------
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
-  const noPage = (s) => s.doc === "support" || s.doc === "local";
+  const noPage = (s) => s.doc === "support" || s.doc === "local" || s.doc === "shien";
   const pageLabel = (s) => noPage(s) ? KB.docs[s.doc].name : KB.docs[s.doc].name + " P." + s.p[0] + (s.p[1] !== s.p[0] ? "–" + s.p[1] : "");
   const pageKey = (doc, pg) => ((KB.docs[doc] && KB.docs[doc].pfx) || doc[0]) + String(pg).padStart(2, "0");
   const circled = (n) => (n >= 1 && n <= 20 ? String.fromCharCode(0x2460 + n - 1) : String(n));
@@ -560,7 +560,7 @@
       h += `<div class="toc-cat"><h3>${esc(c.name)}<small>${esc(c.desc)}</small></h3>`;
       for (const sid of c.secs) {
         const s = SEC[sid];
-        h += `<button class="toc-item" type="button" data-toc="${sid}"><span>${esc(s.title)}</span><span class="pg">${s.doc === "support" ? "公式" : s.doc === "local" ? "健康村" : "P." + s.p[0]}</span></button>`;
+        h += `<button class="toc-item" type="button" data-toc="${sid}"><span>${esc(s.title)}</span><span class="pg">${s.doc === "support" ? "公式" : s.doc === "local" ? "健康村" : s.doc === "shien" ? "Q&A" : "P." + s.p[0]}</span></button>`;
       }
       h += `</div>`;
     }
@@ -626,7 +626,7 @@
   window.yuiDebug = { ask: (q) => callAI(q), search: (q) => search(q).map((r) => [r.s.id, r.s.title, Math.round(r.sc * 10) / 10]) };
 
   // ---------- start ----------
-  fetch("kb.json?v=11").then((r) => r.json()).then((kb) => {
+  fetch("kb.json?v=12").then((r) => r.json()).then((kb) => {
     KB = kb;
     ORDER = kb.secs.map((s) => s.id);
     for (const s of kb.secs) { s.figs = s.figs || []; s.paras = s.paras || []; SEC[s.id] = s; }
