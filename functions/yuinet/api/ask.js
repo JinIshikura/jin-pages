@@ -250,9 +250,15 @@ function parseOut(text) {
 
 // the part of the streamed text that is inside <answer>, holding back a half-written tag at the end
 function answerSoFar(acc) {
+  let seg;
   const i = acc.indexOf("<answer>");
-  if (i < 0) return "";
-  let seg = acc.slice(i + 8);
+  if (i >= 0) seg = acc.slice(i + 8);
+  else {
+    // the model sometimes leaves out the opening tag: then the answer is the text before the next tag
+    const t = acc.replace(/^\s+/, "");
+    if (!t || "<answer>".startsWith(t) || t.startsWith("<")) return "";
+    seg = t;
+  }
   const end = seg.search(/<\/answer>|<(?:refs|ask|general|next)>/);
   if (end >= 0) return seg.slice(0, end);
   const lt = seg.lastIndexOf("<");
@@ -270,6 +276,7 @@ function relay(upstream, waitUntil) {
     const watchdog = setTimeout(() => { try { upstream.ctl && upstream.ctl.abort(); } catch {} }, STREAM_TOTAL_MS);
     let acc = "", sent = 0, stop = null, failed = false;
     const usage = {};
+    const stats = { ev: {}, texts: 0, t0: Date.now(), first: null };
     try {
       await send("start", {});
       const reader = upstream.body.getReader();
@@ -287,9 +294,12 @@ function relay(upstream, waitUntil) {
           if (!line) continue;
           let d;
           try { d = JSON.parse(line.slice(5).trim()); } catch { continue; }
+          stats.ev[d.type] = (stats.ev[d.type] || 0) + 1;
           if (d.type === "message_start" && d.message && d.message.usage) Object.assign(usage, d.message.usage);
           else if (d.type === "content_block_delta" && d.delta && d.delta.type === "text_delta") {
             acc += d.delta.text;
+            stats.texts++;
+            if (stats.first === null) stats.first = Date.now() - stats.t0;
             const seg = answerSoFar(acc);
             if (seg.length > sent) { await send("delta", { t: seg.slice(sent) }); sent = seg.length; }
           } else if (d.type === "message_delta") {
@@ -310,7 +320,9 @@ function relay(upstream, waitUntil) {
     if (stop === "refusal") await send("done", { ok: false, reason: "refusal" });
     else {
       const out = parseOut(acc);
-      if (out.answer) await send("done", { ok: true, ...out, partial: failed || undefined, usage });
+      stats.head = acc.slice(0, 12);
+      stats.ms = Date.now() - stats.t0;
+      if (out.answer) await send("done", { ok: true, ...out, partial: failed || undefined, usage, stats });
       else await send("done", { ok: false, reason: failed ? "upstream" : "empty" });
     }
     console.log("usage", JSON.stringify(usage));
