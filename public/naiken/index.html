@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f5d4a">
+<title>内見チェックリスト</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a phone tool used walking between viewings, shared by the people looking
+   IDEA the agent's clipboard checklist plus the shop's wall map with numbered pins
+   PICTURE the map with numbered pins (map tab) and the checklist (property page)
+   COLOUR white ground, key-tag green band, sunny yellow for progress and the chosen pin, dark ink
+   TYPE Zen Kaku Gothic New 900 + 400
+   LAYOUT phone first: band with tabs, map on top, cards below; 900px+: cards left, map right */
+:root{color-scheme:light;--bg:#fff;--ink:#16201c;--sub:#55625c;--line:#dfe5e2;--band:#0f5d4a;--band2:#0b4a3b;--sun:#ffd23f;--ok:#0f8a5f;--tint:#f2f7f5;--warn:#b3261e;--note:#9a5200;--land:#f3f1ea;--park:#d6e7cc;--road:#ffffff;--rail:#6d7b8a;--water:#bcd9ec}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(16px,3vw,32px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--band);color:#fff;padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:16px}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand b{font-weight:900;font-size:17px}
+.back{color:#fff;font-weight:700;text-decoration:none;font-size:15px;min-height:36px;display:inline-flex;align-items:center}
+.pill{font-size:12px;background:var(--band2);padding:3px 10px;border-radius:99px;white-space:nowrap}
+.pill.err{background:var(--warn)}
+.tabs{display:flex;gap:6px;margin-top:12px}
+.tabs a{flex:1;text-align:center;padding:9px 6px;border-radius:10px;background:var(--band2);color:#fff;text-decoration:none;font-weight:700;font-size:15px;min-height:44px}
+.tabs a[aria-current=page]{background:#fff;color:var(--band)}
+.top h1{font-weight:900;font-size:clamp(26px,6vw,40px);line-height:1.2;margin:10px 0 4px}
+.lead{margin:8px 0 0;opacity:.9;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{background:var(--band2);border-radius:8px;padding:3px 10px;font-size:14px}
+.chips li.big{background:#fff;color:var(--band);font-weight:900}
+.prog{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.bar{flex:1 1 200px;height:12px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);border-radius:99px}
+.count{font-weight:900;font-size:19px;white-space:nowrap}
+.count small{font-size:14px;font-weight:400;opacity:.85}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.star{background:none;border:0;padding:4px;font-size:24px;line-height:1;cursor:pointer;color:rgba(255,255,255,.45);min-width:38px;min-height:42px}
+.star.on{color:var(--sun)}
+.tbtn{background:transparent;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:10px;padding:8px 12px;min-height:42px;cursor:pointer;font-weight:700;font-size:14px;text-decoration:none;display:inline-flex;align-items:center}
+.tbtn.warn{background:var(--warn);border-color:var(--warn)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.card{display:flex;gap:12px;border:1px solid var(--line);border-radius:16px;padding:12px;color:inherit;text-decoration:none;background:#fff;cursor:pointer;text-align:left;width:100%}
+.card:hover{background:var(--tint)}
+.card.sel{border:2px solid var(--band);background:var(--tint);padding:11px}
+.num{flex:0 0 28px;height:28px;border-radius:50%;background:var(--band);color:#fff;font-weight:900;display:grid;place-items:center;font-size:14px}
+.card.sel .num{background:var(--sun);color:var(--ink)}
+.thumb{flex:0 0 76px;height:76px;border-radius:10px;background:#e3eae7 center/cover no-repeat;display:grid;place-items:center;color:var(--sub);font-size:12px}
+.cbody{display:block;flex:1}
+.ct{display:block;font-size:17px;font-weight:900;line-height:1.35}
+.money{font-weight:900;color:var(--band)}
+.money small,.cs{font-weight:400;color:var(--sub);font-size:13px}
+.cp{display:block;margin-top:2px;font-size:13px;color:var(--sub);line-height:1.5}
+.mini{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mini .bar{height:7px;background:#e8eeeb;flex:1}
+.mini span{font-size:12px;color:var(--sub);white-space:nowrap}
+.stt{color:#d9a400;letter-spacing:1px}
+.addcard{border:2px dashed #b9c4bf;border-radius:16px;background:#fff;color:var(--band);font-weight:900;font-size:17px;min-height:100px;cursor:pointer;width:100%}
+.sorts{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.sorts button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;min-height:36px;font-size:13px;cursor:pointer}
+.sorts button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+.mapview{display:grid;grid-template-columns:minmax(0,1fr)}
+.mapbox{position:sticky;top:0;z-index:4;height:46svh;min-height:280px;background:var(--land);overflow:hidden;touch-action:none;border-bottom:1px solid var(--line)}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.zoom{position:absolute;left:10px;top:10px;display:grid;gap:4px;z-index:2}
+.zoom button{width:40px;height:40px;border-radius:8px;border:1px solid #b9c4bf;background:#fff;font-size:20px;font-weight:900;cursor:pointer}
+.mnote{position:absolute;right:8px;bottom:6px;font-size:11px;color:var(--sub);background:rgba(255,255,255,.85);padding:1px 6px;border-radius:6px}
+.pop{position:absolute;z-index:3;left:12px;right:12px;bottom:12px;background:#fff;border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.22);padding:10px;display:flex;gap:10px;max-width:420px;margin:0 auto}
+.pop img{flex:0 0 96px;width:96px;height:96px;object-fit:cover;border-radius:10px;cursor:zoom-in}
+.pop .pb{flex:1}
+.pop .x{position:absolute;right:6px;top:4px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--sub);min-width:36px;min-height:36px}
+.pop .r{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.pop .r a,.pop .r button{background:var(--band);color:#fff;border:0;border-radius:8px;padding:7px 10px;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer}
+.movebar{position:absolute;left:58px;right:10px;top:10px;z-index:3;background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 2px 10px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.movebar span{flex:1 1 160px}
+.mlist{padding-top:14px}
+.mlist .cards{grid-template-columns:minmax(0,1fr)}
+.mapnote{font-size:12px;color:var(--sub);margin:10px 0 0}
+@media(min-width:900px){.mapview{grid-template-columns:380px minmax(0,1fr);height:calc(100svh - var(--toph,150px))}.mlist{overflow:auto;padding:16px;border-right:1px solid var(--line);order:1}.mapbox{order:2;position:relative;height:auto}}
+form.prop{border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px;background:var(--tint);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+form.prop h3{grid-column:1/-1;margin:0;font-size:18px;font-weight:900}
+form.prop label{display:block;font-size:14px;font-weight:700}
+form.prop .wide{grid-column:1/-1}
+input[type=text],input[type=url],textarea{width:100%;border:1px solid #b9c4bf;border-radius:10px;padding:9px 11px;font-size:16px;background:#fff}
+textarea{min-height:150px;resize:vertical;line-height:1.6}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:0;background:var(--band);color:#fff;border-radius:10px;padding:9px 16px;min-height:44px;font-weight:700;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid #b9c4bf}
+.btn.small{min-height:36px;padding:6px 12px;font-size:14px}
+.photos{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-bottom:18px}
+.photos figure{margin:0;flex:0 0 min(78%,320px);scroll-snap-align:start}
+.photos img{width:100%;height:200px;object-fit:cover;border-radius:12px;display:block;cursor:zoom-in;background:#e3eae7}
+.photos figcaption{display:flex;justify-content:flex-end;margin-top:4px}
+.addphoto{flex:0 0 140px;scroll-snap-align:start;border:2px dashed #b9c4bf;border-radius:12px;height:200px;display:grid;place-items:center;text-align:center;color:var(--band);font-weight:900;cursor:pointer;background:#fff;padding:8px;position:relative}
+.addphoto input{position:absolute;width:1px;height:1px;opacity:0}
+.lb{position:fixed;inset:0;z-index:2000;background:rgba(10,14,12,.95);display:flex;flex-direction:column}
+.lb[hidden]{display:none}
+.lbbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;color:#fff}
+.lbbar button{background:#fff;color:var(--ink);border:0;border-radius:10px;padding:8px 14px;font-weight:700;min-height:42px;cursor:pointer}
+.lbimg{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center}
+.lbimg img{max-width:100%;max-height:100%;display:block}
+.lbimg.zoom{display:block}
+.lbimg.zoom img{max-width:none;max-height:none;width:220%}
+.secs{columns:2 440px;column-gap:20px}
+.sec{break-inside:avoid;border:1px solid var(--line);border-radius:16px;margin:0 0 18px;overflow:hidden;background:#fff}
+.sec h2{margin:0;font-size:18px;font-weight:900;padding:14px 16px 10px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.sec h2 em{font-style:normal;font-size:14px;font-weight:700;color:var(--sub);white-space:nowrap}
+.sec h2 em.done{color:var(--ok)}
+.it{border-top:1px solid var(--line)}
+.it.open{background:var(--tint)}
+.ihead{display:flex}
+.chk{flex:0 0 56px;background:none;border:0;cursor:pointer;display:grid;place-items:start center;padding:13px 0 0}
+.box{width:26px;height:26px;border:2px solid #9aa8a2;border-radius:7px;display:grid;place-items:center;background:#fff}
+.box svg{width:16px;height:16px;opacity:0}
+.chk[aria-pressed=true] .box{background:var(--ok);border-color:var(--ok)}
+.chk[aria-pressed=true] .box svg{opacity:1}
+.lab{flex:1;text-align:left;background:none;border:0;padding:12px 16px 12px 0;cursor:pointer;min-height:52px}
+.lab .t{display:block;font-weight:700}
+.done .lab .t{color:var(--sub)}
+.lab .h{display:block;font-size:14px;color:var(--sub)}
+.lab .n{display:block;font-size:14px;color:var(--note);font-weight:700}
+.tag{font-size:12px;background:#fff3c4;padding:1px 7px;border-radius:6px;margin-left:6px;font-weight:700;white-space:nowrap}
+.panel{padding:0 16px 14px 56px;display:grid;gap:8px}
+.panel label{font-size:13px;font-weight:700;color:var(--sub)}
+.addrow{border-top:1px solid var(--line);padding:12px 16px;background:var(--tint);display:grid;gap:8px}
+.scope{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--sub);align-items:center}
+.scope label{display:flex;gap:6px;align-items:center;min-height:32px;cursor:pointer}
+.box2{border:1px dashed #b9c4bf;border-radius:16px;padding:16px;display:grid;gap:10px;margin-bottom:18px}
+.h2{margin:0 0 8px;font-size:18px;font-weight:900}
+.memo{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:18px}
+.empty{border:1px dashed #b9c4bf;border-radius:16px;padding:24px;text-align:center;color:var(--sub)}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:3000}
+.toast[hidden]{display:none}
+.chk:focus-visible,.lab:focus-visible,.btn:focus-visible,.star:focus-visible,.tbtn:focus-visible,.card:focus-visible,.tabs a:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+@media(max-width:700px){.secs{columns:1}.panel{padding-left:16px}}
+</style>
+
+</head>
+<body>
+<div id="app"><header class="band top"><div class="wrap"><b>内見チェックリスト</b><p class="lead">読み込み中…</p></div></header></div>
+<div class="lb" id="lb" hidden><div class="lbbar"><span id="lbCap"></span><span class="row"><button type="button" id="lbZoom">拡大</button><button type="button" id="lbClose">閉じる</button></span></div><div class="lbimg" id="lbImg"><img alt=""></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const TEMPLATE = [
+  ['bring','持ち物',[['メジャー（5m以上）','家具・家電の置き場を測る'],['スマホ（充電しておく）','写真・動画で部屋を記録する'],['間取り図','寸法を書き込む'],['今の家具・家電のサイズのメモ','ベッド、ソファ、冷蔵庫、洗濯機']]],
+  ['safe','防犯・日当たり',[['窓の鍵が2つ（補助錠）付いているか',''],['面格子やシャッターがあるか','低い階は特に'],['道路や通路から部屋の中が見えないか','カーテンを開けて暮らせるか'],['オートロック・モニター付きインターホン',''],['日当たり','前の建物で光がさえぎられていないか'],['窓まわり・収納にカビやシミがないか','湿気のサイン']]],
+  ['sound','音・まわりの環境',[['壁を軽くたたいて響きを確かめる','高く響くと音が伝わりやすい'],['上の階の足音が聞こえるか',''],['窓を閉めたとき・開けたときの外の音',''],['夜の人通りと街灯の明るさ','できれば夕方以降にも歩いてみる'],['近くのスーパー・コンビニ',''],['駅までの実際の道のり','坂や暗い道がないか'],['ゴミ置き場・廊下・駐輪場がきれいか','管理の良し悪しがわかる']]],
+  ['two','二人暮らし',[['収納に二人分の服や荷物が入るか',''],['寝室にベッドが置けるか','ダブル1台か、シングル2台か'],['リビングにソファとテーブルが置けるか',''],['冷蔵庫・洗濯機置き場の寸法','幅・奥行き・防水パンの大きさ'],['洗面所と脱衣所の広さ','朝の支度が重なっても使えるか'],['キッチンの作業スペース','食器棚・レンジの置き場']]],
+  ['equip','設備',[['水圧と、お湯が出るまでの時間','キッチン・洗面・浴室'],['排水口のにおい',''],['換気扇が動くか（キッチン・浴室・トイレ）','音、汚れ、吸い込みの強さ'],['コンセントの数と位置','テレビ・デスク・ベッドまわり'],['ネット回線の種類','光回線が引けるか'],['ガスの種類','都市ガスかプロパンか（プロパンは割高）'],['エアコンの製造年','古いと電気代が高い'],['網戸とカーテンレール','窓のサイズも測っておく'],['スマホの電波が入るか','低い階や奥の部屋は弱いことがある'],['給湯器・浴室乾燥・追い焚きが動くか','']]],
+  ['left','残置物・傷',[['前の入居者の残置物がないか','あれば撤去してもらえるか'],['エアコン・照明などは「設備」か「残置物」か','残置物は壊れても直してもらえない'],['床・壁・ドアの傷や汚れ','入居前に写真を撮って伝えておくと退去時に揉めない']]],
+  ['ask','不動産会社に聞くこと・交渉',[['初期費用の見積もりをもらう','仲介手数料・保証料・鍵交換・清掃費など'],['仲介手数料はいくらか','原則は家賃0.5か月分＋税'],['礼金を下げられないか','「予算がぎりぎり。なくなれば今日申し込みます」'],['無理ならフリーレントを相談','家賃1か月分が無料になる'],['任意のサポートやオプションは外せるか',''],['入居できる日と家賃が発生する日',''],['前の入居者が出た理由・虫が出やすいか',''],['退去時にかかる費用','クリーニング代、短期解約の違約金']]]
+];
+const FIELDS = [['name','物件名（必須）','例：パークフロント・ワン 101',1],['address','住所','例：奈良県奈良市橋本町',1],['rentYen','家賃（円）','80000'],['commonYen','共益費・管理費（円）','5000'],['depositYen','敷金（円）','0'],['keymoneyYen','礼金（円）','100000'],['layout','間取り','1LDK'],['areaM2','広さ（㎡）','42.72'],['access','駅・徒歩','例：近鉄奈良 徒歩6分'],['walkMin','最寄り駅まで徒歩（分）','6'],['visit','内見の日時','例：12/14（日）11:00'],['extra','その他（築年・階・条件など）','例：2015年築・1階・ペット相談',1],['url','物件ページのURL','https://…',1]];
+/* simple map of central Nara: lat/lng box, stations, rails, main streets, park */
+const BOX = { n: 34.698, s: 34.666, w: 135.800, e: 135.840 };
+const STATIONS = [['近鉄奈良',34.6846,135.8282],['JR奈良',34.6810,135.8197],['新大宮',34.6878,135.8113],['京終',34.6696,135.8217]];
+const RAILS = [[[34.6895,135.800],[34.6878,135.8113],[34.6866,135.8190],[34.6846,135.8282]],[[34.698,135.8178],[34.6900,135.8185],[34.6810,135.8197],[34.6740,135.8205],[34.6696,135.8217],[34.666,135.8222]]];
+const ROADS = [[[34.6858,135.800],[34.6858,135.8300]],[[34.6812,135.8197],[34.6812,135.8312]],[[34.698,135.8290],[34.666,135.8290]],[[34.6760,135.800],[34.6760,135.840]],[[34.698,135.8240],[34.666,135.8245]]];
+const PARK = [[34.6905,135.8335],[34.6905,135.840],[34.6780,135.840],[34.6780,135.8335]];
+const POND = [34.6807, 135.8312];
+
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => { const a = new Uint8Array(8); crypto.getRandomValues(a); return Array.from(a, b => (b % 36).toString(36)).join(''); };
+const clone = o => JSON.parse(JSON.stringify(o || null));
+const num = v => { const n = parseFloat(String(v == null ? '' : v).replace(/[,，円㎡\s]/g, '')); return isFinite(n) ? n : null; };
+const yen = n => n == null ? '' : n.toLocaleString('ja-JP') + '円';
+const man = n => n == null ? '' : (n === 0 ? '0円' : (n / 10000).toFixed(1).replace(/\.0$/, '') + '万円');
+const monthly = p => { const r = num(p.rentYen); return r == null ? null : r + (num(p.commonYen) || 0); };
+const httpsUrl = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch (e) { return ''; } };
+const imgUrl = ph => ph && ph.id ? API + 'photo/' + encodeURIComponent(ph.id) : '';
+const tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const makeTemplate = () => TEMPLATE.map(([id, title, items]) => ({ id, title, items: items.map(([text, hint], i) => ({ id: id + i, text, hint })) }));
+
+const API = '/naiken/api/';
+let authed = null, setup = true, assets = null, props = [], template = null, status = 'load', loaded = false;
+let sel = null, sortBy = 'monthly', openItem = null, showForm = false, editing = false, armed = null, moving = null, popFor = null;
+const app = document.getElementById('app');
+
+function setStatus(s) { status = s; const el = document.getElementById('pill'); if (el) { el.textContent = { load: '読み込み中…', saving: '保存中…', saved: '保存済み・みんなと共有中', offline: 'つながりません', }[s] || ''; el.className = 'pill' + (s === 'offline' ? ' err' : ''); } }
+const toastEl = document.getElementById('toast');
+function toast(m) { toastEl.textContent = m; toastEl.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { toastEl.hidden = true; }, 3200); }
+
+/* ---- store: /naiken/api (Cloudflare D1), one document per property plus the shared template ---- */
+const findProp = id => props.find(p => p.id === id);
+const writes = {}, pending = {}, gone = new Set();
+let lastSig = '', tplPending = 0, pollTimer = null;
+async function api(method, path, body, type) {
+  const opt = { method, headers: {}, credentials: 'same-origin' };
+  if (body !== undefined) { opt.headers['content-type'] = type || 'application/json'; opt.body = type ? body : JSON.stringify(body); }
+  let res;
+  try { res = await fetch(API + path, opt); } catch (e) { throw Object.assign(new Error('offline'), { code: 'offline' }); }
+  let j = null; try { j = await res.json(); } catch (e) {}
+  if (res.status === 401 && path !== 'login') { if (authed !== false) { authed = false; render(); } throw Object.assign(new Error('login'), { code: 'login' }); }
+  if (!res.ok) throw Object.assign(new Error((j && j.reason) || 'http'), { code: (j && j.reason) || 'http', status: res.status });
+  return j;
+}
+async function saveProp(p) {
+  const id = p.id, body = clone(p); delete body.id;
+  pending[id] = (pending[id] || 0) + 1;
+  writes[id] = (writes[id] || Promise.resolve()).then(async () => {
+    setStatus('saving');
+    try { await api('PUT', 'prop/' + encodeURIComponent(id), body); setStatus('saved'); }
+    catch (e) { if (e.code !== 'login') { setStatus('offline'); toast('保存できませんでした。電波のよいところでもう一度操作してください。'); } }
+    finally { pending[id]--; }
+  });
+  return writes[id];
+}
+function change(pid, fn, opts) { const p = findProp(pid); if (!p) return; fn(p); if (!opts || opts.render !== false) render(); saveProp(p); }
+async function saveTemplate() { tplPending++; try { await api('PUT', 'template', { secs: template }); } catch (e) {} finally { tplPending--; } }
+async function delProp(pid) { gone.add(pid); props = props.filter(p => p.id !== pid); render(); try { await api('DELETE', 'prop/' + encodeURIComponent(pid)); } catch (e) { toast('削除できませんでした。'); } finally { gone.delete(pid); } }
+
+/* read everything; keep local copies of properties that are still being saved */
+async function pull() {
+  const r = await api('GET', 'state');
+  loaded = true;
+  const sig = JSON.stringify([r.props, r.template]);
+  if (sig === lastSig) return;
+  lastSig = sig;
+  if (!tplPending) template = r.template && r.template.length ? clone(r.template) : null;
+  const remote = r.props.filter(p => !gone.has(p.id));
+  const ids = new Set(remote.map(p => p.id));
+  props = remote.map(p => (pending[p.id] || moving === p.id) ? (findProp(p.id) || p) : p)
+    .concat(props.filter(p => !ids.has(p.id) && pending[p.id]))
+    .sort((a, b) => (a.order || 0) - (b.order || 0));
+  softRender();
+}
+async function boot() {
+  try { await pull(); authed = true; assets = true; setStatus('saved'); render(); }
+  catch (e) {
+    if (e.code === 'login') return;
+    if (e.code === 'not_configured') { setup = false; render(); return; }
+    setStatus('offline'); setTimeout(boot, 5000); return;
+  }
+  clearInterval(pollTimer);
+  pollTimer = setInterval(() => { if (authed && document.visibilityState === 'visible') pull().then(() => { if (status === 'offline') setStatus('saved'); }, e => { if (e.code === 'offline') setStatus('offline'); }); }, 8000);
+}
+document.addEventListener('visibilitychange', () => { if (authed && document.visibilityState === 'visible') pull().catch(() => {}); });
+function renderLogin() {
+  if (!setup) return `<header class="band top"><div class="wrap"><b>内見チェックリスト</b><p class="lead">まだ準備中です。Cloudflare Pages に D1 の「DB」と、合言葉のシークレット「NAIKEN_PASS」を設定してください。</p></div></header>`;
+  return `<header class="band top"><div class="wrap"><b>内見チェックリスト</b><h1>合言葉を入れてください</h1><p class="lead">物件の情報は、合言葉を知っている人だけが見られます。一度入れると、この端末では半年間入れなくても開けます。</p></div></header><main class="band"><div class="wrap"><form class="prop" id="loginForm" style="max-width:520px"><div class="wide"><label for="pass">合言葉</label><input type="password" id="pass" name="pass" autocomplete="current-password" required style="width:100%;border:1px solid #b9c4bf;border-radius:10px;padding:9px 11px;font-size:16px;background:#fff"></div><div class="wide"><button class="btn" type="submit">開く</button></div></form></div></main>`;
+}
+
+/* bring in data exported from the earlier claude.ai version: {template, props:[{..., photos:[{type, data(base64)}]}]} */
+async function importFile(file) {
+  let d;
+  try { d = JSON.parse(await file.text()); } catch (e) { toast('読み込めないファイルです。'); return; }
+  if (!d || !Array.isArray(d.props)) { toast('内見チェックリストのデータではありません。'); return; }
+  let n = 0;
+  for (const src of d.props) {
+    const p = clone(src); if (!p || typeof p !== 'object') continue;
+    if (!/^[a-z0-9]{4,24}$/.test(String(p.id || ''))) p.id = uid();
+    const photos = [];
+    for (const ph of (p.photos || [])) {
+      if (!ph || !ph.data) continue;
+      toast(`取り込み中…（${n + 1}/${d.props.length}件目の写真）`);
+      try {
+        const bin = atob(ph.data), a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+        const r = await api('POST', 'photo?prop=' + encodeURIComponent(p.id), new Blob([a], { type: ph.type || 'image/jpeg' }), ph.type || 'image/jpeg');
+        photos.push({ id: r.id });
+      } catch (e) { toast('写真を送れませんでした。もう一度取り込んでください。'); return; }
+    }
+    p.photos = photos;
+    const old = findProp(p.id); if (old) Object.assign(old, p); else props.push(p);
+    await saveProp(p); n++;
+  }
+  if (Array.isArray(d.template) && d.template.length) { template = clone(d.template); await saveTemplate(); }
+  lastSig = ''; await pull().catch(() => {});
+  render(); toast(`${n}件の物件を取り込みました`);
+}
+
+const tpl = () => template && template.length ? template : makeTemplate();
+function newProp(f) {
+  const p = { id: uid(), order: Date.now(), stars: 0, memo: '', photos: [], lat: null, lng: null, approx: true, secs: tpl().map(s => ({ id: s.id, title: s.title, custom: !!s.custom, items: s.items.map(i => ({ id: i.id, text: i.text, hint: i.hint || '', done: false, note: '' })) })) };
+  FIELDS.forEach(([k]) => { p[k] = f[k] || ''; });
+  return p;
+}
+
+/* ---- map ---- */
+let view = null; /* {cx, cy, z} in lat/lng center + zoom */
+const resetView = () => { view = { lat: (BOX.n + BOX.s) / 2 + 0.003, lng: (BOX.w + BOX.e) / 2 - 0.002, z: 1 }; };
+resetView();
+function proj(W, H) {
+  const spanLng = (BOX.e - BOX.w) / view.z, kx = W / spanLng, ky = kx * 1.216; /* 1/cos(34.68°) */
+  return { x: lng => W / 2 + (lng - view.lng) * kx, y: lat => H / 2 - (lat - view.lat) * ky, lng: x => view.lng + (x - W / 2) / kx, lat: y => view.lat - (y - H / 2) / ky };
+}
+const numberOf = pid => props.findIndex(p => p.id === pid) + 1;
+function drawMap() {
+  const box = document.getElementById('mapbox'); if (!box) return;
+  const svg = box.querySelector('svg'), W = box.clientWidth, H = box.clientHeight; if (!W || !H) return;
+  const P = proj(W, H), pt = ([la, ln]) => `${P.x(ln).toFixed(1)},${P.y(la).toFixed(1)}`;
+  let s = `<rect width="${W}" height="${H}" fill="var(--land)"/>`;
+  s += `<polygon points="${PARK.map(pt).join(' ')}" fill="var(--park)"/><text x="${P.x(135.836)}" y="${P.y(34.6845)}" font-size="13" fill="#4b6b3e" text-anchor="middle">奈良公園</text>`;
+  s += `<circle cx="${P.x(POND[1])}" cy="${P.y(POND[0])}" r="${Math.max(4, 6 * view.z)}" fill="var(--water)"/>`;
+  ROADS.forEach(r => { s += `<polyline points="${r.map(pt).join(' ')}" fill="none" stroke="#fff" stroke-width="${5 + view.z}" stroke-linecap="round"/>`; });
+  RAILS.forEach(r => { s += `<polyline points="${r.map(pt).join(' ')}" fill="none" stroke="var(--rail)" stroke-width="4"/><polyline points="${r.map(pt).join(' ')}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="8 8"/>`; });
+  STATIONS.forEach(([n, la, ln]) => { const x = P.x(ln), y = P.y(la); s += `<rect x="${x - 7}" y="${y - 7}" width="14" height="14" fill="#fff" stroke="var(--ink)" stroke-width="2.5"/><text x="${x + 11}" y="${y + 5}" font-size="13" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--land)" stroke-width="4">${esc(n)}</text>`; });
+  props.forEach(p => {
+    if (p.lat == null) return;
+    const x = P.x(p.lng), y = P.y(p.lat), on = p.id === sel;
+    s += `<g class="pin" data-pin="${esc(p.id)}" style="cursor:${moving === p.id ? 'grab' : 'pointer'}"><path d="M${x} ${y} l-14 -22 a17 17 0 1 1 28 0z" fill="${on ? 'var(--sun)' : 'var(--band)'}" stroke="#fff" stroke-width="2" ${p.approx ? 'stroke-dasharray="4 3"' : ''}/><text x="${x}" y="${y - 25}" font-size="15" font-weight="900" text-anchor="middle" fill="${on ? 'var(--ink)' : '#fff'}">${numberOf(p.id)}</text></g>`;
+  });
+  svg.innerHTML = s;
+}
+function pinPop() {
+  const box = document.getElementById('mapbox'); if (!box) return;
+  let el = box.querySelector('.pop'); if (el) el.remove();
+  const p = popFor && findProp(popFor); if (!p || moving) return;
+  const m = monthly(p), ph = (p.photos || [])[0];
+  el = document.createElement('div'); el.className = 'pop';
+  el.innerHTML = `${ph ? `<img src="${esc(imgUrl(ph))}" alt="" data-lb="${esc(p.id)}" data-i="0">` : ''}<div class="pb"><b>${numberOf(p.id)}. ${esc(p.name)}</b><div>${m != null ? `<span class="money">${esc(yen(m))}</span><span class="cs">／月</span>` : ''}${num(p.keymoneyYen) != null ? `<span class="cs">・礼金${esc(man(num(p.keymoneyYen)))}</span>` : ''}</div><div class="cs">${esc([p.layout, num(p.areaM2) != null ? p.areaM2 + '㎡' : '', (p.access || '').split('／')[0]].filter(Boolean).join('・'))}</div><div class="r"><a href="#p-${esc(p.id)}">詳しく見る</a>${p.address ? `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.address)}" target="_blank" rel="noopener">正確な場所（Googleマップ）</a>` : ''}</div></div><button class="x" type="button" data-act="closePop" aria-label="閉じる">×</button>`;
+  box.appendChild(el);
+}
+function centerOn(p) { if (p && p.lat != null) { view.lat = p.lat; view.lng = p.lng; view.z = Math.max(view.z, 1.6); } }
+function bindMap() {
+  const box = document.getElementById('mapbox'); if (!box) return;
+  let drag = null;
+  box.addEventListener('pointerdown', e => {
+    if (e.target.closest('.zoom,.pop,.movebar')) return;
+    const pin = e.target.closest('[data-pin]');
+    drag = { x: e.clientX, y: e.clientY, lat: view.lat, lng: view.lng, pin: pin && moving === pin.dataset.pin ? pin.dataset.pin : null, tap: pin ? pin.dataset.pin : null, moved: false };
+    box.setPointerCapture(e.pointerId);
+  });
+  box.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+    const P = proj(box.clientWidth, box.clientHeight);
+    if (drag.pin) { const r = box.getBoundingClientRect(); const p = findProp(drag.pin); p._lat = P.lat(e.clientY - r.top); p._lng = P.lng(e.clientX - r.left); p.lat = p._lat; p.lng = p._lng; drawMap(); return; }
+    view.lng = drag.lng - (P.lng(dx + box.clientWidth / 2) - view.lng); view.lat = drag.lat - (P.lat(dy + box.clientHeight / 2) - view.lat); drawMap();
+  });
+  box.addEventListener('pointerup', () => {
+    if (drag && !drag.moved && drag.tap && !moving) { sel = drag.tap; popFor = drag.tap; drawMap(); pinPop(); app.querySelectorAll('.card[data-pid]').forEach(c => c.classList.toggle('sel', c.dataset.pid === sel)); const c = app.querySelector(`.card[data-pid="${CSS.escape(sel)}"]`); if (c) c.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    drag = null;
+  });
+  new ResizeObserver(drawMap).observe(box);
+}
+
+/* ---- rendering ---- */
+const route = () => { const h = location.hash; let m = h.match(/^#p-([a-z0-9]+)$/); if (m) return { v: 'prop', pid: m[1] }; m = h.match(/^#map(?:-([a-z0-9]+))?$/); if (m) return { v: 'map', pid: m[1] }; return { v: 'list' }; };
+const counts = p => { let t = 0, d = 0; (p.secs || []).forEach(s => s.items.forEach(i => { t++; if (i.done) d++; })); return [d, t]; };
+const starsText = n => '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
+const busy = () => { const a = document.activeElement; return a && app.contains(a) && /^(INPUT|TEXTAREA)$/.test(a.tagName); };
+let needRender = false;
+function softRender() { if (busy() || moving) needRender = true; else render(); }
+app.addEventListener('focusout', () => setTimeout(() => { if (needRender && !busy() && !moving) render(); }, 0));
+const header = (v, inner) => `<header class="band top" id="top"><div class="wrap"><div class="brand"><b>内見チェックリスト</b><span class="pill" id="pill"></span></div><nav class="tabs"><a href="#" ${v === 'list' ? 'aria-current="page"' : ''}>チェックリスト</a><a href="#map" ${v === 'map' ? 'aria-current="page"' : ''}>地図で比べる</a></nav>${inner || ''}</div></header>`;
+function card(p, btn) {
+  const [d, t] = counts(p), m = monthly(p), ph = (p.photos || [])[0];
+  const open = btn ? `button type="button" data-act="pick"` : `a href="#p-${esc(p.id)}"`, close = btn ? 'button' : 'a';
+  return `<${open} class="card${btn && p.id === sel ? ' sel' : ''}" data-pid="${esc(p.id)}"><span class="num">${numberOf(p.id)}</span><span class="thumb" ${ph ? `style="background-image:url('${esc(imgUrl(ph))}')"` : ''}>${ph ? '' : '写真なし'}</span><span class="cbody"><span class="ct">${esc(p.name || '名前なし')}</span><span class="money">${m != null ? esc(yen(m)) + '<small>／月</small>' : '<small>家賃未入力</small>'}</span>${num(p.keymoneyYen) != null ? `<span class="cs">・礼金${esc(man(num(p.keymoneyYen)))}</span>` : ''}<span class="cp">${esc([p.layout, num(p.areaM2) != null ? p.areaM2 + '㎡' : ''].filter(Boolean).join(' '))}${p.access ? '・' + esc(p.access.split('／')[0]) : ''}${p.visit ? `<br>内見 ${esc(p.visit)}` : ''}</span><span class="mini"><span class="bar"><i style="width:${t ? d / t * 100 : 0}%"></i></span><span>${d}/${t}</span>${p.stars ? `<span class="stt">${starsText(p.stars)}</span>` : ''}</span></span></${close}>`;
+}
+function form(p) {
+  return `<form class="prop" id="propForm" data-pid="${p ? esc(p.id) : ''}"><h3>${p ? '物件の情報を直す' : '物件を追加'}</h3>${FIELDS.map(([k, l, ph, w]) => `<div${w ? ' class="wide"' : ''}><label for="f-${k}">${l}</label><input type="text" id="f-${k}" name="${k}" value="${esc(p ? p[k] : '')}" placeholder="${esc(ph)}"${k === 'name' ? ' required' : ''}></div>`).join('')}<div class="wide row"><button class="btn" type="submit">${p ? '保存する' : '追加する'}</button><button class="btn ghost" type="button" data-act="cancelForm">やめる</button></div></form>`;
+}
+function renderList() {
+  return header('list', '<p class="lead">物件ごとに確認したことを記録できます。合言葉を知っている人みんなで見て編集できます。</p>') + `<main class="band"><div class="wrap">${loaded || props.length ? `<div class="cards">${props.map(p => card(p)).join('')}<button class="addcard" type="button" data-act="newProp">＋ 物件を追加</button></div>` : '<div class="empty">読み込み中…</div>'}${showForm ? form(null) : ''}${loaded ? `<p class="mapnote" style="margin-top:24px"><label class="btn small ghost" style="display:inline-flex;align-items:center;cursor:pointer">データを取り込む（前のページから書き出したファイル）<input type="file" accept="application/json,.json" data-import hidden></label></p>` : ''}</div></main>`;
+}
+function order() {
+  const key = { monthly: p => monthly(p), key: p => (num(p.keymoneyYen) || 0) + (num(p.depositYen) || 0), area: p => -(num(p.areaM2) || 0), walk: p => num(p.walkMin), stars: p => -(p.stars || 0) }[sortBy];
+  return props.slice().sort((a, b) => { const x = key(a), y = key(b); return (x == null) - (y == null) || (x || 0) - (y || 0); });
+}
+function renderMap() {
+  const sorts = [['monthly', '月額が安い順'], ['key', '敷金・礼金が安い順'], ['area', '広い順'], ['walk', '駅に近い順'], ['stars', '評価順']];
+  return header('map') + `<div class="mapview"><div class="mapbox" id="mapbox"><svg role="img" aria-label="物件の簡易地図"></svg><div class="zoom"><button type="button" data-act="zin" aria-label="拡大">＋</button><button type="button" data-act="zout" aria-label="縮小">−</button></div>${moving ? `<div class="movebar"><span>ピンをドラッグして、正しい場所に動かしてください。</span><button class="btn small" type="button" data-act="moveSave">この位置で保存</button><button class="btn small ghost" type="button" data-act="moveCancel">やめる</button></div>` : ''}<span class="mnote">簡易地図・ピンはおおよその位置</span></div>
+    <div class="mlist band"><div class="sorts">${sorts.map(([k, l]) => `<button type="button" data-act="sort" data-v="${k}" aria-pressed="${sortBy === k}">${l}</button>`).join('')}</div><div class="cards">${order().map(p => card(p, true)).join('')}</div><p class="mapnote">月額は家賃＋共益費・管理費。地図は駅と主な道だけの簡易地図です。正確な場所はピンを押して「Googleマップ」で確認できます。ずれているピンは物件の画面の「地図の位置を直す」で動かせます。</p></div></div>`;
+}
+function renderProp(p) {
+  const [d, t] = counts(p), url = httpsUrl(p.url), m = monthly(p);
+  const chips = [m != null ? `<li class="big">${esc(yen(m))}／月</li>` : '', num(p.rentYen) != null ? `<li>家賃 ${esc(yen(num(p.rentYen)))}</li>` : '', num(p.commonYen) ? `<li>共益費 ${esc(yen(num(p.commonYen)))}</li>` : '', `<li>敷金 ${esc(man(num(p.depositYen)) || '-')}・礼金 ${esc(man(num(p.keymoneyYen)) || '-')}</li>`, (p.layout || p.areaM2) ? `<li>${esc([p.layout, p.areaM2 ? p.areaM2 + '㎡' : ''].filter(Boolean).join(' '))}</li>` : '', p.access ? `<li>${esc(p.access)}</li>` : '', p.address ? `<li>${esc(p.address)}</li>` : '', p.extra ? `<li>${esc(p.extra)}</li>` : '', p.visit ? `<li>内見 ${esc(p.visit)}</li>` : ''].join('');
+  const inTpl = iid => (template || []).some(s => s.items.some(i => i.id === iid));
+  const photos = (p.photos || []).map((ph, i) => `<figure><img src="${esc(imgUrl(ph))}" alt="${esc(p.name)}の写真${i + 1}" loading="lazy" data-lb="${esc(p.id)}" data-i="${i}"><figcaption><button class="btn small ghost" type="button" data-act="delPhoto" data-i="${i}">${armed === 'ph' + i ? 'もう一度押すと削除' : '削除'}</button></figcaption></figure>`).join('');
+  const secs = (p.secs || []).map(s => {
+    const sd = s.items.filter(i => i.done).length, all = s.items.length && sd === s.items.length;
+    return `<section class="sec"><h2>${esc(s.title)}<em class="${all ? 'done' : ''}">${all ? '完了' : `${sd}/${s.items.length}`}</em></h2>${s.items.map(i => {
+      const key = s.id + '/' + i.id, open = openItem === key;
+      return `<div class="it${i.done ? ' done' : ''}${open ? ' open' : ''}"><div class="ihead"><button class="chk" type="button" aria-pressed="${!!i.done}" aria-label="チェック" data-act="toggle" data-sid="${esc(s.id)}" data-iid="${esc(i.id)}"><span class="box">${tick}</span></button><button class="lab" type="button" data-act="openItem" data-key="${esc(key)}" aria-expanded="${open}"><span class="t">${esc(i.text)}${i.custom ? '<span class="tag">追加</span>' : ''}</span>${i.hint ? `<span class="h">${esc(i.hint)}</span>` : ''}${i.note ? `<span class="n">メモ：${esc(i.note)}</span>` : ''}</button></div>${open ? `<div class="panel"><label for="n-${esc(i.id)}">メモ（寸法・聞いた答えなど）</label><input type="text" id="n-${esc(i.id)}" data-note data-sid="${esc(s.id)}" data-iid="${esc(i.id)}" value="${esc(i.note)}"><label for="e-${esc(i.id)}">項目の名前</label><div class="row"><input type="text" id="e-${esc(i.id)}" value="${esc(i.text)}" style="flex:1 1 200px"><button class="btn small" type="button" data-act="editItem" data-sid="${esc(s.id)}" data-iid="${esc(i.id)}">名前を保存</button></div><div class="row"><button class="btn small ghost" type="button" data-act="delItem" data-sid="${esc(s.id)}" data-iid="${esc(i.id)}">${armed === 'di' + i.id ? 'もう一度押すと削除' : 'この物件から削除'}</button>${inTpl(i.id) ? `<button class="btn small ghost" type="button" data-act="delItemAll" data-sid="${esc(s.id)}" data-iid="${esc(i.id)}">${armed === 'da' + i.id ? 'もう一度押すと全部から削除' : '全部の物件から削除'}</button>` : ''}</div></div>` : ''}</div>`;
+    }).join('')}<form class="addrow" data-sid="${esc(s.id)}"><div class="row"><input type="text" name="text" placeholder="確認したいことを追加" aria-label="${esc(s.title)}に項目を追加" style="flex:1 1 200px"><button class="btn small" type="submit">追加</button></div><div class="scope"><label><input type="radio" name="scope" value="one" checked>この物件だけ</label><label><input type="radio" name="scope" value="all">全部の物件に</label>${s.custom ? `<button class="btn small ghost" type="button" data-act="delSec" data-sid="${esc(s.id)}">${armed === 'ds' + s.id ? 'もう一度押すとセクションを削除' : 'このセクションを削除'}</button>` : ''}</div></form></section>`;
+  }).join('');
+  return `<header class="band top" id="top"><div class="wrap"><div class="brand"><a class="back" href="#">‹ 物件一覧</a><span class="pill" id="pill"></span></div><h1>${numberOf(p.id)}. ${esc(p.name || '名前なし')}</h1><ul class="chips">${chips}</ul><div class="prog"><div class="bar"><i style="width:${t ? d / t * 100 : 0}%"></i></div><div class="count">${d} <small>/ ${t} チェック済み</small></div></div><div class="tools"><div role="group" aria-label="評価">${[1, 2, 3, 4, 5].map(n => `<button class="star${n <= (p.stars || 0) ? ' on' : ''}" type="button" data-act="stars" data-v="${n}" aria-label="${n}つ星">★</button>`).join('')}</div><a class="tbtn" href="#map-${esc(p.id)}">地図で見る</a>${url ? `<a class="tbtn" href="${esc(url)}" target="_blank" rel="noopener noreferrer">物件ページ</a>` : ''}<button class="tbtn" type="button" data-act="editProp">情報を直す</button><button class="tbtn" type="button" data-act="movePin">地図の位置を直す</button><button class="tbtn${armed === 'dp' ? ' warn' : ''}" type="button" data-act="delProp">${armed === 'dp' ? 'もう一度押すと物件を削除' : '物件を削除'}</button></div></div></header>
+  <main class="band"><div class="wrap">${editing ? form(p) : ''}<h2 class="h2" style="margin-top:${editing ? '20px' : '0'}">写真</h2><div class="photos">${photos}${assets ? `<label class="addphoto">＋ 写真を追加<br><small style="font-weight:400;color:var(--sub)">チラシ・内見の写真</small><input type="file" accept="image/*" multiple data-upload="${esc(p.id)}"></label>` : ''}</div><div class="secs">${secs}</div><form class="box2" id="secForm"><h2 class="h2">セクションを追加</h2><div class="row"><input type="text" name="title" placeholder="例：駐車場まわり" aria-label="セクションの名前" style="flex:1 1 200px"><button class="btn small" type="submit">追加</button></div><div class="scope"><label><input type="radio" name="scope" value="one" checked>この物件だけ</label><label><input type="radio" name="scope" value="all">全部の物件に</label></div></form><section class="memo"><h2 class="h2">この物件のメモ</h2><textarea id="pmemo" aria-label="この物件のメモ" placeholder="気づいたこと、費用の内訳、よかった点、気になった点">${esc(p.memo)}</textarea></section></div></main>`;
+}
+function render() {
+  needRender = false;
+  if (!authed || !setup) { app.innerHTML = authed === null && setup ? `<header class="band top"><div class="wrap"><b>内見チェックリスト</b><p class="lead">読み込み中…</p></div></header>` : renderLogin(); return; }
+  const r = route(), p = r.v === 'prop' ? findProp(r.pid) : null;
+  if (r.v === 'prop' && !p && loaded) { history.replaceState(null, '', location.pathname); return render(); }
+  if (r.v === 'map') {
+    if (r.pid && r.pid !== render.focused) { render.focused = r.pid; sel = r.pid; popFor = moving ? null : r.pid; centerOn(findProp(r.pid)); }
+    app.innerHTML = renderMap(); bindMap();
+    const top = document.getElementById('top'); document.documentElement.style.setProperty('--toph', top.offsetHeight + 'px');
+    drawMap(); pinPop();
+  } else app.innerHTML = p ? renderProp(p) : (r.v === 'prop' ? header('list') + '<main class="band"><div class="empty">読み込み中…</div></main>' : renderList());
+  setStatus(status);
+}
+
+/* ---- photos ---- */
+async function shrink(file) {
+  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+  let max = 2000, q = 0.82;
+  for (let k = 0; k < 5; k++) {
+    const s = Math.min(1, max / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    const b = await new Promise(res => c.toBlob(res, 'image/jpeg', q));
+    if (b && b.size < 1500000) return b;
+    max = Math.round(max * 0.8); q = Math.max(0.6, q - 0.06);
+  }
+  throw new Error('big');
+}
+async function upload(pid, files) {
+  if (!assets) { toast('写真を追加する権限がありません。'); return; }
+  let n = 0;
+  for (const f of files) {
+    toast(`写真を送っています（${n + 1}/${files.length}）…`);
+    try { const b = await shrink(f); const a = await api('POST', 'photo?prop=' + encodeURIComponent(pid), b, 'image/jpeg'); change(pid, p => { p.photos = p.photos || []; p.photos.push({ id: a.id }); }); n++; }
+    catch (e) { toast('送れなかった写真があります。もう一度試してください。'); return; }
+  }
+  toast(`写真を${n}枚追加しました`);
+}
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg');
+function openLb(pid, i) { const p = findProp(pid); if (!p || !p.photos || !p.photos[i]) return; lbImg.classList.remove('zoom'); document.getElementById('lbZoom').textContent = '拡大'; lbImg.querySelector('img').src = imgUrl(p.photos[i]); document.getElementById('lbCap').textContent = `${p.name}（${i + 1}/${p.photos.length}）`; lb.dataset.pid = pid; lb.dataset.i = i; lb.hidden = false; }
+document.getElementById('lbClose').addEventListener('click', () => { lb.hidden = true; });
+document.getElementById('lbZoom').addEventListener('click', e => { e.target.textContent = lbImg.classList.toggle('zoom') ? '全体' : '拡大'; });
+document.addEventListener('keydown', e => { if (lb.hidden) return; if (e.key === 'Escape') lb.hidden = true; const p = findProp(lb.dataset.pid); if (!p) return; if (e.key === 'ArrowRight') openLb(p.id, Math.min(p.photos.length - 1, +lb.dataset.i + 1)); if (e.key === 'ArrowLeft') openLb(p.id, Math.max(0, +lb.dataset.i - 1)); });
+document.addEventListener('click', e => { const t = e.target.closest('[data-lb]'); if (t) { e.preventDefault(); openLb(t.dataset.lb, +t.dataset.i || 0); } });
+
+/* ---- events ---- */
+function arm(k) { if (armed === k) { armed = null; return true; } armed = k; clearTimeout(arm.t); arm.t = setTimeout(() => { armed = null; softRender(); }, 3000); render(); return false; }
+const itemOf = (p, sid, iid) => { const s = (p.secs || []).find(x => x.id === sid); return s && s.items.find(i => i.id === iid); };
+app.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const r = route(), pid = r.pid, a = b.dataset.act, sid = b.dataset.sid, iid = b.dataset.iid;
+  if (a === 'newProp') { showForm = true; render(); document.getElementById('f-name').focus(); }
+  else if (a === 'cancelForm') { showForm = false; editing = false; render(); }
+  else if (a === 'editProp') { editing = !editing; render(); }
+  else if (a === 'delProp') { if (arm('dp')) { location.hash = ''; delProp(pid); } }
+  else if (a === 'stars') { const v = +b.dataset.v; change(pid, p => { p.stars = p.stars === v ? 0 : v; }); }
+  else if (a === 'toggle') change(pid, p => { const it = itemOf(p, sid, iid); if (it) it.done = !it.done; });
+  else if (a === 'openItem') { openItem = openItem === b.dataset.key ? null : b.dataset.key; render(); }
+  else if (a === 'editItem') { const v = (document.getElementById('e-' + iid) || {}).value; if (v && v.trim()) change(pid, p => { const it = itemOf(p, sid, iid); if (it) it.text = v.trim(); }); }
+  else if (a === 'delItem') { if (arm('di' + iid)) { openItem = null; change(pid, p => { p.secs.forEach(s => { s.items = s.items.filter(i => i.id !== iid); }); }); } }
+  else if (a === 'delItemAll') { if (arm('da' + iid)) { openItem = null; template = tpl().map(s => Object.assign({}, s, { items: s.items.filter(i => i.id !== iid) })); saveTemplate(); props.forEach(p => { if (p.secs.some(s => s.items.some(i => i.id === iid))) change(p.id, q => { q.secs.forEach(s => { s.items = s.items.filter(i => i.id !== iid); }); }, { render: false }); }); render(); } }
+  else if (a === 'delSec') { if (arm('ds' + sid)) change(pid, p => { p.secs = p.secs.filter(s => s.id !== sid); }); }
+  else if (a === 'delPhoto') { if (arm('ph' + b.dataset.i)) change(pid, p => { p.photos.splice(+b.dataset.i, 1); }); }
+  else if (a === 'sort') { sortBy = b.dataset.v; render(); }
+  else if (a === 'pick') { sel = b.dataset.pid; popFor = sel; centerOn(findProp(sel)); app.querySelectorAll('.card[data-pid]').forEach(c => c.classList.toggle('sel', c.dataset.pid === sel)); drawMap(); pinPop(); }
+  else if (a === 'closePop') { popFor = null; pinPop(); }
+  else if (a === 'zin' || a === 'zout') { view.z = Math.min(6, Math.max(0.6, view.z * (a === 'zin' ? 1.4 : 1 / 1.4))); drawMap(); }
+  else if (a === 'movePin') { const p = findProp(pid); if (p.lat == null) { p.lat = view.lat; p.lng = view.lng; } p._orig = [p.lat, p.lng]; moving = pid; render.focused = null; location.hash = 'map-' + pid; }
+  else if (a === 'moveSave' || a === 'moveCancel') { const p = findProp(moving); moving = null; if (p) { if (a === 'moveSave') change(p.id, q => { delete q._orig; delete q._lat; delete q._lng; q.approx = false; }, { render: false }); else if (p._orig) { p.lat = p._orig[0]; p.lng = p._orig[1]; } } render(); }
+});
+app.addEventListener('change', e => {
+  const el = e.target;
+  if (el.matches('[data-upload]') && el.files.length) { upload(el.dataset.upload, Array.from(el.files)); el.value = ''; return; }
+  if (el.matches('[data-import]') && el.files.length) { importFile(el.files[0]); el.value = ''; return; }
+  const pid = route().pid;
+  if (el.matches('[data-note]')) { clearTimeout(typed[el.id]); change(pid, p => { const it = itemOf(p, el.dataset.sid, el.dataset.iid); if (it) it.note = el.value; }, { render: false }); needRender = true; }
+  else if (el.id === 'pmemo') { clearTimeout(typed[el.id]); change(pid, p => { p.memo = el.value; }, { render: false }); }
+});
+const typed = {};
+app.addEventListener('input', e => {
+  const el = e.target, pid = route().pid;
+  if (!el.matches('[data-note]') && el.id !== 'pmemo') return;
+  clearTimeout(typed[el.id]);
+  typed[el.id] = setTimeout(() => { if (el.id === 'pmemo') change(pid, p => { p.memo = el.value; }, { render: false }); else change(pid, p => { const it = itemOf(p, el.dataset.sid, el.dataset.iid); if (it) it.note = el.value; }, { render: false }); }, 900);
+});
+app.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, pid = route().pid;
+  if (f.id === 'loginForm') {
+    api('POST', 'login', { pass: f.elements.pass.value }).then(() => { authed = null; render(); boot(); }, err => toast(err.code === 'wrong_pass' ? '合言葉が違います。' : err.code === 'locked' ? '何度も間違えたので、10分ほど待ってからもう一度入れてください。' : 'つながりません。しばらくしてからもう一度試してください。'));
+    return;
+  }
+  if (f.id === 'propForm') {
+    const data = {}; FIELDS.forEach(([k]) => { data[k] = f.elements[k].value.trim(); }); if (!data.name) return;
+    if (f.dataset.pid) { editing = false; change(f.dataset.pid, p => Object.assign(p, data)); }
+    else { const p = newProp(data); p.lat = view.lat; p.lng = view.lng; props.push(p); showForm = false; saveProp(p); location.hash = 'p-' + p.id; }
+  } else if (f.classList.contains('addrow')) {
+    const text = f.elements.text.value.trim(); if (!text) return;
+    const iid = uid(), item = { id: iid, text, hint: '', done: false, note: '', custom: true }, sid = f.dataset.sid;
+    if (f.elements.scope.value === 'all') {
+      template = tpl().map(s => s.id === sid ? Object.assign({}, s, { items: s.items.concat({ id: iid, text, hint: '', custom: true }) }) : s); saveTemplate();
+      props.forEach(p => change(p.id, q => { const s = q.secs.find(x => x.id === sid); if (s) s.items.push(clone(item)); }, { render: false })); render();
+    } else change(pid, p => { const s = p.secs.find(x => x.id === sid); if (s) s.items.push(item); });
+  } else if (f.id === 'secForm') {
+    const title = f.elements.title.value.trim(); if (!title) return;
+    const sec = { id: 's' + uid(), title, custom: true, items: [] };
+    if (f.elements.scope.value === 'all') { template = tpl().concat(clone(sec)); saveTemplate(); props.forEach(p => change(p.id, q => { q.secs.push(clone(sec)); }, { render: false })); render(); }
+    else change(pid, p => { p.secs.push(sec); });
+  }
+});
+window.addEventListener('hashchange', () => { openItem = null; editing = false; showForm = false; armed = null; if (!route().pid) render.focused = null; render(); window.scrollTo(0, 0); });
+
+render();
+boot();
+}
+</script>
+
+</body>
+</html>
