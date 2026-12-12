@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>12.13 京ばあむとアウトレット</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a rainy winter afternoon date: cosy, calm
+   IDEA a printed travel itinerary from a Kyoto–Osaka afternoon drive, with an illustrated route map
+   PICTURE the route map at the top; a small round map that follows the car while reading
+   COLOUR ivory ground, matcha green lead, brick support, gold accent
+   TYPE Zen Maru Gothic 900 for times and titles, 500 for text
+   LAYOUT one readable column at full width; map first, then the timeline; mini map bottom right */
+:root{color-scheme:light;--bg:#fbf6ec;--card:#ffffff;--ink:#2b1a10;--sub:#7a5b47;--red:#4e7d2f;--brick:#a4532c;--gold:#e3a12a;--line:#ead9c2;--land:#f4ead8;--lake1:#9cc3dc;--lake2:#6f9fc2;--hill:#e3d2b6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.65 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+a{color:inherit}
+.page{max-width:760px;margin:0 auto;padding:0 max(14px,4vw,env(safe-area-inset-left,0px)) 130px}
+.hero{position:relative;height:clamp(150px,24svh,220px);border-radius:0 0 26px 26px;overflow:hidden;margin:0 calc(-1*max(14px,4vw)) 14px}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.4s ease}
+.hero svg.on{opacity:1}
+.htxt{position:absolute;left:max(14px,4vw);right:max(14px,4vw);bottom:14px}
+.date{display:inline-block;font-weight:900;color:var(--red);font-size:14px;margin:0 0 6px;background:#fff;border-radius:999px;padding:2px 12px}
+h1{font-weight:900;font-size:clamp(26px,6.5vw,40px);line-height:1.15;letter-spacing:-.01em;margin:0;display:inline;background:#fff;border-radius:12px;padding:2px 12px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.topmap{background:var(--land);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 6px 18px rgba(80,40,20,.08)}
+.topmap .fig{position:relative;height:clamp(340px,62svh,620px)}
+.topmap svg,.mpanel svg{display:block;width:100%;height:100%}
+.mapbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:10px 14px;background:#fff;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 15px;border-radius:12px;border:1.5px solid var(--red);color:var(--red);background:#fff;text-decoration:none;font:inherit;font-weight:700;font-size:15px;white-space:nowrap;cursor:pointer}
+.btn.fill{background:var(--red);color:#fff}
+.btn svg{width:18px;height:18px;flex:none}
+.btn:focus-visible,.mini:focus-visible,.mclose:focus-visible,.sclose:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h3.sec{font-size:20px;font-weight:900;margin:26px 0 10px}
+ol.tl{list-style:none;margin:0;padding:0}
+.stop:not(.drive){margin-bottom:12px}
+.mini .pin .ico,.mini .pin>g{transform:scale(.75);transform-box:fill-box;transform-origin:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin:0}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:4px}
+.tm{font-weight:900;font-size:20px;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nb{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;font-weight:900}
+.tag{font-size:13px;font-weight:700;color:var(--brick);background:#fbeee2;border-radius:999px;padding:1px 10px}
+.badge{display:none;font-size:12px;font-weight:900;color:#2b1a10;background:var(--gold);border-radius:6px;padding:1px 8px}
+.now .badge{display:inline-block}
+.now .card{border-color:var(--gold);box-shadow:0 0 0 3px rgba(227,161,42,.35)}
+.card h2{font-size:19px;line-height:1.35;margin:2px 0 4px;font-weight:900}
+.card p{margin:0;color:var(--sub);font-size:15px}
+.card ul{margin:8px 0 0;padding-left:1.2em;font-size:15px}
+.card li{margin:2px 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.drive{padding:8px 0 8px 18px}
+.dcard{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;column-gap:10px;border-left:3px dotted #d9b99a;padding:4px 0 4px 14px;color:var(--sub);font-size:14px}
+.dcard .tm{font-size:15px;color:var(--sub)}
+.dtx b{color:var(--ink);font-weight:700;margin-right:8px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin-top:22px}
+.note{background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px 15px}
+.note h3{margin:0 0 5px;font-size:16px;font-weight:900;color:var(--red)}
+.note ol,.note ul{margin:0;padding-left:1.2em;font-size:15px}
+footer p{color:var(--sub);font-size:13px;margin:22px 0 0}
+.pin .ico{transition:transform .4s cubic-bezier(.3,1.7,.5,1),opacity .3s;transform-box:fill-box;transform-origin:center}
+.pin:not(.done) .ico{opacity:.6}
+.pin.done .ico{transform:scale(1.12)}
+.pin.done .ico>circle{fill:#fff4ec}
+.car.moving .carin{animation:bob .3s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-2.5px)}}
+.mini{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;width:84px;height:84px;border-radius:50%;border:3px solid #fff;padding:0;overflow:hidden;background:var(--land);box-shadow:0 6px 18px rgba(80,40,20,.28);cursor:pointer;opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.3,1.5,.5,1)}
+.mini.show{opacity:1;transform:none;pointer-events:auto}
+.mini svg{display:block;width:100%;height:100%}
+.mini span{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);font-size:11px;font-weight:900;color:var(--red);background:#fff;border-radius:999px;padding:0 7px;line-height:18px;white-space:nowrap}
+.msheet{position:fixed;inset:0;z-index:12;background:rgba(43,26,16,.5);display:flex;align-items:center;justify-content:center;padding:14px;opacity:0;transition:opacity .25s}
+.msheet.open{opacity:1}
+.msheet[hidden]{display:none}
+.mpanel{position:relative;width:min(760px,100%);height:min(86svh,900px);background:var(--land);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.mpanel .fig{flex:1;position:relative}
+.mclose{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:none;background:#fff;color:var(--ink);font-size:22px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.sheet{position:fixed;inset:0;z-index:10;background:rgba(43,26,16,.45);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .25s}
+.sheet.open{opacity:1}
+.sheet[hidden]{display:none}
+.panel{background:#fffdf8;width:min(640px,100%);max-height:86svh;overflow-y:auto;border-radius:22px 22px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom,0px));transform:translateY(30px);transition:transform .25s ease-out;position:relative}
+.sheet.open .panel{transform:none}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 6px}
+.sclose{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:50%;border:none;background:var(--bg);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;margin:-2px -8px 0 8px}
+.stag{margin:6px 0 0;color:var(--brick);font-weight:700;font-size:14px}
+.panel h2{font-size:24px;line-height:1.25;font-weight:900;margin:2px 0 6px}
+.panel h3{font-size:15px;font-weight:900;color:var(--red);margin:16px 0 4px}
+.panel ul{margin:0;padding-left:1.2em;font-size:15px}
+.panel li{margin:3px 0}
+.panel dl{margin:0;display:grid;gap:6px;font-size:15px}
+.panel dl div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.panel dt{color:var(--sub);font-weight:700}
+.panel dd{margin:0}
+.slinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.slinks .btn{white-space:normal}
+.snote{color:var(--sub);font-size:13px;margin:14px 0 0}
+@media(min-width:700px){.sheet{align-items:center}.panel{border-radius:22px;max-height:84svh}.mini{width:130px;height:130px}}
+@media(prefers-reduced-motion:reduce){.sheet,.panel,.msheet,.mini,.hero svg{transition:none}}
+.mini{width:120px!important;height:120px!important}
+.mini.show{opacity:.82}
+.mini.show:hover,.mini.show:active{opacity:1}
+.mbub{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:6;max-width:min(240px,70vw);background:#fff;border:2px solid var(--red);border-radius:16px;padding:7px 12px;font-weight:900;font-size:14px;line-height:1.45;color:var(--ink);box-shadow:0 4px 12px rgba(80,40,20,.18);opacity:0;transform:translateY(8px) scale(.9);transform-origin:bottom right;transition:opacity .25s,transform .3s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.mbub::after{content:"";position:absolute;right:48px;bottom:-9px;width:14px;height:14px;background:#fff;border-right:2px solid var(--red);border-bottom:2px solid var(--red);transform:rotate(45deg)}
+.mbub.show{opacity:1;transform:none}
+@media(min-width:700px){.mini{width:170px!important;height:170px!important}.mbub{bottom:calc(200px + env(safe-area-inset-bottom,0px))}.mbub::after{right:72px}}
+@media(prefers-reduced-motion:reduce){.mbub{transition:none}}
+.page{position:relative;z-index:1}
+.bgfx{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bgfx svg{position:absolute;inset:-6% -10%;width:120%;height:112%;opacity:0;transition:opacity 1.1s ease}
+.bgfx svg.on{opacity:1}
+.bgfx::after{content:"";position:absolute;inset:0;background:rgba(251,246,236,.18)}
+.speed{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:var(--v,0)}
+.speed i{position:absolute;left:0;height:2px;border-radius:2px;background:linear-gradient(to right,rgba(255,255,255,0),rgba(255,255,255,.95));animation:dash .55s linear infinite;animation-play-state:paused}
+.speed.go i{animation-play-state:running}
+@keyframes dash{from{transform:translate3d(110vw,0,0)}to{transform:translate3d(-40vw,0,0)}}
+.head0{padding:clamp(70px,16svh,130px) 0 18px}
+.head0 .date{display:inline-block;font-weight:900;color:var(--red);font-size:14px;margin:0 0 6px;background:#fff;border-radius:999px;padding:2px 12px}
+h3.sec span{background:#fff;border-radius:999px;padding:2px 14px}
+.dcard{background:rgba(255,255,255,.93);border-radius:12px;border-left:none;padding:6px 12px;box-shadow:inset 3px 0 0 #d9b99a}
+footer p{background:rgba(255,255,255,.92);border-radius:14px;padding:12px 14px}
+@media(prefers-reduced-motion:reduce){.speed{display:none}.bgfx svg{transform:none;transition:none}}
+.detail{margin-top:12px;padding:12px 14px;background:#fff8f1;border:1px solid #f1dcc8;border-radius:14px}
+.detail h4{margin:10px 0 4px;font-size:15px;font-weight:900;color:var(--red)}
+.detail h4:first-child{margin-top:0}
+.detail ul{margin:0;padding-left:1.2em;font-size:15px}
+.detail dl{margin:0;display:grid;gap:6px;font-size:15px}
+.detail dl div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.detail dt{color:var(--sub);font-weight:700}
+.detail dd{margin:0}
+.detail .slinks{margin-top:12px}
+.here{display:inline-block;font-size:12px;font-weight:900;color:#fff;background:#2f7d4f;border-radius:6px;padding:1px 8px}
+.toast{position:fixed;left:50%;top:14px;z-index:20;transform:translate(-50%,-20px);opacity:0;background:#2f7d4f;color:#fff;font-weight:900;font-size:14px;border-radius:999px;padding:8px 16px;box-shadow:0 4px 12px rgba(0,0,0,.18);transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mepulse{animation:mep 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes mep{from{transform:scale(.6);opacity:.35}to{transform:scale(1.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.mepulse{animation:none}}
+.wx{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:6px 0 2px;font-size:14px;color:var(--sub)}
+.wx b{font-size:16px;color:var(--ink)}
+.wx .rain{color:#2f6db0;font-weight:700}
+.rainadv{margin-top:8px;padding:8px 12px;border-radius:12px;background:#eef5fc;color:#244f7d;font-size:14px}
+.wxsum{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px 14px;background:#fff;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
+.wxsum b{color:var(--ink);font-size:16px}
+.tm s{color:var(--sub);font-weight:500;font-size:.75em;margin-right:6px}
+.adjtag{display:inline-block;font-size:12px;font-weight:900;border-radius:6px;padding:1px 8px;background:#fdecd2;color:#8a4b0f}
+.adjtag.cut{background:#eee;color:#666}
+.done-tag{display:inline-block;font-size:12px;font-weight:900;border-radius:6px;padding:1px 8px;background:#e3f3e8;color:#2f7d4f}
+.stop.skipped .card{opacity:.6}
+.plan-banner{display:none;margin:0 0 14px;padding:12px 14px;border-radius:16px;background:#fff6e5;border:1.5px solid var(--gold);font-size:15px;font-weight:700;line-height:1.6}
+.plan-banner.show{display:block}
+</style>
+</head>
+<body>
+<div class="bgfx" id="bgfx" aria-hidden="true"></div>
+<div class="speed" id="speed" aria-hidden="true"></div>
+<div class="page">
+<header class="head0"><p class="date">2026.12.13 日曜　摂津市発 午後のドライブ</p><br><h1>京ばあむとアウトレット</h1></header>
+<section class="topmap" id="topmap" aria-label="ルート地図">
+<div class="fig"><svg id="topSvg" role="img" aria-label="京都と大阪のルート地図。予定をスクロールすると車が進みます"></svg></div>
+<div class="wxsum" id="wxsum">天気予報を読み込み中…</div>
+<div class="mapbar"><span>予定をスクロールすると車が進みます。青い点は現在地です</span><a class="btn allr" href="#" target="_blank" rel="noopener">全ルートをGoogleマップで</a></div>
+</section>
+<h3 class="sec"><span>タイムライン</span></h3>
+<main>
+<ol class="tl" id="tl"></ol>
+<section class="notes">
+<div class="note"><h3>ドライブ中の話題</h3><ul>
+<li><b>京ばあむの色の秘密</b>：抹茶と豆乳の2色の生地を重ねたバームクーヘン。抹茶だけでなく煎茶も混ぜて、ほどよい苦味にしているそう</li>
+<li><b>おたべと同じ会社</b>：作っているのは「つぶあん入り生八つ橋おたべ」の美十。「知ってた？」と聞いてみると話が広がります</li>
+<li><b>入口の大きな木</b>：atelierの入口には樹齢200年を超える、全長8.2mのトチの木。着いたら一緒に見上げて</li>
+<li><b>門真のアウトレットの前は？</b>：パナソニックの工場の跡地を再開発した場所。工場見学のあとにちょうどいい話題</li>
+<li><b>帰り道の淀川</b>：京都の桂川・宇治川・木津川が大山崎あたりで合流して淀川に。今日は行きも帰りもこの川に沿って走ります</li>
+</ul></div>
+<div class="note"><h3>遅れたら削る順番</h3><ol><li>工場見学を短く（お土産選びだけ）</li><li>アウトレットの時間を短く</li><li>夕食をフードコートにして早めに</li></ol></div>
+<div class="note"><h3>持ち物・準備</h3><ul><li>傘（明日は雨の予報。どちらも屋内ですが、駐車場から入口まで）</li><li>ETCカード（名神・第二京阪の高速代）</li><li>エコバッグ（買い物とお土産用）</li><li>三井ショッピングパークカード（持っていれば駐車場の無料時間が延びます）</li><li>スマホの充電器</li></ul></div>
+</section>
+</main>
+<footer><p>地図の道のりはイメージです。高速（名神・第二京阪）を使う前提の、渋滞なしの目安の時間です。営業時間・料金は下調べ時点の情報なので、当日に確認してください。</p></footer>
+</div>
+<div class="mbub" id="mbub" aria-live="polite"></div>
+<button class="mini" id="mini" type="button" aria-label="地図を大きく表示"><svg id="miniSvg" aria-hidden="true"></svg><span>地図</span></button>
+<div class="msheet" id="msheet" hidden role="dialog" aria-modal="true" aria-label="ルート地図"><div class="mpanel"><button class="mclose" type="button" aria-label="閉じる">×</button><div class="fig"><svg id="bigSvg" role="img" aria-label="ルート地図"></svg></div><div class="mapbar"><span>いまの位置は赤い車</span><a class="btn allr" href="#" target="_blank" rel="noopener">全ルートをGoogleマップで</a></div></div></div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="stitle"><div class="panel"><div class="grab"></div><button class="sclose" aria-label="閉じる">×</button><div id="sbody"></div></div></div>
+<script>
+{
+const MP=(q,id)=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)+(id?"&query_place_id="+id:"");
+const INFO={
+lunch:{t:"京ばあむCafe（3階）",sub:"atelier京ばあむの3階にあるカフェ",
+ enjoy:["パンのメニュー（サンドイッチなど）と「京ばあむ プレート」（770円）を二人でシェアすると、ちょうど軽めのお昼に","京都・森半の抹茶を使った抹茶ラテ（660円）","甘いものを足すなら「京ばあむ リッチプレート」（1,430円）。バニラクリーム、抹茶ジェラート、キャラメルソース付き","テラス席もあるカフェ（雨なら店内で）"],
+ tips:["日曜のお昼は混みやすいので、着いたら先にカフェへ","量は控えめに、シェア前提で頼むのがおすすめ"],
+ info:[["カフェ","11:00〜17:30（L.O.）"],["場所","atelier京ばあむ 3階"]],
+ links:[{t:"紹介記事（ことりっぷ）",u:"https://co-trip.jp/article/638941/"}]},
+atelier:{t:"atelier京ばあむ",sub:"京ばあむの「お菓子のミュージアム」（3階建て）",
+ enjoy:["入口で迎えてくれるのは、樹齢200年を超える全長8.2mのトチの木","2階のライブラリで素材のこだわりを知って、ガラス越しに焼き上げから箱詰めまでを見学","1階のショップには、ここでしか買えない限定品（京ばあむ ほうじ茶味 1,512円、盆地すふれ 1,188円、宇治抹茶テリーヌ 2,700円 など）","パティシエの芸術的なあめ細工も1階に展示"],
+ tips:["お土産は最後に1階で。持ち歩かずに済みます","「おたべ」と同じ美十のお店。八つ橋のお土産もここで買えます"],
+ info:[["1・2階","10:00〜18:00（ショップ・見学）"],["住所","京都市南区西九条高畠町1"],["電話","075-585-3795"],["駐車場","あり"]],
+ links:[{t:"紹介記事（るるぶ&more.）",u:"https://rurubu.jp/andmore/article/20521"},{t:"紹介記事（ことりっぷ）",u:"https://co-trip.jp/article/638941/"}]},
+outlet:{t:"三井アウトレットパーク 大阪門真",sub:"ららぽーと門真と一体になった、屋内のアウトレット",
+ enjoy:["建物の2階に約100店舗。雨でも濡れずにまわれる","CHARLES&KEITH などのアウトレット店も","同じ建物のららぽーと門真のお店も一緒に見られる"],
+ tips:["駐車場は土日、買い物なしで1時間無料。買った金額で無料の時間が延びます（合算可）","三井ショッピングパークカードの会員なら、さらに1時間長く無料","帰りの出庫が混むことがあるので、時間に余裕を"],
+ info:[["営業","物販 10:00〜21:00／レストラン 11:00〜22:00"],["住所","門真市松生町1-11"],["駐車場（土日祝）","買い物なし1時間／2,000円以上2時間／5,000円以上3時間／10,000円以上4時間 無料"]],
+ links:[{t:"公式サイト（アクセス・駐車場）",u:"https://mitsui-shopping-park.com/mop/osakakadoma/access/"}]},
+dinner:{t:"夕食の候補",sub:"ららぽーと門真のレストラン（1階）",h:["お店","ポイント"],
+ enjoy:["梅の花の定食や うめまめ：湯葉や豆腐の定食。軽めに食べたい日に","いしがまやハンバーグ：鉄板で出てくるハンバーグ","京鼎樓小館：小籠包や麺。シェアしやすい","食道園：焼肉。しっかり食べたいなら"],
+ tips:["日曜の夕食どきは混むので、17:30〜18:00に入ると安心","迷ったら3階のフードコートで好きなものを"],
+ info:[["レストラン","11:00〜22:00ごろ"]],
+ links:[{t:"うめまめをマップで",u:MP("梅の花の定食や うめまめ ららぽーと門真店","ChIJt5syiHXhAGARsCJed-J4SpE")},{t:"いしがまやハンバーグをマップで",u:MP("いしがまやハンバーグ ららぽーと門真店","ChIJ2-ofFDzhAGAR5nEqp9ieqUU")},{t:"京鼎樓小館をマップで",u:MP("京鼎樓小館 ららぽーと門真店","ChIJZy4P7T3hAGAR_1s1Bbryl1w")},{t:"食道園をマップで",u:MP("食道園 ららぽーと門真店","ChIJgfQtclzhAGARYsN0bd4Lg4Y")}]}
+};
+const sheet=document.getElementById("sheet"),sbody=document.getElementById("sbody");
+let lastFocus=null;
+const openInfo=k=>{const d=INFO[k];if(!d)return;lastFocus=document.activeElement;
+ sbody.innerHTML=`<p class="stag">${d.sub}</p><h2 id="stitle">${d.t}</h2><h3>${d.h?d.h[0]:"楽しみ方"}</h3><ul>${d.enjoy.map(x=>`<li>${x}</li>`).join("")}</ul><h3>${d.h?d.h[1]:"ポイント"}</h3><ul>${d.tips.map(x=>`<li>${x}</li>`).join("")}</ul><h3>基本情報</h3><dl>${d.info.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>${d.links.length?`<div class="slinks">${d.links.map(l=>`<a class="btn" href="${l.u}" target="_blank" rel="noopener">${l.t}<span aria-hidden="true">↗</span></a>`).join("")}</div>`:""}<p class="snote">内容は下調べ時点の情報です。営業時間などは当日に確認を。</p>`;
+ sheet.hidden=false;requestAnimationFrame(()=>sheet.classList.add("open"));document.body.style.overflow="hidden";sheet.querySelector(".sclose").focus();};
+const reduceM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const closeInfo=()=>{sheet.classList.remove("open");document.body.style.overflow="";setTimeout(()=>{sheet.hidden=true;},reduceM?0:260);if(lastFocus)lastFocus.focus();};
+sheet.addEventListener("click",e=>{if(e.target===sheet||e.target.closest(".sclose"))closeInfo();});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!sheet.hidden)closeInfo();});
+
+/* background scenes */
+const bg=document.getElementById("bgfx");
+const rn=seed=>{let s=seed;return()=>(s=s*16807%2147483647)/2147483647;};
+const lg=(id,a,b,v=1)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${v?0:1}" y2="${v?1:0}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const stars=(r,n,h)=>{let o="";for(let i=0;i<n;i++)o+=`<circle cx="${(r()*1000).toFixed(0)}" cy="${(r()*h).toFixed(0)}" r="${(0.6+r()*1.4).toFixed(1)}" fill="#fff" opacity="${(0.35+r()*0.6).toFixed(2)}"/>`;return o;};
+const rain=(r,n,op)=>{let o="";for(let i=0;i<n;i++){const x=r()*1040,y=r()*600;o+=`<path d="M${x.toFixed(0)} ${y.toFixed(0)}l-7 22" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="${op}"/>`;}return o;};
+const SC=[
+/* 0 start: a rainy noon in town */
+()=>{const r=rn(5);let city="";for(let x=0;x<1000;){const w=40+r()*70,h=40+r()*90;const roof=r()<.5;city+=`<rect x="${x.toFixed(0)}" y="${(470-h).toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="${["#d9cdbd","#cbbfae","#e3d7c6"][Math.floor(r()*3)]}"/>`+(roof?`<path d="M${(x-6).toFixed(0)} ${(470-h).toFixed(0)}L${(x+w/2).toFixed(0)} ${(470-h-26).toFixed(0)}L${(x+w+6).toFixed(0)} ${(470-h).toFixed(0)}Z" fill="#9a8b7a"/>`:"");for(let k=0;k<3;k++)city+=`<rect x="${(x+8+k*((w-20)/3)).toFixed(0)}" y="${(470-h+14).toFixed(0)}" width="10" height="12" fill="#fff6e0" opacity=".8"/>`;x+=w+6;}
+ return `<defs>${lg("a0","#dfe6ea","#f3ece0")}</defs><rect width="1000" height="600" fill="url(#a0)"/><path d="M0 330Q240 280 500 310T1000 300V470H0Z" fill="#cfd8d6"/>${city}<rect y="470" width="1000" height="130" fill="#c9c3b8"/><path d="M490 470H510L760 600H240Z" fill="#b4ada2"/><path d="M500 480V600" stroke="#fff" stroke-width="5" stroke-dasharray="18 22"/><ellipse cx="380" cy="560" rx="90" ry="10" fill="#fff" opacity=".25"/>${rain(r,70,.55)}`;},
+/* 1 atelier kyo-baum: the big tree and a baumkuchen */
+()=>{const r=rn(9);let leaf="";for(let i=0;i<60;i++)leaf+=`<circle cx="${(90+r()*300).toFixed(0)}" cy="${(40+r()*220).toFixed(0)}" r="${(26+r()*40).toFixed(0)}" fill="${["#8fb35a","#7aa84a","#a3c46e","#6b9a40"][i%4]}" opacity=".9"/>`;
+ let rings="";const cx=640,cy=330;for(let i=0;i<9;i++){const rx=230-i*24,ry=rx*0.34;rings+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry.toFixed(1)}" fill="${i%2?"#f1dfae":"#7aa84a"}"/>`;}
+ const body=`<path d="M410 330V430A230 78 0 0 0 870 430V330Z" fill="#6f9c43"/><path d="M410 330V430A230 78 0 0 0 640 508V408A230 78 0 0 1 410 330Z" fill="#000" opacity=".06"/>`;let stripes="";for(let i=1;i<6;i++){stripes+=`<path d="M410 ${330+i*17}A230 78 0 0 0 870 ${330+i*17}" fill="none" stroke="#f1dfae" stroke-width="6" opacity=".9"/>`;}
+ let shelf="";for(let i=0;i<6;i++)shelf+=`<circle cx="${(130+i*150).toFixed(0)}" cy="560" r="44" fill="none" stroke="#d9b98a" stroke-width="8" opacity=".6"/>`;
+ return `<defs>${lg("a1","#fbf3e2","#f1e0c2")}</defs><rect width="1000" height="600" fill="url(#a1)"/><rect y="470" width="1000" height="130" fill="#e7d3b0"/>${shelf}<path d="M225 600Q235 420 215 270L265 270Q250 420 270 600Z" fill="#8a5a3a"/><path d="M230 320Q170 300 150 260M255 330Q320 300 350 250" stroke="#8a5a3a" stroke-width="14" fill="none" stroke-linecap="round"/>${leaf}<ellipse cx="640" cy="512" rx="280" ry="40" fill="#fff" opacity=".7"/><ellipse cx="640" cy="508" rx="250" ry="30" fill="#e9dccb"/>${body}${stripes}${rings}<ellipse cx="640" cy="330" rx="22" ry="8" fill="#e8d6b4"/>`;},
+/* 2 outlet: a row of shops under a glass roof */
+()=>{const r=rn(17);let shops="";const cols=["#e3a12a","#7aa84a","#d9532f","#5b8fc2","#a4532c","#c46aa0"];for(let i=0;i<6;i++){const x=i*170-10;shops+=`<rect x="${x}" y="230" width="160" height="240" fill="#fffaf2" stroke="#e6d6bf" stroke-width="4"/><path d="M${x} 230h160l-8 40H${x+8}Z" fill="${cols[i]}"/>`;for(let k=0;k<5;k++)shops+=`<path d="M${x+16+k*30} 270l15 0l-4 18h-15z" fill="#fff" opacity=".35"/>`;shops+=`<rect x="${x+18}" y="300" width="124" height="120" fill="#e9f1f5" stroke="#d8c7ae" stroke-width="3"/><rect x="${x+30}" y="340" width="28" height="70" rx="6" fill="${cols[(i+2)%6]}" opacity=".8"/><rect x="${x+70}" y="350" width="28" height="60" rx="6" fill="${cols[(i+4)%6]}" opacity=".8"/><rect x="${x+106}" y="330" width="24" height="80" rx="6" fill="${cols[(i+1)%6]}" opacity=".8"/>`;}
+ let roof="";for(let i=0;i<11;i++)roof+=`<path d="M${i*100} 0L${500+(i*100-500)*0.55} 200" stroke="#fff" stroke-width="5" opacity=".7"/>`;
+ let lamps="";for(let i=0;i<7;i++)lamps+=`<circle cx="${(80+i*140).toFixed(0)}" cy="205" r="9" fill="#ffe08a"/><circle cx="${(80+i*140).toFixed(0)}" cy="205" r="22" fill="#ffe08a" opacity=".25"/>`;
+ let bags="";for(let i=0;i<5;i++){const x=150+r()*700,y=500+r()*40,c=cols[i%6];bags+=`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)})"><path d="M-22 -30H22L26 22H-26Z" fill="${c}"/><path d="M-10 -30V-42a10 10 0 0 1 20 0V-30" fill="none" stroke="#6b4130" stroke-width="3"/></g>`;}
+ return `<defs>${lg("a2","#cfe1ea","#f7efe2")}</defs><rect width="1000" height="600" fill="url(#a2)"/>${roof}<rect y="196" width="1000" height="12" fill="#e6d6bf"/>${lamps}${shops}<rect y="470" width="1000" height="130" fill="#efe2cc"/><path d="M0 470H1000" stroke="#e0ccad" stroke-width="4"/>${bags}`;},
+/* 3 rainy night drive home */
+()=>{const r=rn(33);let c="",win="";for(let x=0;x<1000;){const w=24+r()*46,h=30+r()*110;c+=`<rect x="${x.toFixed(0)}" y="${(450-h).toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="#20223a"/>`;for(let k=0;k<4;k++)if(r()<.6)win+=`<rect x="${(x+4+r()*(w-10)).toFixed(0)}" y="${(450-h+6+r()*(h-14)).toFixed(0)}" width="4" height="5" fill="#ffd27a" opacity=".8"/>`;x+=w+3;}
+ return `<defs>${lg("a3","#0d1228","#2c2244")}</defs><rect width="1000" height="600" fill="url(#a3)"/>${stars(r,30,300)}${c}${win}<rect y="450" width="1000" height="150" fill="#16172a"/><path d="M490 450H510L800 600H200Z" fill="#26263c"/><path d="M505 452Q560 520 760 600" stroke="#ff6b4a" stroke-width="5" fill="none" opacity=".8"/><path d="M495 452Q440 520 240 600" stroke="#ffe3a0" stroke-width="5" fill="none" opacity=".8"/>${rain(r,60,.3)}`;}
+];
+bg.innerHTML=SC.map((f,i)=>`<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMax slice" data-s="${i}">${f()}</svg>`).join("");
+const scEls=[...bg.querySelectorAll("svg")];let curSc=-1;
+const setScene=k=>{if(k===curSc||k<0)return;curSc=k;scEls.forEach((e,i)=>e.classList.toggle("on",i===k));};
+setScene(0);
+const G="https://www.google.com/maps/",E=encodeURIComponent;
+const P=[
+{k:"S",n:"摂津市（千里丘）",ll:[135.5472,34.7902],q:"ファミリーマート 摂津千里丘二丁目店",id:"ChIJD71jcBTjAGARpScIyX-La8M",side:1,ic:0,sc:0},
+{k:"1",n:"atelier京ばあむ",ll:[135.7456,34.974],q:"atelier京ばあむ",id:"ChIJgaydg54HAWAR49X-pIzvICQ",side:-1,ic:1,sc:1},
+{k:"2",n:"門真アウトレット",ll:[135.585,34.7316],q:"三井アウトレットパーク 大阪門真",id:"ChIJYSwIbiPgAGARw9G_nByQf2s",side:1,ic:2,sc:2}
+];
+const L=[
+{a:0,b:1,t:"約45分",v:"吹田IC → 名神（有料）→ 京都南IC → 十条通",pts:[[135.5472,34.7902],[135.555,34.796],[135.585,34.815],[135.61,34.83],[135.645,34.855],[135.668,34.873],[135.69,34.896],[135.708,34.918],[135.73,34.94],[135.748,34.955],[135.7456,34.974]]},
+{a:1,b:2,t:"約40分",v:"鴨川西IC → 第二京阪（有料）→ 門真IC",pts:[[135.7456,34.974],[135.749,34.962],[135.757,34.935],[135.765,34.905],[135.745,34.876],[135.71,34.845],[135.678,34.812],[135.645,34.782],[135.61,34.755],[135.585,34.7316]]},
+{a:2,b:0,t:"約20分",v:"鳥飼大橋で淀川を渡って摂津市へ（下道）",home:1,pts:[[135.585,34.7316],[135.574,34.748],[135.565,34.765],[135.555,34.779],[135.5472,34.7902]]}
+];
+const RIV=[
+{n:"淀川",w:.0068,pts:[[135.47,34.696],[135.51,34.714],[135.545,34.735],[135.575,34.754],[135.605,34.785],[135.635,34.812],[135.662,34.845],[135.688,34.884]]},
+{w:.0045,pts:[[135.688,34.884],[135.703,34.905],[135.716,34.935],[135.724,34.97],[135.72,35.03]]},
+{w:.0045,pts:[[135.688,34.884],[135.72,34.892],[135.755,34.9],[135.79,34.912],[135.83,34.92]]},
+{w:.0035,pts:[[135.688,34.884],[135.715,34.875],[135.75,34.86],[135.785,34.845],[135.83,34.83]]}
+];
+const AREA=[["京都市",[135.785,35.0]],["大阪市",[135.505,34.7]],["淀川",[135.618,34.772]]];
+const T=[
+{t:"12:00",p:0,name:"摂津市（千里丘）を出発",say:"しゅっぱーつ！まずは京都の京ばあむへ",tag:"スタート",d:"吹田ICから名神で京都南ICへ。雨なので安全運転で。"},
+{t:"",drive:0,say:"おなかは少し空けておいてね",m:[720,765]},
+{t:"12:45",p:1,name:"京ばあむCafe でお昼",say:"軽めのお昼は京ばあむカフェで",tag:"ランチ",info:"lunch",d:"atelier京ばあむの3階のカフェで、軽めのお昼。",li:["パンのメニュー（サンドイッチなど）","京ばあむ プレート（770円）を二人でシェア","抹茶ラテ（660円）"],m:[765,820]},
+{t:"13:40",p:1,name:"工場見学とお土産",say:"ガラス越しに焼き上がるところを見よう",tag:"見学",info:"atelier",d:"2階でガラス越しに京ばあむができる様子を見学。最後に1階で限定品のお土産を。",li:["入口のトチの木（樹齢200年超）","1階の限定品：ほうじ茶味の京ばあむ、盆地すふれ など"],m:[820,870]},
+{t:"14:30",drive:1,say:"次はアウトレット！屋内だから雨でも安心",m:[870,915]},
+{t:"15:15",p:2,name:"三井アウトレットパーク 大阪門真",say:"お買い物タイム！",tag:"買い物",info:"outlet",d:"建物の2階に約100店舗。ららぽーと門真のお店も一緒にまわれます。",li:["駐車場は土日、買い物なしで1時間無料。買った金額で延長"],m:[915,1080]},
+{t:"18:00",p:2,name:"夕食（ららぽーと門真）",say:"おなかすいたね。何食べる？",tag:"ごはん",info:"dinner",d:"同じ建物のレストランで。候補から当日選ぶ。",li:["梅の花の定食や うめまめ（軽めに）","いしがまやハンバーグ","京鼎樓小館（小籠包）","食道園（焼肉）"],q:"ららぽーと門真",id:"ChIJKd-I_i3hAGAR-_k7_4bZJUI",m:[1080,1170]},
+{t:"19:30",drive:2,say:"帰りは近いよ。淀川を渡って摂津へ",m:[1170,1190]},
+{t:"19:50",p:0,name:"摂津市に到着",say:"とうちゃく！おつかれさま",tag:"ゴール",d:"おつかれさまでした。",end:1,m:[1190,1440]}
+];
+const ic={info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',pin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',nav:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 3 3 10.5l7 2.5 2.5 7z"/></svg>'};
+const place=(q,id,pre)=>`${pre}=${E(q)}`+(id?`&${pre}_place_id=${id}`:"");
+const mapUrl=o=>G+"search/?api=1&"+place(o.q,o.id,"query");
+const navUrl=o=>G+"dir/?api=1&travelmode=driving&"+place(o.q,o.id,"destination");
+
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const tl=document.getElementById("tl");
+tl.innerHTML=T.map((s,i)=>{
+ if(s.drive!==undefined){const l=L[s.drive];return `<li class="stop drive" data-i="${i}" data-leg="${s.drive}"><div class="dcard">${s.t?`<span class="tm">${s.t}</span>`:""}<span class="dtx"><b>車で${l.t}</b>${l.v}</span></div></li>`;}
+ const o=s.q?{q:s.q,id:s.id}:P[s.p];
+ const lst=s.li?`<ul>${s.li.map(x=>`<li>${x}</li>`).join("")}</ul>`:"";
+ let b=`<div class="btns"><a class="btn" href="${mapUrl(o)}" target="_blank" rel="noopener">${ic.pin}マップ</a>`;
+ if(s.info)b+=`<button class="btn" type="button" data-info="${s.info}">${ic.info}楽しみ方</button>`;
+ if(i>0)b+=`<a class="btn fill" href="${navUrl(o)}" target="_blank" rel="noopener">${ic.nav}ナビ</a>`;
+ b+="</div>";
+ return `<li class="stop" data-i="${i}" data-p="${s.p}"><div class="card"><div class="head"><span class="tm">${s.t}</span><span class="nb">${P[s.p].k}</span><span class="tag">${s.tag}</span><span class="badge">いまここ</span></div><h2>${s.name}</h2><p>${s.d}</p>${lst}${b}</div></li>`;
+}).join("");
+const allUrl=G+"dir/?api=1&travelmode=driving&"+place(P[0].q,P[0].id,"origin")+"&"+place(P[0].q,P[0].id,"destination")+"&waypoints="+E([1,2].map(i=>P[i].q).join("|"))+"&waypoint_place_ids="+E([1,2].map(i=>P[i].id).join("|"));
+document.querySelectorAll(".allr").forEach(a=>a.href=allUrl);
+/* map drawing shared by the top map, the mini map and the full-screen map */
+const cos=Math.cos(34.85*Math.PI/180),X0=135.47,X1=135.83,Y0=34.69,Y1=35.03;
+const smooth=pts=>{let d=`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];d+=`C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;}return d;};
+const ICON=[
+ '<path d="M-8 1L0 -7L8 1V8H-8Z" fill="#a4532c"/><rect x="-2.5" y="2" width="5" height="6" fill="#fff6e8"/>',
+ '<circle r="9.5" fill="#6f9c43"/><circle r="7" fill="#f1dfae"/><circle r="4.6" fill="#6f9c43"/><circle r="2.3" fill="#fff8ec"/>',
+ '<path d="M-7.5 -3H7.5L8.5 9H-8.5Z" fill="#e3a12a"/><path d="M-3.5 -3V-6a3.5 3.5 0 0 1 7 0V-3" fill="none" stroke="#8a5a2b" stroke-width="1.8"/>'
+];
+const CAR='<g class="carin"><ellipse cx="0" cy="1" rx="15" ry="3" fill="#000" opacity=".15"/><path d="M-15 -4Q-15 -10 -9 -10L-6 -10Q-3 -17 4 -17Q10 -17 12 -10Q16 -9 16 -4V-1H-15Z" fill="#e2492a"/><path d="M-4 -10Q-2 -15 3 -15Q8 -15 9.5 -10Z" fill="#fff4e0"/><path d="M3 -15V-10" stroke="#e2492a" stroke-width="1.6"/><circle cx="13.5" cy="-6" r="1.6" fill="#ffe08a"/><circle cx="-8" cy="-1" r="4" fill="#3b2a24"/><circle cx="8" cy="-1" r="4" fill="#3b2a24"/><circle cx="-8" cy="-1" r="1.5" fill="#d8c8b8"/><circle cx="8" cy="-1" r="1.5" fill="#d8c8b8"/><path d="M-12 -7h3" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".7"/></g>';
+let F=0,FT=0,legF=[],startF=[],ME=null;
+const NL=L.length;
+const bubbleText=f=>{if(f>=0.995)return "ただいま！";for(let i=1;i<P.length;i++)if(Math.abs(f-startF[i])<0.006)return `${P[i].n}に到着！`;if(f<0.004)return "しゅっぱーつ！";if(f>startF[NL-1])return "おうちへ帰ろう";for(let i=1;i<P.length;i++)if(f<startF[i])return `次は ${P[i].n}`;return "";};
+const makeMap=(svg,mode)=>{
+ const M={svg,mode,k:1,W:0,H:0,lens:[],ls:[],TOT:1,cam:{x:0,y:0},facing:1,ok:false};
+ const pj=ll=>[(ll[0]-X0)*cos*M.k,(Y1-ll[1])*M.k];
+ M.draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H){M.ok=false;return;}M.W=W;M.H=H;
+  const pad=mode==="mini"?0:26,sw=(X1-X0)*cos,sh=Y1-Y0,kFit=Math.min((W-2*pad)/sw,(H-2*pad)/sh);
+  M.k=mode==="mini"?W/0.12:kFit;const fs=mode==="mini"?0:(W<420?13:14);
+  let hills="";[[135.53,34.86,1],[135.58,34.875,.9],[135.63,34.905,1],[135.66,34.95,1],[135.69,34.995,.8],[135.8,34.965,.9],[135.81,35.01,.7],[135.7,34.745,1],[135.715,34.79,.9],[135.685,34.71,.8],[135.705,34.86,.6]].forEach(h=>{const [x,y]=pj(h),s=Math.max(8,13*h[2]*Math.sqrt(M.k/1100));hills+=`<path d="M${x-s} ${y}Q${x} ${y-s*1.5} ${x+s} ${y}Z" fill="var(--hill)"/>`;});
+  const rivers=RIV.map(r=>`<path d="${smooth(r.pts.map(pj))}" fill="none" stroke="var(--lake1)" stroke-width="${Math.max(3,r.w*M.k).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
+  const areas=fs?AREA.map(([t,ll],i)=>{const [x,y]=pj(ll);return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="${i===2?fs-1:fs+1}" font-weight="900" fill="${i===2?"var(--lake2)":"var(--sub)"}" opacity="${i===2?.9:.55}" style="letter-spacing:.2em">${t}</text>`;}).join(""):"";
+  const legs=L.map((l,i)=>`<path d="${smooth(l.pts.map(pj))}" fill="none" stroke="${l.home?"var(--sub)":"#d9b99a"}" stroke-width="${l.home?3:6}" stroke-linecap="round" stroke-linejoin="round" ${l.home?'stroke-dasharray="1 8"':""} data-l="${i}"/>`).join("");
+  const done=L.map((l,i)=>`<path d="${smooth(l.pts.map(pj))}" fill="none" stroke="var(--red)" stroke-width="${l.home?3.5:6}" stroke-linecap="round" stroke-linejoin="round" data-d="${i}"/>`).join("");
+  const pins=P.map((p,i)=>{const [x,y]=pj(p.ll);return `<g class="pin" data-p="${i}" transform="translate(${x} ${y})"><g class="ico"><circle r="15" fill="#fff" stroke="var(--red)" stroke-width="2.5"/>${ICON[p.ic]}</g><g transform="translate(11 -11)"><circle r="7.5" fill="var(--red)"/><text y="3.6" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">${p.k}</text></g>${fs?`<g class="lab" data-side="${p.side}"><rect rx="11" fill="#fff" stroke="var(--line)"/><text font-size="${fs}" font-weight="700" fill="var(--ink)">${p.n}</text></g>`:""}</g>`;}).join("");
+  svg.innerHTML=`<defs><pattern id="dt${mode}" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="var(--hill)"/></pattern></defs><rect width="${W}" height="${H}" fill="var(--land)"/><rect width="${W}" height="${H}" fill="url(#dt${mode})" opacity=".6"/><g class="world">${hills}${rivers}${areas}${legs}${done}${pins}<g class="me" style="display:none"><circle class="mepulse" r="16" fill="#2f7dd8" opacity=".2"/><circle r="7" fill="#2f7dd8" stroke="#fff" stroke-width="3"/></g><g class="car">${CAR}</g></g>${fs?`<g class="bub" opacity="0"><path fill="#fff" stroke="var(--red)" stroke-width="2"/><text font-size="${fs}" font-weight="900" fill="var(--ink)" text-anchor="middle"></text></g>`:""}`;
+  svg.querySelectorAll(".lab").forEach(gl=>{const t=gl.querySelector("text"),r=gl.querySelector("rect"),bb=t.getBBox(),side=+gl.dataset.side,w=bb.width+18,h=fs+10;const x=side>0?22:-22-w;r.setAttribute("x",x);r.setAttribute("y",-h/2);r.setAttribute("width",w);r.setAttribute("height",h);t.setAttribute("x",x+9);t.setAttribute("y",fs*0.36);});
+  M.world=svg.querySelector(".world");M.me=svg.querySelector(".me");M.car=svg.querySelector(".car");M.bub=svg.querySelector(".bub");M.pins=[...svg.querySelectorAll(".pin")];
+  M.legEls=[...svg.querySelectorAll("[data-l]")];M.doneEls=[...svg.querySelectorAll("[data-d]")];
+  M.lens=M.legEls.map(e=>e.getTotalLength());M.ls=[];let s=0;M.lens.forEach(l=>{M.ls.push(s);s+=l;});M.TOT=s;
+  if(!legF.length){legF=M.lens.map(l=>l/s);startF=M.ls.map(v=>v/s);}
+  const WW=sw*M.k,WH=sh*M.k;M.base={x:(W-WW)/2,y:(H-WH)/2};M.ok=true;M.cam=M.camFor(M.pos(F));M.render(F,true);};
+ M.pos=f=>{const v=Math.max(0,Math.min(f*M.TOT,M.TOT-0.01));let i=0;while(i<NL-1&&v>M.ls[i]+M.lens[i])i++;const pt=M.legEls[i].getPointAtLength(Math.max(0,v-M.ls[i]));return [pt.x,pt.y];};
+ M.camFor=([x,y])=>mode==="mini"?{x:M.W/2-x,y:M.H*0.58-y}:M.base;
+ M.render=(f,snap)=>{if(!M.ok)return;if(ME&&M.me){const [mx,my]=pj(ME);M.me.style.display="";M.me.setAttribute("transform",`translate(${mx.toFixed(1)} ${my.toFixed(1)})`);}const [x,y]=M.pos(f);const [x2]=M.pos(f+(FT>=f?0.004:-0.004));const dx=x2-x;if(Math.abs(dx)>0.2)M.facing=(FT>=f?dx:-dx)>=0?1:-1;
+  let dm=Math.abs(f-1);startF.forEach(v=>{dm=Math.min(dm,Math.abs(f-v));});const lift=(mode==="mini"?14:18)*Math.max(0,1-dm*M.TOT/30);
+  M.car.setAttribute("transform",`translate(${x.toFixed(1)} ${(y-3-lift).toFixed(1)}) scale(${M.facing} 1)`);
+  M.doneEls.forEach((e,i)=>{const d=Math.max(0,Math.min(M.lens[i],f*M.TOT-M.ls[i]));e.setAttribute("stroke-dasharray",`${d.toFixed(1)} ${M.lens[i]+1}`);});
+  M.pins.forEach((pn,i)=>pn.classList.toggle("done",i===0||f>=startF[i]-0.006));
+  const tc=M.camFor([x,y]);if(snap||reduce){M.cam=tc;}else{M.cam.x+=(tc.x-M.cam.x)*0.2;M.cam.y+=(tc.y-M.cam.y)*0.2;}
+  M.world.setAttribute("transform",`translate(${M.cam.x.toFixed(1)} ${M.cam.y.toFixed(1)})`);
+  if(M.bub){const t=bubbleText(f),tx=M.bub.querySelector("text");if(tx.textContent!==t)tx.textContent=t;const bx=x+M.cam.x,by=y+M.cam.y-34-lift,bw=tx.getBBox().width+22,bh=26;const cx=Math.max(bw/2+6,Math.min(M.W-bw/2-6,bx));
+   M.bub.querySelector("path").setAttribute("d",`M${cx-bw/2+12} ${by-bh}H${cx+bw/2-12}Q${cx+bw/2} ${by-bh} ${cx+bw/2} ${by-bh+12}V${by-12}Q${cx+bw/2} ${by} ${cx+bw/2-12} ${by}H${bx+6}L${bx} ${by+7}L${bx-6} ${by}H${cx-bw/2+12}Q${cx-bw/2} ${by} ${cx-bw/2} ${by-12}V${by-bh+12}Q${cx-bw/2} ${by-bh} ${cx-bw/2+12} ${by-bh}Z`);
+   tx.setAttribute("x",cx);tx.setAttribute("y",by-bh/2+5);M.bub.setAttribute("opacity",t?1:0);}};
+ return M;};
+const maps=[makeMap(document.getElementById("topSvg"),"top"),makeMap(document.getElementById("miniSvg"),"mini"),makeMap(document.getElementById("bigSvg"),"big")];
+/* scroll position -> car progress */
+const itemF=s=>s.end?1:startF[s.p];
+const computeTarget=()=>{if(!legF.length)return;const line=innerHeight*0.45;const A=[];
+ tl.querySelectorAll(".stop").forEach(li=>{const s=T[+li.dataset.i],r=li.getBoundingClientRect();if(s.drive!==undefined){A.push([r.top,startF[s.drive]]);A.push([r.bottom,startF[s.drive]+legF[s.drive]]);}else A.push([(r.top+r.bottom)/2,itemF(s)]);});
+ if(!A.length)return;if(line<=A[0][0]){FT=A[0][1];return;}
+ for(let i=0;i<A.length-1;i++){if(line>=A[i][0]&&line<=A[i+1][0]){const u=(line-A[i][0])/Math.max(1,A[i+1][0]-A[i][0]);FT=A[i][1]+(A[i+1][1]-A[i][1])*u;return;}}FT=A[A.length-1][1];};
+let running=false;
+const loop=()=>{F+=(FT-F)*(reduce?1:0.14);const mv=Math.abs(FT-F)>0.0015;maps.forEach(m=>{m.render(F);if(m.car)m.car.classList.toggle("moving",mv&&!reduce);});
+ if(Math.abs(FT-F)>0.0003)requestAnimationFrame(loop);else{F=FT;maps.forEach(m=>{m.render(F,true);m.car&&m.car.classList.remove("moving");});running=false;}};
+const kick=()=>{if(!running){running=true;requestAnimationFrame(loop);}};
+const mini=document.getElementById("mini"),topmap=document.getElementById("topmap");
+new IntersectionObserver(es=>{es.forEach(e=>mini.classList.toggle("show",!e.isIntersecting));},{threshold:0.05}).observe(topmap);
+const msheet=document.getElementById("msheet");
+const openBig=()=>{msheet.hidden=false;requestAnimationFrame(()=>{msheet.classList.add("open");maps[2].draw();});document.body.style.overflow="hidden";msheet.querySelector(".mclose").focus();};
+const closeBig=()=>{msheet.classList.remove("open");document.body.style.overflow="";setTimeout(()=>{msheet.hidden=true;},reduce?0:250);mini.focus();};
+mini.addEventListener("click",openBig);
+msheet.addEventListener("click",e=>{if(e.target===msheet||e.target.closest(".mclose"))closeBig();});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!msheet.hidden)closeBig();});
+let tick=false;addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;computeTarget();kick();});}},{passive:true});
+tl.addEventListener("click",e=>{const ib=e.target.closest("[data-info]");if(ib)openInfo(ib.dataset.info);});
+const ro=new ResizeObserver(()=>{maps.forEach(m=>{if(m.mode!=="big"||!msheet.hidden)m.draw();});computeTarget();kick();});
+maps.forEach(m=>ro.observe(m.svg));
+if(!reduce)setInterval(()=>{if(tl.getBoundingClientRect().top>innerHeight*0.7)setScene((curSc+1)%SC.length);},3800);
+
+/* comment bubble from the mini map */
+const mbub=document.getElementById("mbub");let lastSay=-1,sayTimer=0;
+const updateSay=()=>{if(!mini.classList.contains("show")){mbub.classList.remove("show");lastSay=-1;return;}
+ const line=innerHeight*0.45;let cur=null;for(const li of tl.querySelectorAll(".stop")){const r=li.getBoundingClientRect();if(r.top<=line&&r.bottom>=line){cur=li;break;}}
+ if(!cur)return;const i=+cur.dataset.i;if(i===lastSay)return;lastSay=i;const s=T[i];if(!s.say)return;
+ mbub.textContent=s.say;mbub.classList.add("show");clearTimeout(sayTimer);sayTimer=setTimeout(()=>mbub.classList.remove("show"),3200);};
+addEventListener("scroll",()=>requestAnimationFrame(updateSay),{passive:true});
+
+/* background scenes follow the item being read; scrolling adds speed */
+const scOf=s=>s.drive!==undefined?P[L[s.drive].b].sc:(s.end||s.info==="dinner")?3:P[s.p].sc;
+const sceneByScroll=()=>{const line=innerHeight*0.45;for(const li of tl.querySelectorAll(".stop")){const r=li.getBoundingClientRect();if(r.top<=line&&r.bottom>=line){setScene(scOf(T[+li.dataset.i]));return;}}};
+const speedEl=document.getElementById("speed");
+{let html="";const rr=rn(77);for(let i=0;i<16;i++)html+=`<i style="top:${(rr()*100).toFixed(1)}%;width:${(80+rr()*200).toFixed(0)}px;animation-delay:-${(rr()*0.55).toFixed(2)}s;animation-duration:${(0.35+rr()*0.35).toFixed(2)}s"></i>`;speedEl.innerHTML=html;}
+let lastY=scrollY,lastT=performance.now(),vel=0,velRun=false;
+const velLoop=()=>{const now=performance.now(),dt=Math.max(16,now-lastT),dy=Math.abs(scrollY-lastY);lastY=scrollY;lastT=now;
+ const target=Math.min(1,dy/dt*0.8);vel+=(target-vel)*(target>vel?0.12:0.05);
+ document.documentElement.style.setProperty("--v",vel.toFixed(3));speedEl.classList.toggle("go",vel>0.03);
+ if(vel>0.005)requestAnimationFrame(velLoop);else{vel=0;lastY=scrollY;document.documentElement.style.setProperty("--v","0");speedEl.classList.remove("go");velRun=false;}};
+if(!reduce)addEventListener("scroll",()=>{sceneByScroll();if(!velRun){velRun=true;lastT=performance.now()-16;requestAnimationFrame(velLoop);}},{passive:true});
+else addEventListener("scroll",sceneByScroll,{passive:true});
+
+/* on open: if we are near a stop, jump to it and show its details */
+const isDay=()=>{const d=new Date();return d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()===13;};
+const GEO={lunch:[34.974,135.7456],atelier:[34.974,135.7456],outlet:[34.7316,135.585],dinner:[34.7316,135.585]};
+const distKm=(a,b)=>{const R=6371,t=Math.PI/180,dLa=(b[0]-a[0])*t,dLo=(b[1]-a[1])*t,x=Math.sin(dLa/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(x));};
+const detailHtml=k=>{const d=INFO[k];if(!d)return "";return `<div class="detail"><h4>${d.h?d.h[0]:"楽しみ方"}</h4><ul>${d.enjoy.map(x=>`<li>${x}</li>`).join("")}</ul><h4>${d.h?d.h[1]:"ポイント"}</h4><ul>${d.tips.map(x=>`<li>${x}</li>`).join("")}</ul><h4>基本情報</h4><dl>${d.info.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>${d.links.length?`<div class="slinks">${d.links.map(l=>`<a class="btn" href="${l.u}" target="_blank" rel="noopener">${l.t}<span aria-hidden="true">↗</span></a>`).join("")}</div>`:""}</div>`;};
+const showNear=i=>{const li=tl.querySelector(`.stop[data-i="${i}"]`);if(!li)return;const s=T[i],card=li.querySelector(".card");
+ if(!card.querySelector(".detail")){const btns=card.querySelector(".btns");btns.insertAdjacentHTML("beforebegin",detailHtml(s.info));}
+ const hd=card.querySelector(".head");if(hd&&!hd.querySelector(".here"))hd.insertAdjacentHTML("beforeend",'<span class="here">現在地の近く</span>');
+ setTimeout(()=>scrollTo({top:li.getBoundingClientRect().top+scrollY-16,behavior:reduce?"auto":"smooth"}),300);};
+let nearDone=false;
+if("geolocation" in navigator){navigator.geolocation.watchPosition(pos=>{const me=[pos.coords.latitude,pos.coords.longitude];ME=[me[1],me[0]];maps.forEach(m=>m.render(F,true));if(nearDone)return;nearDone=true;
+ const near=T.map((s,i)=>({s,i})).filter(o=>o.s.info&&GEO[o.s.info]).map(o=>({...o,km:distKm(me,GEO[o.s.info])})).filter(o=>o.km<=1.5);
+ if(!near.length)return;const best=Math.min(...near.map(o=>o.km));let group=near.filter(o=>Math.abs(o.km-best)<0.05);
+ const d=new Date(),now=d.getHours()*60+d.getMinutes();
+ let pick=group[0];if(isDay()){const past=group.filter(o=>o.s.m&&o.s.m[0]<=now);if(past.length)pick=past[past.length-1];}
+ showNear(pick.i);},()=>{},{enableHighAccuracy:false,timeout:10000,maximumAge:120000});}
+
+/* weather (Open-Meteo) */
+const DAYSTR="2026-12-13";
+const toMin=t=>{const [a,b]=t.split(":").map(Number);return a*60+b;};
+const WXLOC={start:[34.7902,135.5472],kyoto:[34.974,135.7456],kadoma:[34.7316,135.585]};
+const WXOF={lunch:"kyoto",atelier:"kyoto",outlet:"kadoma",dinner:"kadoma",start:"start",end:"start"};
+const WXKEYS=Object.keys(WXLOC);
+let WX=null;
+const WCODE=c=>c===0?["☀","晴れ"]:c<=2?["⛅","晴れ時々くもり"]:c===3?["☁","くもり"]:c<=48?["🌫","霧"]:c<=67||(c>=80&&c<=82)?["☂","雨"]:c<=77||(c>=85&&c<=86)?["❄","雪"]:c>=95?["⚡","雷雨"]:["☁","くもり"];
+const RAIN_ADV={start:"雨の高速はスピード控えめに。",lunch:"駐車場から入口まで傘を。",atelier:"見学もお買い物も屋内なので安心。",outlet:"屋内のアウトレットなので雨でも大丈夫。",dinner:"帰りの運転は雨で見えにくいので、ゆっくり。"};
+const idOf=(s,i)=>s.drive!==undefined?null:(i===0?"start":s.end?"end":s.info||null);
+async function loadWeather(){
+ try{
+  const lat=WXKEYS.map(k=>WXLOC[k][0]).join(","),lon=WXKEYS.map(k=>WXLOC[k][1]).join(",");
+  const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&start_date=${DAYSTR}&end_date=${DAYSTR}`;
+  const r=await fetch(u);if(!r.ok)throw 0;let d=await r.json();if(!Array.isArray(d))d=[d];
+  WX={};WXKEYS.forEach((k,i)=>WX[k]=d[i]);
+  const dl=WX.kyoto.daily,[ic,tx]=WCODE(dl.weather_code[0]);
+  document.getElementById("wxsum").innerHTML=`<span><b>${ic} ${tx}</b>（京都・13日）</span><span>最高${Math.round(dl.temperature_2m_max[0])}℃／最低${Math.round(dl.temperature_2m_min[0])}℃</span><span>降水確率 最大${dl.precipitation_probability_max[0]??"-"}%</span>`;
+  applyAll();
+ }catch(e){document.getElementById("wxsum").textContent="天気予報を読み込めませんでした（電波のよいところで開き直してください）";}
+}
+const wxAt=(id,min)=>{const loc=WXOF[id];if(!WX||!loc||!WX[loc])return null;const h=WX[loc].hourly,key=`${DAYSTR}T${String(Math.min(23,Math.floor(min/60))).padStart(2,"0")}:00`;const i=h.time.indexOf(key);if(i<0)return null;return {t:h.temperature_2m[i],p:h.precipitation_probability[i],c:h.weather_code[i]};};
+function applyAll(){
+ tl.querySelectorAll(".stop").forEach(li=>{
+  const i=+li.dataset.i,s=T[i];if(s.drive!==undefined)return;
+  const id=idOf(s,i),card=li.querySelector(".card"),head=card.querySelector(".head");
+  card.querySelectorAll(".wx,.rainadv").forEach(e=>e.remove());
+  const w=id&&wxAt(id,toMin(s.t));
+  if(w){const [ic,tx]=WCODE(w.c);head.insertAdjacentHTML("afterend",`<div class="wx"><b>${ic} ${Math.round(w.t)}℃</b><span>${tx}</span><span class="${w.p>=50?"rain":""}">降水${w.p??"-"}%</span></div>`);
+   if(w.p>=50&&RAIN_ADV[id]){const p=card.querySelector(":scope > p");(p||head).insertAdjacentHTML("afterend",`<div class="rainadv">☂ ${RAIN_ADV[id]}</div>`);}}
+ });
+}
+loadWeather();
+const mark=()=>{tl.querySelectorAll(".now").forEach(e=>e.classList.remove("now"));if(!isDay())return false;const d=new Date(),n=d.getHours()*60+d.getMinutes();const i=T.findIndex(s=>s.m&&n>=s.m[0]&&n<s.m[1]);if(i>=0){tl.querySelector(`[data-i="${i}"]`).classList.add("now");return T[i];}return false;};
+mark();setInterval(mark,60000);
+}
+</script>
+</body>
+</html>
