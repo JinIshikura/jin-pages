@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f5d4a">
+<title>内見チェックリスト</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a phone tool used walking between viewings, shared by everyone who opens it
+   IDEA the paper 内見チェックシート on an agent's clipboard, key-tag green, plus the shop's wall map with pins
+   PICTURE the map with numbered pins (map tab) and the checklist itself (property page)
+   COLOUR white ground, key-tag green band, sunny yellow for progress and the chosen pin, dark ink
+   TYPE Zen Kaku Gothic New 900 + 400
+   LAYOUT phone first: band with tabs, map on top, cards below; 900px+: cards left, map right */
+:root{color-scheme:light;--bg:#fff;--ink:#16201c;--sub:#55625c;--line:#dfe5e2;--band:#0f5d4a;--band2:#0b4a3b;--sun:#ffd23f;--ok:#0f8a5f;--tint:#f2f7f5;--warn:#b3261e;--note:#9a5200}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(18px,3.5vw,36px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--band);color:#fff;padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:16px}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand b{font-weight:900;font-size:17px}
+.back{color:#fff;font-weight:700;text-decoration:none;font-size:15px;min-height:36px;display:inline-flex;align-items:center}
+.pill{font-size:12px;background:var(--band2);padding:3px 10px;border-radius:99px;white-space:nowrap}
+.pill.err{background:var(--warn)}
+.tabs{display:flex;gap:6px;margin-top:12px}
+.tabs a{flex:1;text-align:center;padding:9px 6px;border-radius:10px;background:var(--band2);color:#fff;text-decoration:none;font-weight:700;font-size:15px;min-height:44px}
+.tabs a[aria-current=page]{background:#fff;color:var(--band)}
+.top h1{font-weight:900;font-size:clamp(26px,6vw,40px);line-height:1.2;margin:10px 0 4px;letter-spacing:-.01em}
+.top .lead{margin:6px 0 0;opacity:.9;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{background:var(--band2);border-radius:8px;padding:3px 10px;font-size:14px}
+.chips li.big{background:#fff;color:var(--band);font-weight:900}
+.prog{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.bar{flex:1 1 200px;height:12px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);border-radius:99px;transition:width .3s}
+.count{font-weight:900;font-size:19px;white-space:nowrap}
+.count small{font-size:14px;font-weight:400;opacity:.85}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.stars{display:flex}
+.star{background:none;border:0;padding:4px;font-size:24px;line-height:1;cursor:pointer;color:rgba(255,255,255,.45);min-width:38px;min-height:42px}
+.star.on{color:var(--sun)}
+.tbtn{background:transparent;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:10px;padding:8px 12px;min-height:42px;cursor:pointer;font-weight:700;font-size:14px;text-decoration:none;display:inline-flex;align-items:center}
+.tbtn.warn{background:var(--warn);border-color:var(--warn)}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.card{display:flex;gap:12px;border:1px solid var(--line);border-radius:16px;padding:12px;color:inherit;text-decoration:none;background:#fff;cursor:pointer;text-align:left;width:100%}
+.card:hover{background:var(--tint)}
+.card.sel{border:2px solid var(--band);background:var(--tint);padding:11px}
+.num{flex:0 0 28px;height:28px;border-radius:50%;background:var(--band);color:#fff;font-weight:900;display:grid;place-items:center;font-size:14px}
+.card.sel .num{background:var(--sun);color:var(--ink)}
+.thumb{flex:0 0 76px;height:76px;border-radius:10px;background:#e3eae7 center/cover no-repeat;display:grid;place-items:center;color:var(--sub);font-size:12px}
+.cbody{flex:1}
+.cbody{display:block}.cbody .ct{display:block;font-size:17px;font-weight:900;line-height:1.35}
+.cbody .money{font-weight:900;color:var(--band);font-size:16px}
+.cbody .money small{font-weight:400;color:var(--sub);font-size:13px}
+.cbody .cp{display:block;margin:2px 0 0;font-size:13px;color:var(--sub);line-height:1.5}
+.cbody .mini{display:flex;align-items:center;gap:8px;margin-top:6px}
+.cbody .mini .bar{height:7px;background:#e8eeeb;flex:1}
+.cbody .mini span{font-size:12px;color:var(--sub);white-space:nowrap}
+.stt{color:#d9a400;font-size:13px;letter-spacing:1px}
+.addcard{border:2px dashed #b9c4bf;border-radius:16px;background:#fff;color:var(--band);font-weight:900;font-size:17px;min-height:100px;cursor:pointer;width:100%}
+.sorts{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;align-items:center;font-size:13px;color:var(--sub)}
+.sorts button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;min-height:36px;font-size:13px;cursor:pointer}
+.sorts button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+/* map view */
+.mapview{display:grid;grid-template-columns:minmax(0,1fr)}
+#mapSlot{position:sticky;top:0;z-index:4;height:46svh;min-height:280px;background:#eef0ea}
+#mapEl{position:absolute;inset:0}
+.mapnote{font-size:12px;color:var(--sub);margin:8px 0 0}
+.mlist{padding-top:14px}
+.mlist .cards{grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){
+  .mapview{grid-template-columns:380px minmax(0,1fr);gap:0;height:calc(100svh - var(--toph,150px))}
+  .mlist{overflow:auto;padding:16px;border-right:1px solid var(--line);order:1}
+  #mapSlot{order:2;position:relative;height:auto}
+}
+.pin{background:var(--band);color:#fff;border:2px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);width:34px;height:34px;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.pin b{transform:rotate(45deg);font-size:15px;font-weight:900}
+.pin.sel{background:var(--sun);color:var(--ink)}
+.pin.approx{border-style:dashed}
+.st{background:#fff;border:2px solid var(--ink);width:12px;height:12px}
+.stlab{font-size:12px;font-weight:700;white-space:nowrap;color:var(--ink);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;margin:-4px 0 0 12px}
+.leaflet-popup-content{margin:10px;min-width:210px;font:14px/1.5 "Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+.pop img{width:100%;height:120px;object-fit:cover;border-radius:8px;display:block;margin-bottom:6px;cursor:zoom-in}
+.pop b{font-size:15px;display:block}
+.pop .m{color:var(--band);font-weight:900}
+.pop .r{display:flex;gap:6px;margin-top:8px}
+.pop .r a,.pop .r button{flex:1;text-align:center;background:var(--band);color:#fff;border:0;border-radius:8px;padding:7px 6px;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer}
+.movebar{position:absolute;left:56px;right:10px;top:10px;z-index:500;background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 2px 10px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.movebar span{flex:1 1 180px}
+/* forms */
+form.prop{border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px;background:var(--tint);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+form.prop h3{grid-column:1/-1;margin:0;font-size:18px;font-weight:900}
+form.prop label{display:block;font-size:14px;font-weight:700}
+form.prop .wide{grid-column:1/-1}
+input[type=text],input[type=url],input[type=number],textarea{width:100%;border:1px solid #b9c4bf;border-radius:10px;padding:9px 11px;font-size:16px;background:#fff}
+textarea{min-height:110px;resize:vertical;line-height:1.6}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:0;background:var(--band);color:#fff;border-radius:10px;padding:9px 16px;min-height:44px;font-weight:700;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid #b9c4bf}
+.btn.warn{background:var(--warn)}
+.btn.small{min-height:36px;padding:6px 12px;font-size:14px}
+/* photos */
+.photos{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-bottom:18px}
+.photos figure{margin:0;flex:0 0 min(78%,320px);scroll-snap-align:start;position:relative}
+.photos img{width:100%;height:200px;object-fit:cover;border-radius:12px;display:block;cursor:zoom-in;background:#e3eae7}
+.photos figcaption{display:flex;justify-content:flex-end;margin-top:4px}
+.addphoto{flex:0 0 140px;scroll-snap-align:start;border:2px dashed #b9c4bf;border-radius:12px;height:200px;display:grid;place-items:center;text-align:center;color:var(--band);font-weight:900;cursor:pointer;background:#fff;padding:8px}
+.addphoto input{position:absolute;width:1px;height:1px;opacity:0}
+.lb{position:fixed;inset:0;z-index:2000;background:rgba(10,14,12,.94);display:flex;flex-direction:column}
+.lb[hidden]{display:none}
+.lbbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;color:#fff}
+.lbbar button{background:#fff;color:var(--ink);border:0;border-radius:10px;padding:8px 14px;font-weight:700;min-height:42px;cursor:pointer}
+.lbimg{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;-webkit-overflow-scrolling:touch}
+.lbimg img{max-width:100%;max-height:100%;display:block}
+.lbimg.zoom{display:block}
+.lbimg.zoom img{max-width:none;max-height:none;width:220%}
+/* checklist */
+.secs{columns:2 440px;column-gap:20px}
+.sec{break-inside:avoid;border:1px solid var(--line);border-radius:16px;margin:0 0 18px;overflow:hidden;background:#fff}
+.sec h2{margin:0;font-size:18px;font-weight:900;padding:14px 16px 10px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.sec h2 em{font-style:normal;font-size:14px;font-weight:700;color:var(--sub);white-space:nowrap}
+.sec h2 em.done{color:var(--ok)}
+.it{border-top:1px solid var(--line)}
+.it.open{background:var(--tint)}
+.ihead{display:flex;align-items:stretch}
+.chk{flex:0 0 56px;background:none;border:0;cursor:pointer;display:grid;place-items:start center;padding:13px 0 0}
+.box{width:26px;height:26px;border:2px solid #9aa8a2;border-radius:7px;display:grid;place-items:center;background:#fff}
+.box svg{width:16px;height:16px;opacity:0}
+.chk[aria-pressed=true] .box{background:var(--ok);border-color:var(--ok)}
+.chk[aria-pressed=true] .box svg{opacity:1}
+.lab{flex:1;text-align:left;background:none;border:0;padding:12px 16px 12px 0;cursor:pointer;min-height:52px}
+.lab .t{display:block;font-weight:700}
+.done .lab .t{color:var(--sub)}
+.lab .h{display:block;font-size:14px;color:var(--sub)}
+.lab .n{display:block;font-size:14px;color:var(--note);font-weight:700}
+.tag{font-size:12px;background:#fff3c4;padding:1px 7px;border-radius:6px;margin-left:6px;font-weight:700;white-space:nowrap;color:var(--ink)}
+.panel{padding:0 16px 14px 56px;display:grid;gap:8px}
+.panel label{font-size:13px;font-weight:700;color:var(--sub)}
+.addrow{border-top:1px solid var(--line);padding:12px 16px;background:var(--tint);display:grid;gap:8px}
+.scope{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--sub);align-items:center}
+.scope label{display:flex;gap:6px;align-items:center;min-height:32px;cursor:pointer}
+.box2{border:1px dashed #b9c4bf;border-radius:16px;padding:16px;display:grid;gap:10px;margin-bottom:18px}
+.box2 h2,.memo h2,.h2{margin:0 0 8px;font-size:18px;font-weight:900}
+.memo{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:18px}
+.memo textarea{min-height:150px}
+.chk:focus-visible,.lab:focus-visible,.btn:focus-visible,.star:focus-visible,.tbtn:focus-visible,.card:focus-visible,.tabs a:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+.hist{border-top:1px solid var(--line);color:var(--sub);font-size:14px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+.hist summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:40px;display:flex;align-items:center}
+.hist ul{list-style:none;padding:0;margin:8px 0 0;max-height:360px;overflow:auto}
+.hist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:3000}
+.toast[hidden]{display:none}
+@media(max-width:700px){.secs{columns:1}.panel{padding-left:16px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"><header class="band top"><div class="wrap"><b>内見チェックリスト</b><p class="lead">読み込み中…</p></div></header></div>
+<div id="mapEl"></div>
+<footer class="band hist" id="footer"><div class="wrap">
+  <details id="hist"><summary>変更の履歴（まちがえて消したときはここから戻せます）</summary><ul id="histList"><li>読み込み中…</li></ul></details>
+</div></footer>
+<div class="lb" id="lb" hidden><div class="lbbar"><span id="lbCap"></span><span class="row"><button type="button" id="lbZoom">拡大</button><button type="button" id="lbClose">閉じる</button></span></div><div class="lbimg" id="lbImg"><img alt=""></div></div>
+<div class="toast" id="toast" hidden></div>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script>
+{
+const BOARD = 'naiken-main';
+const API = '/naiken/api/board';
+const PHOTO_API = '/naiken/api/photo';
+const POLL_MS = 5000;
+
+const TEMPLATE = [
+  ['bring', '持ち物', [
+    ['メジャー（5m以上）', '家具・家電の置き場を測る'],
+    ['スマホ（充電しておく）', '写真・動画で部屋を記録する'],
+    ['間取り図', '寸法を書き込む'],
+    ['今の家具・家電のサイズのメモ', 'ベッド、ソファ、冷蔵庫、洗濯機']]],
+  ['safe', '防犯・日当たり', [
+    ['窓の鍵が2つ（補助錠）付いているか', ''],
+    ['面格子やシャッターがあるか', '低い階は特に'],
+    ['道路や通路から部屋の中が見えないか', 'カーテンを開けて暮らせるか'],
+    ['オートロック・モニター付きインターホン', ''],
+    ['日当たり', '前の建物で光がさえぎられていないか'],
+    ['窓まわり・収納にカビやシミがないか', '湿気のサイン']]],
+  ['sound', '音・まわりの環境', [
+    ['壁を軽くたたいて響きを確かめる', '高く響くと音が伝わりやすい'],
+    ['上の階の足音が聞こえるか', ''],
+    ['窓を閉めたとき・開けたときの外の音', ''],
+    ['夜の人通りと街灯の明るさ', 'できれば夕方以降にも歩いてみる'],
+    ['近くのスーパー・コンビニ', ''],
+    ['駅までの実際の道のり', '坂や暗い道がないか'],
+    ['ゴミ置き場・廊下・駐輪場がきれいか', '管理の良し悪しがわかる']]],
+  ['two', '二人暮らし', [
+    ['収納に二人分の服や荷物が入るか', ''],
+    ['寝室にベッドが置けるか', 'ダブル1台か、シングル2台か'],
+    ['リビングにソファとテーブルが置けるか', ''],
+    ['冷蔵庫・洗濯機置き場の寸法', '幅・奥行き・防水パンの大きさ'],
+    ['洗面所と脱衣所の広さ', '朝の支度が重なっても使えるか'],
+    ['キッチンの作業スペース', '食器棚・レンジの置き場']]],
+  ['equip', '設備', [
+    ['水圧と、お湯が出るまでの時間', 'キッチン・洗面・浴室'],
+    ['排水口のにおい', ''],
+    ['換気扇が動くか（キッチン・浴室・トイレ）', '音、汚れ、吸い込みの強さ'],
+    ['コンセントの数と位置', 'テレビ・デスク・ベッドまわり'],
+    ['ネット回線の種類', '光回線が引けるか'],
+    ['ガスの種類', '都市ガスかプロパンか（プロパンは割高）'],
+    ['エアコンの製造年', '古いと電気代が高い'],
+    ['網戸とカーテンレール', '窓のサイズも測っておく'],
+    ['スマホの電波が入るか', '低い階や奥の部屋は弱いことがある'],
+    ['給湯器・浴室乾燥・追い焚きが動くか', '']]],
+  ['left', '残置物・傷', [
+    ['前の入居者の残置物がないか', 'あれば撤去してもらえるか'],
+    ['エアコン・照明などは「設備」か「残置物」か', '残置物は壊れても直してもらえない'],
+    ['床・壁・ドアの傷や汚れ', '入居前に写真を撮って伝えておくと退去時に揉めない']]],
+  ['ask', '不動産会社に聞くこと・交渉', [
+    ['初期費用の見積もりをもらう', '仲介手数料・保証料・鍵交換・清掃費など'],
+    ['仲介手数料はいくらか', '原則は家賃0.5か月分＋税'],
+    ['礼金を下げられないか', '「予算がぎりぎり。なくなれば今日申し込みます」'],
+    ['無理ならフリーレントを相談', '家賃1か月分が無料になる'],
+    ['任意のサポートやオプションは外せるか', ''],
+    ['入居できる日と家賃が発生する日', ''],
+    ['前の入居者が出た理由・虫が出やすいか', ''],
+    ['退去時にかかる費用', 'クリーニング代、短期解約の違約金']]]
+];
+const FIELDS = [
+  ['name', '物件名（必須）', '例：パークフロント・ワン 101', 'text', 1],
+  ['address', '住所（地図のピンに使います）', '例：奈良県奈良市橋本町', 'text', 1],
+  ['rentYen', '家賃（円）', '80000', 'number'],
+  ['commonYen', '共益費・管理費（円）', '5000', 'number'],
+  ['depositYen', '敷金（円）', '0', 'number'],
+  ['keymoneyYen', '礼金（円）', '100000', 'number'],
+  ['layout', '間取り', '1LDK', 'text'],
+  ['areaM2', '広さ（㎡）', '42.72', 'number'],
+  ['access', '駅・徒歩', '例：近鉄奈良 徒歩6分', 'text'],
+  ['walkMin', '最寄り駅まで徒歩（分）', '6', 'number'],
+  ['visit', '内見の日時', '例：12/14（日）11:00', 'text'],
+  ['extra', 'その他（築年・階・条件など）', '例：2015年築・1階・ペット相談', 'text', 1],
+  ['url', '物件ページのURL', 'https://…', 'url', 1]
+];
+const STATIONS = [['近鉄奈良', 34.6846, 135.8282], ['JR奈良', 34.6810, 135.8197], ['新大宮', 34.6878, 135.8113], ['京終', 34.6696, 135.8217]];
+const NARA = [34.684, 135.822];
+
+const uid = () => { const a = new Uint8Array(8); crypto.getRandomValues(a); return Array.from(a, b => (b % 36).toString(36)).join(''); };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone = o => JSON.parse(JSON.stringify(o));
+const safeUrl = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch (e) { return ''; } };
+const num = v => { const n = parseFloat(String(v == null ? '' : v).replace(/[,，円㎡\s]/g, '')); return isFinite(n) ? n : null; };
+const yen = n => n == null ? '' : n.toLocaleString('ja-JP') + '円';
+const man = n => n == null ? '' : (n === 0 ? '0円' : (n % 10000 === 0 ? (n / 10000) + '万円' : (n / 10000).toFixed(1).replace(/\.0$/, '') + '万円'));
+const monthly = p => { const r = num(p.rentYen); if (r == null) return null; return r + (num(p.commonYen) || 0); };
+const photoSrc = ph => ph.src ? ph.src : `${PHOTO_API}?id=${encodeURIComponent(ph.id)}`;
+const tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function makeTemplate() {
+  return TEMPLATE.map(([id, title, items]) => ({ id, title, items: items.map(([text, hint], i) => ({ id: id + i, text, hint })) }));
+}
+function makeProp(tpl, pid, f) {
+  const p = { id: pid, stars: 0, memo: '', photos: [], lat: null, lng: null, approx: false, created: Date.now(), secs: tpl.map(s => ({ id: s.id, title: s.title, custom: !!s.custom, items: s.items.map(i => ({ id: i.id, text: i.text, hint: i.hint || '', done: false, note: '' })) })) };
+  FIELDS.forEach(([k]) => { p[k] = String((f && f[k] != null) ? f[k] : ''); });
+  return p;
+}
+const SEED = [
+  { name: 'パークフロント・ワン', address: '奈良県奈良市橋本町', rentYen: 80000, commonYen: 5000, depositYen: 0, keymoneyYen: 100000, layout: '1LDK', areaM2: 42.72, access: '近鉄奈良 徒歩6分／JR奈良 徒歩13分', walkMin: 6, extra: '2015年築・鉄骨3階建の1階・南向き・ペット相談', url: 'https://suumo.jp/chintai/bc_100534918436/',
+    at: [34.6817, 135.8287], memo: '保証料：総賃料の100%／鍵交換22,000円／室内清掃費61,600円（入居時か退去時か要確認）\n月額：Nサポート1,210円\n駐車場：近隣12,000円',
+    asks: [['室内清掃費61,600円は入居時か退去時か', '総額が6万円変わる'], ['Nサポート（月1,210円）は外せるか', '']] },
+  { name: 'Pearlさほ 201', address: '奈良県奈良市法蓮町986-57', rentYen: 85000, commonYen: 3000, depositYen: 0, keymoneyYen: 170000, layout: '2LDK', areaM2: 59.89, access: '近鉄奈良 徒歩14分／JR奈良 徒歩16分／新大宮 バス3分＋徒歩4分', walkMin: 14, extra: '2017年築・積水ハウス施工・2階建の2階（角部屋）・南向き・ペット相談・居住中（2027年1月下旬から）', photo: 'seed/pearl.jpg',
+    at: [34.6912, 135.8202], memo: '初期：鍵交換25,300円／害虫駆除25,300円／ルーマーズクラブ入会3,300円／保証料 初回50%\n月額：ルーマーズクラブ2,200円／保証料1.5%\n退去時クリーニング35,000円（税別）\nエアコン2台のうち1台は残置物\n仲介手数料1か月（税別）・駐車場 近隣9,900円',
+    asks: [['残置物のエアコンの年式と、壊れたときの扱い', ''], ['害虫駆除・ルーマーズクラブは外せるか', '']] },
+  { name: 'BLANC HILLS 106', address: '奈良県奈良市東城戸町1-1', rentYen: 85000, commonYen: 5000, depositYen: 50000, keymoneyYen: 180000, layout: '1LDK', areaM2: 44.3, access: '近鉄奈良 徒歩9分／JR奈良 徒歩15分／京終 徒歩15分', walkMin: 9, extra: '2017年築・積水ハウス施工・鉄骨3階建の1階・南向き・オートロック・宅配ボックス・ネット無料・ペット不可', photo: 'seed/blanc.jpg',
+    at: [34.6797, 135.8268], memo: '初期：鍵交換25,300円／害虫駆除25,300円／ルーマーズクラブ入会3,300円／保証料 初回50%\n月額：ゴミ処理代2,000円／ルーマーズクラブ2,200円／保証料1.5%\n退去時クリーニング35,000円（税別）・更新料0\n仲介手数料1か月（税別）・駐車場 空きあり11,000円',
+    asks: [['礼金18万円を下げられないか', '']] },
+  { name: 'エスポワールII 102', address: '奈良県奈良市大森町12', rentYen: 80000, commonYen: 6000, depositYen: 0, keymoneyYen: 80000, layout: '1LDK', areaM2: 43.78, access: 'JR奈良 徒歩10分', walkMin: 10, extra: '2012年築・軽量鉄骨2階建の1階・専用庭・ALSOKホームセキュリティ・オール電化・ネット無料', photo: 'seed/espoir.jpg',
+    at: [34.6745, 135.8197], memo: '初期：ルームクリーニング60,500円／カードキー16,500円／保証料 初回35,000円／家財保険\n月額：町会費350円／保証料 総額の1%＋800円\n更新料1か月・仲介手数料1.1か月\n駐車場5,500円（空き要確認）',
+    asks: [['オール電化の電気代の目安', '前の入居者の実績を聞けるか']] },
+  { name: 'Calme alley 0105', address: '奈良県奈良市三条宮前町4-35', rentYen: 80000, commonYen: 5500, depositYen: 10000, keymoneyYen: 100000, layout: '1LDK', areaM2: 44.8, access: 'JR奈良 徒歩8分', walkMin: 8, extra: '2016年築・シャーメゾン・鉄骨3階建の1階・南向き・オートロック・ネット無料・ペット不可', photo: 'seed/calme.jpg',
+    at: [34.6787, 135.8152], memo: '初期：クリーニング特約50,000円／鍵交換22,000円／事務手数料33,000円\n月額：SUPPORT24 1,320円／保証料2%\n更新料1か月・駐車場 空きあり11,000円', asks: [] },
+  { name: 'ラ・グレイス桜 0203', address: '奈良県奈良市法蓮町359-3', rentYen: 68000, commonYen: 4000, depositYen: 10000, keymoneyYen: 60000, layout: '2LDK', areaM2: 62.51, access: '新大宮 徒歩14分', walkMin: 14, extra: '2011年築・シャーメゾン・軽量鉄骨2階建の2階（最上階）・東向き・宅配BOX・ペット不可', photo: 'seed/grace.jpg',
+    at: [34.6905, 135.8150], memo: '初期：クリーニング特約69,000円／鍵交換22,000円／事務手数料33,000円\n月額：SUPPORT24 1,320円／保証料2%\n更新料1か月・駐車場 空きあり5,500円', asks: [] }
+];
+function firstDoc() {
+  const d = { v: 2, template: makeTemplate(), props: [] };
+  SEED.forEach(s => {
+    const p = makeProp(d.template, uid(), s);
+    p.memo = s.memo || ''; p.lat = s.at[0]; p.lng = s.at[1]; p.approx = true;
+    if (s.photo) p.photos.push({ id: uid(), src: s.photo, cap: 'チラシ' });
+    const ask = p.secs.find(x => x.id === 'ask');
+    (s.asks || []).forEach(([text, hint]) => ask.items.push({ id: uid(), text, hint, done: false, note: '', custom: true }));
+    d.props.push(p);
+  });
+  return d;
+}
+
+const findProp = (d, pid) => d.props.find(p => p.id === pid);
+const findSec = (p, sid) => p && p.secs.find(s => s.id === sid);
+const findItem = (p, sid, iid) => { const s = findSec(p, sid); return s && s.items.find(i => i.id === iid); };
+
+function applyOp(d, op) {
+  const p = op.pid ? findProp(d, op.pid) : null;
+  switch (op.t) {
+    case 'restore': return clone(op.data);
+    case 'addProp': if (!findProp(d, op.pid)) d.props.push(makeProp(d.template, op.pid, op.f)); break;
+    case 'editProp': if (p) { FIELDS.forEach(([k]) => { if (k in op.f) p[k] = String(op.f[k]); }); if (op.f.address !== undefined && op.addrChanged) { p.lat = null; p.lng = null; p.approx = false; } } break;
+    case 'delProp': d.props = d.props.filter(x => x.id !== op.pid); break;
+    case 'stars': if (p) p.stars = op.v; break;
+    case 'memo': if (p) p.memo = op.v; break;
+    case 'geo': if (p) { p.lat = op.lat; p.lng = op.lng; p.approx = !!op.approx; } break;
+    case 'addPhoto': if (p && !(p.photos || []).some(x => x.id === op.ph.id)) { p.photos = p.photos || []; p.photos.push(op.ph); } break;
+    case 'delPhoto': if (p) p.photos = (p.photos || []).filter(x => x.id !== op.phid); break;
+    case 'toggle': { const it = findItem(p, op.sid, op.iid); if (it) it.done = op.v; break; }
+    case 'note': { const it = findItem(p, op.sid, op.iid); if (it) it.note = op.v; break; }
+    case 'editItem': { const it = findItem(p, op.sid, op.iid); if (it) it.text = op.v; break; }
+    case 'addItem': {
+      const mk = () => ({ id: op.iid, text: op.text, hint: '', done: false, note: '', custom: true });
+      const targets = op.all ? d.props : (p ? [p] : []);
+      if (op.all) { const ts = d.template.find(s => s.id === op.sid); if (ts && !ts.items.some(i => i.id === op.iid)) ts.items.push({ id: op.iid, text: op.text, hint: '', custom: true }); }
+      targets.forEach(x => { const s = findSec(x, op.sid); if (s && !s.items.some(i => i.id === op.iid)) s.items.push(mk()); });
+      break;
+    }
+    case 'delItem': {
+      const targets = op.all ? d.props : (p ? [p] : []);
+      if (op.all) d.template.forEach(s => { s.items = s.items.filter(i => i.id !== op.iid); });
+      targets.forEach(x => x.secs.forEach(s => { s.items = s.items.filter(i => i.id !== op.iid); }));
+      break;
+    }
+    case 'addSec': {
+      const mk = () => ({ id: op.sid, title: op.title, custom: true, items: [] });
+      if (op.all) { if (!d.template.some(s => s.id === op.sid)) d.template.push(mk()); d.props.forEach(x => { if (!findSec(x, op.sid)) x.secs.push(mk()); }); }
+      else if (p && !findSec(p, op.sid)) p.secs.push(mk());
+      break;
+    }
+    case 'delSec': {
+      if (op.all) { d.template = d.template.filter(s => s.id !== op.sid); d.props.forEach(x => { x.secs = x.secs.filter(s => s.id !== op.sid); }); }
+      else if (p) p.secs = p.secs.filter(s => s.id !== op.sid);
+      break;
+    }
+  }
+  return d;
+}
+
+/* ---- sync: local changes are queued as operations and re-applied on top of the latest board ---- */
+let base = null, ver = 0, pending = [], doc = null, inflight = false, needRender = false, status = 'load', retryTimer = null;
+const rebuild = () => { let d = clone(base); for (const op of pending) d = applyOp(d, op); return d; };
+function setStatus(s) { status = s; const el = document.getElementById('pill'); if (el) { el.textContent = pillText(); el.className = 'pill' + (s === 'offline' ? ' err' : ''); } }
+const pillText = () => ({ load: '読み込み中…', saving: '保存中…', saved: '保存済み・みんなと共有中', offline: 'つながりません・あとで保存します' })[status] || '';
+function act(op, opts) {
+  pending.push(op);
+  doc = applyOp(doc, op);
+  if (!opts || opts.render !== false) render();
+  setStatus('saving');
+  clearTimeout(act.t); act.t = setTimeout(flush, 250);
+}
+async function flush() {
+  if (inflight || !pending.length) return;
+  inflight = true;
+  const n = pending.length, snap = clone(doc);
+  try {
+    const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: BOARD, ver, data: snap }) });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.ok) { ver = j.ver; base = snap; pending = pending.slice(n); doc = rebuild(); setStatus(pending.length ? 'saving' : 'saved'); }
+    else if (r.status === 409 && j.data) { base = j.data; ver = j.ver; pending = pending.filter(o => !o.init); doc = rebuild(); softRender(); }
+    else throw new Error(j.reason || r.status);
+  } catch (e) {
+    setStatus('offline');
+    inflight = false;
+    clearTimeout(retryTimer); retryTimer = setTimeout(flush, 5000);
+    return;
+  }
+  inflight = false;
+  if (pending.length) flush(); else geocodeMissing();
+}
+async function poll() {
+  if (inflight || pending.length || document.hidden || !base) return;
+  try {
+    const r = await fetch(`${API}?id=${BOARD}&ver=${ver}`, { cache: 'no-store' });
+    const j = await r.json();
+    if (j.ok && !j.same && j.data && !inflight && !pending.length) { base = j.data; ver = j.ver; doc = rebuild(); softRender(); }
+    if (j.ok && status === 'offline') setStatus('saved');
+  } catch (e) { setStatus('offline'); }
+}
+async function start() {
+  try {
+    const r = await fetch(`${API}?id=${BOARD}`, { cache: 'no-store' });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.ok) { base = j.data; ver = j.ver; doc = rebuild(); setStatus('saved'); render(); geocodeMissing(); }
+    else if (r.status === 404) { base = { v: 2, template: [], props: [] }; ver = 0; doc = base; act({ t: 'restore', data: firstDoc(), init: true }); }
+    else throw new Error();
+  } catch (e) {
+    document.getElementById('app').innerHTML = `<header class="band top"><div class="wrap"><b>内見チェックリスト</b><p class="lead">読み込めませんでした。電波のよい場所で、ページを開き直してください。</p></div></header>`;
+    return;
+  }
+  setInterval(poll, POLL_MS);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+}
+
+/* ---- geocoding: the first viewer after a property is added looks up its address, then everyone shares the pin ---- */
+const geoTried = new Set();
+async function geocode(addr) {
+  try {
+    const r = await fetch('https://msearch.gsi.go.jp/address-search/AddressSearch?q=' + encodeURIComponent(addr));
+    const j = await r.json();
+    if (Array.isArray(j) && j[0] && j[0].geometry) { const [lng, lat] = j[0].geometry.coordinates; if (isFinite(lat) && isFinite(lng)) return [lat, lng]; }
+  } catch (e) {}
+  return null;
+}
+async function geocodeMissing() {
+  if (!doc || pending.length || inflight) return;
+  for (const p of doc.props) {
+    if (!p.address || geoTried.has(p.id + p.address)) continue;
+    if (p.lat != null && !p.approx) continue;
+    geoTried.add(p.id + p.address);
+    const at = await geocode(p.address);
+    if (at) { act({ t: 'geo', pid: p.id, lat: at[0], lng: at[1], approx: false }, { render: false }); softRender(); }
+  }
+}
+
+/* ---- map ---- */
+let map = null, markers = {}, stationLayer = null, sel = null, moving = null, sortBy = 'monthly';
+const mapEl = document.getElementById('mapEl');
+function ensureMap() {
+  if (map || !window.L) return;
+  map = L.map(mapEl, { zoomControl: true, attributionControl: true }).setView(NARA, 14);
+  L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院</a>' }).addTo(map);
+  stationLayer = L.layerGroup(STATIONS.map(([n, lat, lng]) => L.marker([lat, lng], { interactive: false, icon: L.divIcon({ className: '', html: `<div class="st"></div><div class="stlab">${esc(n)}</div>`, iconSize: [12, 12], iconAnchor: [6, 6] }) }))).addTo(map);
+  map.on('click', () => { if (moving) return; });
+}
+const order = () => {
+  const ps = doc.props.slice();
+  const key = { monthly: p => monthly(p), area: p => -(num(p.areaM2) || 0), walk: p => num(p.walkMin), key: p => (num(p.keymoneyYen) || 0) + (num(p.depositYen) || 0), stars: p => -(p.stars || 0) }[sortBy];
+  return ps.sort((a, b) => { const x = key(a), y = key(b); return (x == null) - (y == null) || (x || 0) - (y || 0); });
+};
+const numberOf = pid => doc.props.findIndex(p => p.id === pid) + 1;
+function pinIcon(p) { return L.divIcon({ className: '', html: `<div class="pin${p.id === sel ? ' sel' : ''}${p.approx ? ' approx' : ''}"><b>${numberOf(p.id)}</b></div>`, iconSize: [34, 34], iconAnchor: [17, 34], popupAnchor: [0, -34] }); }
+function popHtml(p) {
+  const m = monthly(p), ph = (p.photos || [])[0];
+  return `<div class="pop">${ph ? `<img src="${esc(photoSrc(ph))}" alt="${esc(p.name)}の写真" data-lb="${esc(p.id)}" data-i="0">` : ''}
+    <b>${numberOf(p.id)} ${esc(p.name)}</b>
+    <div>${m != null ? `<span class="m">${esc(yen(m))}</span>／月` : ''}${num(p.keymoneyYen) != null ? `・礼金${esc(man(num(p.keymoneyYen)))}` : ''}</div>
+    <div style="color:#55625c;font-size:13px">${esc([p.layout, num(p.areaM2) != null ? p.areaM2 + '㎡' : '', p.access].filter(Boolean).join('・'))}</div>
+    ${p.approx ? '<div style="color:#9a5200;font-size:12px">ピンはおおよその位置です</div>' : ''}
+    <div class="r">${(p.photos || []).length ? `<button type="button" data-lb="${esc(p.id)}" data-i="0">写真 ${p.photos.length}枚</button>` : ''}<a href="#p-${esc(p.id)}">詳しく見る</a></div></div>`;
+}
+function syncMarkers() {
+  if (!map) return;
+  const seen = new Set();
+  doc.props.forEach(p => {
+    if (p.lat == null || p.lng == null) return;
+    seen.add(p.id);
+    let m = markers[p.id];
+    if (!m) {
+      m = markers[p.id] = L.marker([p.lat, p.lng], { icon: pinIcon(p), draggable: false }).addTo(map);
+      m.on('click', () => selectProp(m._pid, false));
+      m.on('dragend', () => { const ll = m.getLatLng(); m._drag = [ll.lat, ll.lng]; });
+    } else if (!moving || moving !== p.id) m.setLatLng([p.lat, p.lng]);
+    m._pid = p.id;
+    m.setIcon(pinIcon(p));
+    m.unbindPopup(); m.bindPopup(popHtml(p), { maxWidth: 260, autoPanPaddingTopLeft: [10, 10] });
+  });
+  Object.keys(markers).forEach(id => { if (!seen.has(id)) { map.removeLayer(markers[id]); delete markers[id]; } });
+}
+function fitAll() {
+  const pts = doc.props.filter(p => p.lat != null).map(p => [p.lat, p.lng]);
+  if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.15), { maxZoom: 16 });
+}
+function selectProp(pid, fromList) {
+  sel = pid;
+  app.querySelectorAll('.card[data-pid]').forEach(c => c.classList.toggle('sel', c.dataset.pid === pid));
+  if (fromList) { const c = app.querySelector(`.card[data-pid="${CSS.escape(pid)}"]`); if (c) c.blur(); }
+  else { const c = app.querySelector(`.card[data-pid="${CSS.escape(pid)}"]`); if (c) c.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  syncMarkers();
+  const m = markers[pid];
+  if (m) { if (fromList) map.setView(m.getLatLng(), Math.max(map.getZoom(), 15)); if (moving !== pid) m.openPopup(); }
+}
+
+/* ---- rendering ---- */
+let openItem = null, showPropForm = false, editingProp = false, armed = null;
+const app = document.getElementById('app');
+const busy = () => { const a = document.activeElement; return a && app.contains(a) && /^(INPUT|TEXTAREA)$/.test(a.tagName); };
+function softRender() { if (busy() || moving) { needRender = true; } else render(); }
+app.addEventListener('focusout', () => setTimeout(() => { if (needRender && !busy() && !moving) { needRender = false; render(); } }, 0));
+const route = () => { const h = location.hash; const m = h.match(/^#p-([a-z0-9]+)$/); if (m) return { v: 'prop', pid: m[1] }; if (h === '#map' || h.startsWith('#map-')) return { v: 'map', pid: (h.match(/^#map-([a-z0-9]+)$/) || [])[1] }; return { v: 'list' }; };
+const counts = p => { let t = 0, d = 0; p.secs.forEach(s => s.items.forEach(i => { t++; if (i.done) d++; })); return [d, t]; };
+const starsText = n => '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
+const header = (view, inner) => `<header class="band top" id="top"><div class="wrap">
+    <div class="brand"><b>内見チェックリスト</b><span class="pill" id="pill"></span></div>
+    <nav class="tabs"><a href="#" ${view === 'list' ? 'aria-current="page"' : ''}>チェックリスト</a><a href="#map" ${view === 'map' ? 'aria-current="page"' : ''}>地図で比べる</a></nav>
+    ${inner || ''}</div></header>`;
+
+function card(p, asButton) {
+  const [d, t] = counts(p), m = monthly(p), ph = (p.photos || [])[0];
+  const tag = asButton ? 'button type="button"' : `a href="#p-${esc(p.id)}"`;
+  const close = asButton ? 'button' : 'a';
+  return `<${tag} class="card${asButton && p.id === sel ? ' sel' : ''}" data-pid="${esc(p.id)}" ${asButton ? 'data-act="pick"' : ''}>
+    <span class="num">${numberOf(p.id)}</span>
+    <span class="thumb" ${ph ? `style="background-image:url('${esc(photoSrc(ph))}')"` : ''}>${ph ? '' : '写真なし'}</span>
+    <span class="cbody"><span class="ct">${esc(p.name || '名前なし')}</span>
+      <span class="money">${m != null ? esc(yen(m)) + '<small>／月</small>' : '<small>家賃未入力</small>'}</span>${num(p.keymoneyYen) != null ? `<small style="color:#55625c;font-size:13px">・礼金${esc(man(num(p.keymoneyYen)))}</small>` : ''}
+      <span class="cp">${esc([p.layout, num(p.areaM2) != null ? p.areaM2 + '㎡' : ''].filter(Boolean).join(' '))}${p.access ? '・' + esc(p.access.split('／')[0]) : ''}${p.visit ? `<br>内見 ${esc(p.visit)}` : ''}</span>
+      <span class="mini"><span class="bar"><i style="width:${t ? d / t * 100 : 0}%"></i></span><span>${d}/${t}</span>${p.stars ? `<span class="stt">${starsText(p.stars)}</span>` : ''}</span>
+    </span></${close}>`;
+}
+
+function propForm(p) {
+  const v = k => esc(p ? p[k] : '');
+  return `<form class="prop" id="propForm" data-pid="${p ? esc(p.id) : ''}">
+    <h3>${p ? '物件の情報を直す' : '物件を追加'}</h3>
+    ${FIELDS.map(([k, lab, ph, type, wide]) => `<div${wide ? ' class="wide"' : ''}><label for="f-${k}">${lab}</label><input type="${type === 'number' ? 'text' : type}" ${type === 'number' ? 'inputmode="decimal"' : ''} id="f-${k}" name="${k}" value="${v(k)}" placeholder="${esc(ph)}"${k === 'name' ? ' required' : ''}></div>`).join('')}
+    <div class="wide row"><button class="btn" type="submit">${p ? '保存する' : '追加する'}</button><button class="btn ghost" type="button" data-act="cancelForm">やめる</button></div>
+  </form>`;
+}
+
+function renderList() {
+  return header('list', '<p class="lead">物件ごとに確認したことを記録できます。みんなで共有していて、誰でも見て編集できます。</p>') + `
+    <main class="band"><div class="wrap">
+      <div class="cards">${doc.props.map(p => card(p, false)).join('')}<button class="addcard" type="button" data-act="newProp">＋ 物件を追加</button></div>
+      ${showPropForm ? propForm(null) : ''}
+    </div></main>`;
+}
+
+function renderMap(focus) {
+  const sorts = [['monthly', '月額が安い順'], ['key', '敷金・礼金が安い順'], ['area', '広い順'], ['walk', '駅に近い順'], ['stars', '評価順']];
+  const noPin = doc.props.filter(p => p.lat == null);
+  return header('map') + `
+    <div class="mapview">
+      <div id="mapSlot">${moving ? `<div class="movebar"><span>ピンをドラッグして、正しい場所に動かしてください。</span><button class="btn small" type="button" data-act="moveSave">この位置で保存</button><button class="btn small ghost" type="button" data-act="moveCancel">やめる</button></div>` : ''}</div>
+      <div class="mlist band">
+        <div class="sorts">${sorts.map(([k, l]) => `<button type="button" data-act="sort" data-v="${k}" aria-pressed="${sortBy === k}">${l}</button>`).join('')}</div>
+        <div class="cards">${order().map(p => card(p, true)).join('')}</div>
+        ${noPin.length ? `<p class="mapnote">住所がない・見つからない物件は地図に出ません：${noPin.map(p => esc(p.name)).join('、')}</p>` : ''}
+        <p class="mapnote">月額は家賃＋共益費・管理費。点線のピンはおおよその位置で、物件の画面の「地図の位置を直す」から動かせます。地図：国土地理院</p>
+      </div>
+    </div>`;
+}
+
+function renderProp(p) {
+  const [d, t] = counts(p);
+  const url = safeUrl(p.url);
+  const m = monthly(p);
+  const chips = [m != null ? `<li class="big">${esc(yen(m))}／月</li>` : '', num(p.rentYen) != null ? `<li>家賃 ${esc(yen(num(p.rentYen)))}</li>` : '', num(p.commonYen) ? `<li>共益費 ${esc(yen(num(p.commonYen)))}</li>` : '', `<li>敷金 ${esc(man(num(p.depositYen)) || '-')}・礼金 ${esc(man(num(p.keymoneyYen)) || '-')}</li>`, p.layout || p.areaM2 ? `<li>${esc([p.layout, num(p.areaM2) != null ? p.areaM2 + '㎡' : ''].filter(Boolean).join(' '))}</li>` : '', p.access ? `<li>${esc(p.access)}</li>` : '', p.extra ? `<li>${esc(p.extra)}</li>` : '', p.visit ? `<li>内見 ${esc(p.visit)}</li>` : ''].join('');
+  const inTpl = iid => doc.template.some(s => s.items.some(i => i.id === iid));
+  const photos = (p.photos || []).map((ph, i) => `<figure><img src="${esc(photoSrc(ph))}" alt="${esc(p.name)}の写真${i + 1}" loading="lazy" data-lb="${esc(p.id)}" data-i="${i}"><figcaption><button class="btn small ghost" type="button" data-act="delPhoto" data-phid="${esc(ph.id)}">${armed === 'ph-' + ph.id ? 'もう一度押すと削除' : '削除'}</button></figcaption></figure>`).join('');
+  const secs = p.secs.map(s => {
+    const sd = s.items.filter(i => i.done).length;
+    const items = s.items.map(i => {
+      const key = `${s.id}/${i.id}`, open = openItem === key;
+      return `<div class="it${i.done ? ' done' : ''}${open ? ' open' : ''}">
+        <div class="ihead">
+          <button class="chk" type="button" aria-pressed="${i.done ? 'true' : 'false'}" aria-label="チェック" data-act="toggle" data-sid="${esc(s.id)}" data-iid="${esc(i.id)}"><span class="box">${tick}</span></button>
+          <button class="lab" type="button" data-act="openItem" data-key="${esc(key)}" aria-expanded="${open}">
+            <span class="t">${esc(i.text)}${i.custom ? '<span class="tag">追加</span>' : ''}</span>
+            ${i.hint ? `<span class="h">${esc(i.hint)}</span>` : ''}
+            ${i.note ? `<span class="n">メモ：${esc(i.note)}</span>` : ''}
+          </button>
+        </div>
+        ${open ? `<div class="panel">
+          <label for="n-${esc(i.id)}">メモ（寸法・聞いた答えなど）</label>
+          <input type="text" id="n-${esc(i.id)}" data-note data-sid="${esc(s.id)}" data-iid="${esc(i.id)}" value="${esc(i.note)}">
+          <label for="e-${esc(i.id)}">項目の名前</label>
+          <div class="row"><input type="text" id="e-${esc(i.id)}" value="${esc(i.text)}" style="flex:1 1 200px"><button class="btn small" type="button" data-act="editItem" data-sid="${esc(s.id)}" data-iid="${esc(i.id)}">名前を保存</button></div>
+          <div class="row">
+            <button class="btn small ghost" type="button" data-act="delItem" data-sid="${esc(s.id)}" data-iid="${esc(i.id)}">${armed === 'delItem-' + i.id ? 'もう一度押すと削除' : 'この物件から削除'}</button>
+            ${inTpl(i.id) ? `<button class="btn small ghost" type="button" data-act="delItemAll" data-sid="${esc(s.id)}" data-iid="${esc(i.id)}">${armed === 'delAll-' + i.id ? 'もう一度押すと全部から削除' : '全部の物件から削除'}</button>` : ''}
+          </div>
+        </div>` : ''}
+      </div>`;
+    }).join('');
+    const sAll = doc.template.some(x => x.id === s.id);
+    return `<section class="sec"><h2>${esc(s.title)}<em class="${s.items.length && sd === s.items.length ? 'done' : ''}">${s.items.length && sd === s.items.length ? '完了' : `${sd}/${s.items.length}`}</em></h2>
+      ${items}
+      <form class="addrow" data-sid="${esc(s.id)}">
+        <div class="row"><input type="text" name="text" placeholder="確認したいことを追加" aria-label="${esc(s.title)}に項目を追加" style="flex:1 1 200px"><button class="btn small" type="submit">追加</button></div>
+        <div class="scope"><label><input type="radio" name="scope" value="one" checked>この物件だけ</label><label><input type="radio" name="scope" value="all">全部の物件に</label>
+        ${s.custom ? `<button class="btn small ghost" type="button" data-act="delSec" data-sid="${esc(s.id)}">${armed === 'delSec-' + s.id ? 'もう一度押すとセクションを削除' : (sAll ? 'このセクションを削除（全部の物件から）' : 'このセクションを削除')}</button>` : ''}</div>
+      </form>
+    </section>`;
+  }).join('');
+  return `<header class="band top" id="top"><div class="wrap">
+      <div class="brand"><a class="back" href="#">‹ 物件一覧</a><span class="pill" id="pill"></span></div>
+      <h1>${numberOf(p.id)}. ${esc(p.name || '名前なし')}</h1>
+      <ul class="chips">${chips}</ul>
+      <div class="prog"><div class="bar"><i style="width:${t ? d / t * 100 : 0}%"></i></div><div class="count">${d} <small>/ ${t} チェック済み</small></div></div>
+      <div class="tools">
+        <div class="stars" role="group" aria-label="評価">${[1, 2, 3, 4, 5].map(n => `<button class="star${n <= (p.stars || 0) ? ' on' : ''}" type="button" data-act="stars" data-v="${n}" aria-label="${n}つ星">★</button>`).join('')}</div>
+        <a class="tbtn" href="#map-${esc(p.id)}">地図で見る</a>
+        ${url ? `<a class="tbtn" href="${esc(url)}" target="_blank" rel="noopener noreferrer">物件ページ</a>` : ''}
+        <button class="tbtn" type="button" data-act="editProp">情報を直す</button>
+        <button class="tbtn" type="button" data-act="movePin">地図の位置を直す</button>
+        <button class="tbtn${armed === 'delProp' ? ' warn' : ''}" type="button" data-act="delProp">${armed === 'delProp' ? 'もう一度押すと物件を削除' : '物件を削除'}</button>
+      </div>
+    </div></header>
+    <main class="band"><div class="wrap">
+      ${editingProp ? propForm(p) : ''}
+      <h2 class="h2" style="margin-top:${editingProp ? '20px' : '0'}">写真</h2>
+      <div class="photos">${photos}<label class="addphoto">＋ 写真を追加<br><small style="font-weight:400;color:#55625c">チラシ・内見の写真</small><input type="file" accept="image/*" multiple data-upload="${esc(p.id)}"></label></div>
+      <div class="secs">${secs}</div>
+      <form class="box2" id="secForm">
+        <h2>セクションを追加</h2>
+        <div class="row"><input type="text" name="title" placeholder="例：駐車場まわり" aria-label="セクションの名前" style="flex:1 1 200px"><button class="btn small" type="submit">追加</button></div>
+        <div class="scope"><label><input type="radio" name="scope" value="one" checked>この物件だけ</label><label><input type="radio" name="scope" value="all">全部の物件に</label></div>
+      </form>
+      <section class="memo"><h2>この物件のメモ</h2><textarea id="pmemo" aria-label="この物件のメモ" placeholder="気づいたこと、費用の内訳、よかった点、気になった点">${esc(p.memo)}</textarea></section>
+    </div></main>`;
+}
+
+function render() {
+  if (!doc) return;
+  const r = route();
+  const p = r.v === 'prop' ? findProp(doc, r.pid) : null;
+  if (r.v === 'prop' && !p) { history.replaceState(null, '', location.pathname); return render(); }
+  if (r.v === 'map') {
+    app.innerHTML = renderMap();
+    ensureMap();
+    const slot = document.getElementById('mapSlot');
+    if (map) {
+      slot.insertBefore(mapEl, slot.firstChild);
+      mapEl.style.display = '';
+      document.documentElement.style.setProperty('--toph', document.getElementById('top').offsetHeight + 'px');
+      map.invalidateSize();
+      syncMarkers();
+      if (!renderMap.fitted) { renderMap.fitted = true; fitAll(); }
+      if (r.pid && findProp(doc, r.pid) && renderMap.focused !== r.pid) { renderMap.focused = r.pid; setTimeout(() => selectProp(r.pid, true), 50); }
+      if (moving && markers[moving]) { markers[moving].closePopup(); markers[moving].dragging.enable(); }
+    } else slot.innerHTML = '<p class="mapnote" style="padding:16px">地図を読み込めませんでした。</p>';
+    document.getElementById('footer').hidden = window.innerWidth >= 900;
+  } else {
+    if (mapEl.parentNode !== document.body) document.body.appendChild(mapEl);
+    mapEl.style.display = 'none';
+    app.innerHTML = p ? renderProp(p) : renderList();
+    document.getElementById('footer').hidden = false;
+  }
+  document.title = p ? `${p.name || '物件'}｜内見チェックリスト` : (r.v === 'map' ? '地図で比べる｜内見チェックリスト' : '内見チェックリスト');
+  setStatus(status);
+  needRender = false;
+}
+
+/* ---- photos ---- */
+async function shrink(file) {
+  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => null);
+  if (!bmp) throw new Error('read');
+  let max = 2000, q = 0.82, blob = null;
+  for (let k = 0; k < 6; k++) {
+    const s = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    blob = await new Promise(res => c.toBlob(res, 'image/jpeg', q));
+    if (blob && blob.size < 1800000) return blob;
+    max = Math.round(max * 0.8); q = Math.max(0.6, q - 0.06);
+  }
+  throw new Error('big');
+}
+const toastEl = document.getElementById('toast');
+function toast(msg) { toastEl.textContent = msg; toastEl.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { toastEl.hidden = true; }, 3000); }
+async function upload(pid, files) {
+  let ok = 0;
+  for (const f of files) {
+    toast(`写真を送っています（${ok + 1}/${files.length}）…`);
+    try {
+      const blob = await shrink(f);
+      const r = await fetch(`${PHOTO_API}?board=${BOARD}`, { method: 'POST', headers: { 'content-type': 'image/jpeg' }, body: blob });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.reason);
+      act({ t: 'addPhoto', pid, ph: { id: j.id, cap: '' } });
+      ok++;
+    } catch (e) { toast('送れなかった写真があります。電波を確かめて、もう一度試してください。'); return; }
+  }
+  toast(`写真を${ok}枚追加しました`);
+}
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
+function openLb(pid, i) {
+  const p = findProp(doc, pid); if (!p || !p.photos || !p.photos[i]) return;
+  lbImg.classList.remove('zoom'); document.getElementById('lbZoom').textContent = '拡大';
+  lbImg.querySelector('img').src = photoSrc(p.photos[i]); lbImg.querySelector('img').alt = p.name + 'の写真';
+  lbCap.textContent = `${p.name}（${i + 1}/${p.photos.length}）`;
+  lb.dataset.pid = pid; lb.dataset.i = i; lb.hidden = false; document.getElementById('lbClose').focus();
+}
+document.getElementById('lbClose').addEventListener('click', () => { lb.hidden = true; });
+document.getElementById('lbZoom').addEventListener('click', e => { const z = lbImg.classList.toggle('zoom'); e.target.textContent = z ? '全体' : '拡大'; });
+lbImg.addEventListener('click', e => { if (e.target === lbImg) lb.hidden = true; });
+document.addEventListener('keydown', e => {
+  if (lb.hidden) return;
+  if (e.key === 'Escape') lb.hidden = true;
+  const p = findProp(doc, lb.dataset.pid); if (!p) return;
+  if (e.key === 'ArrowRight') openLb(p.id, Math.min(p.photos.length - 1, +lb.dataset.i + 1));
+  if (e.key === 'ArrowLeft') openLb(p.id, Math.max(0, +lb.dataset.i - 1));
+});
+document.addEventListener('click', e => { const t = e.target.closest('[data-lb]'); if (t) { e.preventDefault(); openLb(t.dataset.lb, +t.dataset.i || 0); } });
+
+/* ---- events ---- */
+function arm(key) { if (armed === key) { armed = null; return true; } armed = key; clearTimeout(arm.t); arm.t = setTimeout(() => { armed = null; softRender(); }, 3000); render(); return false; }
+app.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const r = route(), pid = r.pid, a = b.dataset.act, sid = b.dataset.sid, iid = b.dataset.iid;
+  if (a === 'newProp') { showPropForm = true; render(); const f = document.getElementById('f-name'); if (f) f.focus(); return; }
+  if (a === 'cancelForm') { showPropForm = false; editingProp = false; render(); return; }
+  if (a === 'editProp') { editingProp = !editingProp; render(); return; }
+  if (a === 'delProp') { if (arm('delProp')) { act({ t: 'delProp', pid }); location.hash = ''; } return; }
+  if (a === 'stars') { const v = +b.dataset.v; const p = findProp(doc, pid); act({ t: 'stars', pid, v: p && p.stars === v ? 0 : v }); return; }
+  if (a === 'toggle') { const it = findItem(findProp(doc, pid), sid, iid); act({ t: 'toggle', pid, sid, iid, v: !(it && it.done) }); return; }
+  if (a === 'openItem') { openItem = openItem === b.dataset.key ? null : b.dataset.key; render(); return; }
+  if (a === 'editItem') { const inp = document.getElementById('e-' + iid); const v = inp && inp.value.trim(); if (v) act({ t: 'editItem', pid, sid, iid, v }); return; }
+  if (a === 'delItem') { if (arm('delItem-' + iid)) { openItem = null; act({ t: 'delItem', pid, sid, iid, all: false }); } return; }
+  if (a === 'delItemAll') { if (arm('delAll-' + iid)) { openItem = null; act({ t: 'delItem', pid, sid, iid, all: true }); } return; }
+  if (a === 'delSec') { if (arm('delSec-' + sid)) act({ t: 'delSec', pid, sid, all: doc.template.some(s => s.id === sid) }); return; }
+  if (a === 'delPhoto') { if (arm('ph-' + b.dataset.phid)) act({ t: 'delPhoto', pid, phid: b.dataset.phid }); return; }
+  if (a === 'sort') { sortBy = b.dataset.v; render(); return; }
+  if (a === 'pick') { selectProp(b.dataset.pid, true); return; }
+  if (a === 'movePin') {
+    const p = findProp(doc, pid);
+    if (p.lat == null) { p.lat = map ? map.getCenter().lat : NARA[0]; p.lng = map ? map.getCenter().lng : NARA[1]; }
+    moving = pid; sel = pid; renderMap.focused = null; location.hash = 'map-' + pid; return;
+  }
+  if (a === 'moveSave' || a === 'moveCancel') {
+    const m = markers[moving];
+    if (m) { m.dragging.disable(); if (a === 'moveSave' && m._drag) act({ t: 'geo', pid: moving, lat: m._drag[0], lng: m._drag[1], approx: false }, { render: false }); m._drag = null; }
+    moving = null; render(); return;
+  }
+});
+app.addEventListener('change', e => {
+  const el = e.target;
+  if (el.matches('[data-upload]') && el.files && el.files.length) { upload(el.dataset.upload, Array.from(el.files)); el.value = ''; return; }
+  const pid = route().pid;
+  if (el.matches('[data-note]')) { clearTimeout(typed[el.id]); act({ t: 'note', pid, sid: el.dataset.sid, iid: el.dataset.iid, v: el.value }, { render: false }); needRender = true; }
+  else if (el.id === 'pmemo') { clearTimeout(typed[el.id]); act({ t: 'memo', pid, v: el.value }, { render: false }); }
+});
+app.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, pid = route().pid;
+  if (f.id === 'propForm') {
+    const data = {}; FIELDS.forEach(([k]) => { data[k] = f.elements[k].value.trim(); });
+    if (!data.name) return;
+    if (f.dataset.pid) { const old = findProp(doc, f.dataset.pid); editingProp = false; act({ t: 'editProp', pid: f.dataset.pid, f: data, addrChanged: old && old.address !== data.address }); geocodeMissing(); }
+    else { const npid = uid(); showPropForm = false; act({ t: 'addProp', pid: npid, f: data }, { render: false }); location.hash = 'p-' + npid; }
+    return;
+  }
+  if (f.classList.contains('addrow')) {
+    const text = f.elements.text.value.trim(); if (!text) return;
+    act({ t: 'addItem', pid, sid: f.dataset.sid, iid: uid(), text, all: f.elements.scope.value === 'all' });
+    const again = app.querySelector(`form.addrow[data-sid="${CSS.escape(f.dataset.sid)}"] input[name=text]`); if (again) again.focus();
+    return;
+  }
+  if (f.id === 'secForm') {
+    const title = f.elements.title.value.trim(); if (!title) return;
+    act({ t: 'addSec', pid, sid: 's' + uid(), title, all: f.elements.scope.value === 'all' });
+  }
+});
+const typed = {};
+app.addEventListener('input', e => {
+  const el = e.target, pid = route().pid;
+  let op = null;
+  if (el.matches('[data-note]')) op = { t: 'note', pid, sid: el.dataset.sid, iid: el.dataset.iid, v: el.value };
+  else if (el.id === 'pmemo') op = { t: 'memo', pid, v: el.value };
+  if (!op) return;
+  const k = el.id; clearTimeout(typed[k]);
+  typed[k] = setTimeout(() => act(op, { render: false }), 700);
+});
+window.addEventListener('hashchange', () => { openItem = null; editingProp = false; showPropForm = false; armed = null; if (!route().pid) renderMap.focused = null; render(); window.scrollTo(0, 0); });
+window.addEventListener('resize', () => { if (route().v === 'map' && map) { document.documentElement.style.setProperty('--toph', (document.getElementById('top') || {}).offsetHeight + 'px'); map.invalidateSize(); document.getElementById('footer').hidden = window.innerWidth >= 900; } });
+
+/* ---- history ---- */
+const hist = document.getElementById('hist'), histList = document.getElementById('histList');
+const jst = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }); };
+async function loadHist() {
+  histList.innerHTML = '<li>読み込み中…</li>';
+  try {
+    const j = await (await fetch(`${API}?id=${BOARD}&hist=list`, { cache: 'no-store' })).json();
+    if (!j.ok || !j.items.length) { histList.innerHTML = '<li>まだ履歴はありません。</li>'; return; }
+    histList.innerHTML = j.items.map(x => `<li><span>${esc(jst(x.saved))} の状態</span><button class="btn small ghost" type="button" data-ver="${esc(x.ver)}">この時点に戻す</button></li>`).join('');
+  } catch (e) { histList.innerHTML = '<li>読み込めませんでした。</li>'; }
+}
+hist.addEventListener('toggle', () => { if (hist.open) loadHist(); });
+let histArmed = null;
+histList.addEventListener('click', async e => {
+  const b = e.target.closest('[data-ver]'); if (!b) return;
+  if (histArmed !== b.dataset.ver) { histArmed = b.dataset.ver; b.textContent = 'もう一度押すと戻す'; setTimeout(() => { if (histArmed === b.dataset.ver) { histArmed = null; b.textContent = 'この時点に戻す'; } }, 3000); return; }
+  histArmed = null;
+  try {
+    const j = await (await fetch(`${API}?id=${BOARD}&hist=${encodeURIComponent(b.dataset.ver)}`, { cache: 'no-store' })).json();
+    if (j.ok && j.data) { act({ t: 'restore', data: j.data }); b.textContent = '戻しました'; setTimeout(loadHist, 1500); }
+  } catch (e) { b.textContent = '戻せませんでした'; }
+});
+
+start();
+}
+</script>
+</body>
+</html>
