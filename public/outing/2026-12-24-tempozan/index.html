@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>12.24 クリスマスの海と観覧車</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a rainy winter afternoon date: cosy, calm
+   IDEA a printed travel itinerary from a Kyoto–Osaka afternoon drive, with an illustrated route map
+   PICTURE the route map at the top; a small round map that follows the car while reading
+   COLOUR ivory ground, matcha green lead, brick support, gold accent
+   TYPE Zen Maru Gothic 900 for times and titles, 500 for text
+   LAYOUT one readable column at full width; map first, then the timeline; mini map bottom right */
+:root{color-scheme:light;--bg:#fbf6ec;--card:#ffffff;--ink:#2b1a10;--sub:#7a5b47;--red:#b3262e;--brick:#2f6b4a;--gold:#e3a12a;--line:#ead9c2;--land:#f4ead8;--lake1:#9cc3dc;--lake2:#6f9fc2;--hill:#e3d2b6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.65 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+a{color:inherit}
+.page{max-width:760px;margin:0 auto;padding:0 max(14px,4vw,env(safe-area-inset-left,0px)) 130px}
+.hero{position:relative;height:clamp(150px,24svh,220px);border-radius:0 0 26px 26px;overflow:hidden;margin:0 calc(-1*max(14px,4vw)) 14px}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.4s ease}
+.hero svg.on{opacity:1}
+.htxt{position:absolute;left:max(14px,4vw);right:max(14px,4vw);bottom:14px}
+.date{display:inline-block;font-weight:900;color:var(--red);font-size:14px;margin:0 0 6px;background:#fff;border-radius:999px;padding:2px 12px}
+h1{font-weight:900;font-size:clamp(26px,6.5vw,40px);line-height:1.15;letter-spacing:-.01em;margin:0;display:inline;background:#fff;border-radius:12px;padding:2px 12px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.topmap{background:var(--land);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 6px 18px rgba(80,40,20,.08)}
+.topmap .fig{position:relative;height:clamp(340px,62svh,620px)}
+.topmap svg,.mpanel svg{display:block;width:100%;height:100%}
+.mapbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:10px 14px;background:#fff;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 15px;border-radius:12px;border:1.5px solid var(--red);color:var(--red);background:#fff;text-decoration:none;font:inherit;font-weight:700;font-size:15px;white-space:nowrap;cursor:pointer}
+.btn.fill{background:var(--red);color:#fff}
+.btn svg{width:18px;height:18px;flex:none}
+.btn:focus-visible,.mini:focus-visible,.mclose:focus-visible,.sclose:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h3.sec{font-size:20px;font-weight:900;margin:26px 0 10px}
+ol.tl{list-style:none;margin:0;padding:0}
+.stop:not(.drive){margin-bottom:12px}
+.mini .pin .ico,.mini .pin>g{transform:scale(.75);transform-box:fill-box;transform-origin:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin:0}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:4px}
+.tm{font-weight:900;font-size:20px;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nb{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;font-weight:900}
+.tag{font-size:13px;font-weight:700;color:var(--brick);background:#fbeee2;border-radius:999px;padding:1px 10px}
+.badge{display:none;font-size:12px;font-weight:900;color:#2b1a10;background:var(--gold);border-radius:6px;padding:1px 8px}
+.now .badge{display:inline-block}
+.now .card{border-color:var(--gold);box-shadow:0 0 0 3px rgba(227,161,42,.35)}
+.card h2{font-size:19px;line-height:1.35;margin:2px 0 4px;font-weight:900}
+.card p{margin:0;color:var(--sub);font-size:15px}
+.card ul{margin:8px 0 0;padding-left:1.2em;font-size:15px}
+.card li{margin:2px 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.drive{padding:8px 0 8px 18px}
+.dcard{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;column-gap:10px;border-left:3px dotted #d9b99a;padding:4px 0 4px 14px;color:var(--sub);font-size:14px}
+.dcard .tm{font-size:15px;color:var(--sub)}
+.dtx b{color:var(--ink);font-weight:700;margin-right:8px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin-top:22px}
+.note{background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px 15px}
+.note h3{margin:0 0 5px;font-size:16px;font-weight:900;color:var(--red)}
+.note ol,.note ul{margin:0;padding-left:1.2em;font-size:15px}
+footer p{color:var(--sub);font-size:13px;margin:22px 0 0}
+.pin .ico{transition:transform .4s cubic-bezier(.3,1.7,.5,1),opacity .3s;transform-box:fill-box;transform-origin:center}
+.pin:not(.done) .ico{opacity:.6}
+.pin.done .ico{transform:scale(1.12)}
+.pin.done .ico>circle{fill:#fff4ec}
+.car.moving .carin{animation:bob .3s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-2.5px)}}
+.mini{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;width:84px;height:84px;border-radius:50%;border:3px solid #fff;padding:0;overflow:hidden;background:var(--land);box-shadow:0 6px 18px rgba(80,40,20,.28);cursor:pointer;opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.3,1.5,.5,1)}
+.mini.show{opacity:1;transform:none;pointer-events:auto}
+.mini svg{display:block;width:100%;height:100%}
+.mini span{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);font-size:11px;font-weight:900;color:var(--red);background:#fff;border-radius:999px;padding:0 7px;line-height:18px;white-space:nowrap}
+.msheet{position:fixed;inset:0;z-index:12;background:rgba(43,26,16,.5);display:flex;align-items:center;justify-content:center;padding:14px;opacity:0;transition:opacity .25s}
+.msheet.open{opacity:1}
+.msheet[hidden]{display:none}
+.mpanel{position:relative;width:min(760px,100%);height:min(86svh,900px);background:var(--land);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.mpanel .fig{flex:1;position:relative}
+.mclose{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:none;background:#fff;color:var(--ink);font-size:22px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.sheet{position:fixed;inset:0;z-index:10;background:rgba(43,26,16,.45);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .25s}
+.sheet.open{opacity:1}
+.sheet[hidden]{display:none}
+.panel{background:#fffdf8;width:min(640px,100%);max-height:86svh;overflow-y:auto;border-radius:22px 22px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom,0px));transform:translateY(30px);transition:transform .25s ease-out;position:relative}
+.sheet.open .panel{transform:none}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 6px}
+.sclose{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:50%;border:none;background:var(--bg);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;margin:-2px -8px 0 8px}
+.stag{margin:6px 0 0;color:var(--brick);font-weight:700;font-size:14px}
+.panel h2{font-size:24px;line-height:1.25;font-weight:900;margin:2px 0 6px}
+.panel h3{font-size:15px;font-weight:900;color:var(--red);margin:16px 0 4px}
+.panel ul{margin:0;padding-left:1.2em;font-size:15px}
+.panel li{margin:3px 0}
+.panel dl{margin:0;display:grid;gap:6px;font-size:15px}
+.panel dl div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.panel dt{color:var(--sub);font-weight:700}
+.panel dd{margin:0}
+.slinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.slinks .btn{white-space:normal}
+.snote{color:var(--sub);font-size:13px;margin:14px 0 0}
+@media(min-width:700px){.sheet{align-items:center}.panel{border-radius:22px;max-height:84svh}.mini{width:130px;height:130px}}
+@media(prefers-reduced-motion:reduce){.sheet,.panel,.msheet,.mini,.hero svg{transition:none}}
+.mini{width:120px!important;height:120px!important}
+.mini.show{opacity:.82}
+.mini.show:hover,.mini.show:active{opacity:1}
+.mbub{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:6;max-width:min(240px,70vw);background:#fff;border:2px solid var(--red);border-radius:16px;padding:7px 12px;font-weight:900;font-size:14px;line-height:1.45;color:var(--ink);box-shadow:0 4px 12px rgba(80,40,20,.18);opacity:0;transform:translateY(8px) scale(.9);transform-origin:bottom right;transition:opacity .25s,transform .3s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.mbub::after{content:"";position:absolute;right:48px;bottom:-9px;width:14px;height:14px;background:#fff;border-right:2px solid var(--red);border-bottom:2px solid var(--red);transform:rotate(45deg)}
+.mbub.show{opacity:1;transform:none}
+@media(min-width:700px){.mini{width:170px!important;height:170px!important}.mbub{bottom:calc(200px + env(safe-area-inset-bottom,0px))}.mbub::after{right:72px}}
+@media(prefers-reduced-motion:reduce){.mbub{transition:none}}
+.page{position:relative;z-index:1}
+.bgfx{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bgfx svg{position:absolute;inset:-6% -10%;width:120%;height:112%;opacity:0;transition:opacity 1.1s ease}
+.bgfx svg.on{opacity:1}
+.bgfx::after{content:"";position:absolute;inset:0;background:rgba(251,246,236,.18)}
+.speed{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:var(--v,0)}
+.speed i{position:absolute;left:0;height:2px;border-radius:2px;background:linear-gradient(to right,rgba(255,255,255,0),rgba(255,255,255,.95));animation:dash .55s linear infinite;animation-play-state:paused}
+.speed.go i{animation-play-state:running}
+@keyframes dash{from{transform:translate3d(110vw,0,0)}to{transform:translate3d(-40vw,0,0)}}
+.head0{padding:clamp(70px,16svh,130px) 0 18px}
+.head0 .date{display:inline-block;font-weight:900;color:var(--red);font-size:14px;margin:0 0 6px;background:#fff;border-radius:999px;padding:2px 12px}
+h3.sec span{background:#fff;border-radius:999px;padding:2px 14px}
+.dcard{background:rgba(255,255,255,.93);border-radius:12px;border-left:none;padding:6px 12px;box-shadow:inset 3px 0 0 #d9b99a}
+footer p{background:rgba(255,255,255,.92);border-radius:14px;padding:12px 14px}
+@media(prefers-reduced-motion:reduce){.speed{display:none}.bgfx svg{transform:none;transition:none}}
+.detail{margin-top:12px;padding:12px 14px;background:#fff8f1;border:1px solid #f1dcc8;border-radius:14px}
+.detail h4{margin:10px 0 4px;font-size:15px;font-weight:900;color:var(--red)}
+.detail h4:first-child{margin-top:0}
+.detail ul{margin:0;padding-left:1.2em;font-size:15px}
+.detail dl{margin:0;display:grid;gap:6px;font-size:15px}
+.detail dl div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.detail dt{color:var(--sub);font-weight:700}
+.detail dd{margin:0}
+.detail .slinks{margin-top:12px}
+.here{display:inline-block;font-size:12px;font-weight:900;color:#fff;background:#2f7d4f;border-radius:6px;padding:1px 8px}
+.toast{position:fixed;left:50%;top:14px;z-index:20;transform:translate(-50%,-20px);opacity:0;background:#2f7d4f;color:#fff;font-weight:900;font-size:14px;border-radius:999px;padding:8px 16px;box-shadow:0 4px 12px rgba(0,0,0,.18);transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mepulse{animation:mep 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes mep{from{transform:scale(.6);opacity:.35}to{transform:scale(1.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.mepulse{animation:none}}
+.wx{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:6px 0 2px;font-size:14px;color:var(--sub)}
+.wx b{font-size:16px;color:var(--ink)}
+.wx .rain{color:#2f6db0;font-weight:700}
+.rainadv{margin-top:8px;padding:8px 12px;border-radius:12px;background:#eef5fc;color:#244f7d;font-size:14px}
+.wxsum{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px 14px;background:#fff;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
+.wxsum b{color:var(--ink);font-size:16px}
+.tm s{color:var(--sub);font-weight:500;font-size:.75em;margin-right:6px}
+.adjtag{display:inline-block;font-size:12px;font-weight:900;border-radius:6px;padding:1px 8px;background:#fdecd2;color:#8a4b0f}
+.adjtag.cut{background:#eee;color:#666}
+.done-tag{display:inline-block;font-size:12px;font-weight:900;border-radius:6px;padding:1px 8px;background:#e3f3e8;color:#2f7d4f}
+.stop.skipped .card{opacity:.6}
+.plan-banner{display:none;margin:0 0 14px;padding:12px 14px;border-radius:16px;background:#fff6e5;border:1.5px solid var(--gold);font-size:15px;font-weight:700;line-height:1.6}
+.plan-banner.show{display:block}
+</style>
+</head>
+<body>
+<div class="bgfx" id="bgfx" aria-hidden="true"></div>
+<div class="speed" id="speed" aria-hidden="true"></div>
+<div class="page">
+<header class="head0"><p class="date">2026.12.24 木曜　クリスマスイブの夜ドライブ</p><br><h1>海辺の観覧車とイルミ</h1></header>
+<section class="topmap" id="topmap" aria-label="ルート地図">
+<div class="fig"><svg id="topSvg" role="img" aria-label="大阪のルート地図。予定をスクロールすると車が進みます"></svg></div>
+<div class="wxsum" id="wxsum">天気予報を読み込み中…</div>
+<div class="mapbar"><span>予定をスクロールすると車が進みます。青い点は現在地です</span><a class="btn allr" href="#" target="_blank" rel="noopener">全ルートをGoogleマップで</a></div>
+</section>
+<h3 class="sec"><span>タイムライン</span></h3>
+<main>
+<ol class="tl" id="tl"></ol>
+<section class="notes">
+<div class="note"><h3>遅れたら</h3><ul><li>観覧車の乗車受付は<b>20:45まで</b>。着いたら先に観覧車へ</li><li>摂津を出るのが19:50を過ぎたら、近くの<b>さきしまコスモタワー展望台</b>に変更（22:00まで、最終入場21:30、大人1,200円）<br><a class="btn" style="margin-top:8px" href="https://www.google.com/maps/search/?api=1&query=%E3%81%95%E3%81%8D%E3%81%97%E3%81%BE%E3%82%B3%E3%82%B9%E3%83%A2%E3%82%BF%E3%83%AF%E3%83%BC%E5%B1%95%E6%9C%9B%E5%8F%B0&query_place_id=ChIJHar_rlPoAGARa7VE3n2F8WI" target="_blank" rel="noopener">コスモタワーをマップで</a></li></ul></div>
+<div class="note"><h3>持ち物・準備</h3><ul><li>手袋・マフラー（海沿いは風が冷たいです）</li><li>ETCカード（高速代）</li><li>スマホの充電器</li></ul></div>
+</section>
+</main>
+<footer><p>地図の道のりはイメージです。高速（近畿道・阪神高速）を使う前提の、渋滞なしの目安の時間です。営業時間・料金は下調べ時点の情報なので、当日に確認してください。</p></footer>
+</div>
+<div class="mbub" id="mbub" aria-live="polite"></div>
+<button class="mini" id="mini" type="button" aria-label="地図を大きく表示"><svg id="miniSvg" aria-hidden="true"></svg><span>地図</span></button>
+<div class="msheet" id="msheet" hidden role="dialog" aria-modal="true" aria-label="ルート地図"><div class="mpanel"><button class="mclose" type="button" aria-label="閉じる">×</button><div class="fig"><svg id="bigSvg" role="img" aria-label="ルート地図"></svg></div><div class="mapbar"><span>いまの位置は赤い車</span><a class="btn allr" href="#" target="_blank" rel="noopener">全ルートをGoogleマップで</a></div></div></div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="stitle"><div class="panel"><div class="grab"></div><button class="sclose" aria-label="閉じる">×</button><div id="sbody"></div></div></div>
+<script>
+{
+const MP=(q,id)=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)+(id?"&query_place_id="+id:"");
+const INFO={
+ferris:{t:"天保山大観覧車",sub:"大阪港のそばにある、高さ112.5mの観覧車",
+ enjoy:["1周約15分。二人だけのゴンドラで、大阪港と街の夜景をひとりじめ","海側には港の灯り、足元には海遊館のイルミネーション","照明の色は明日の天気予報になっています。何色か当ててみて"],
+ tips:["乗車受付は20:45まで。着いたら最初に乗るのがおすすめ","床まで透明なゴンドラもあります（台数が少なく、待つことがあります）"],
+ info:[["営業","平日 10:00〜21:00（乗車受付 20:45まで）"],["料金","1人 1,000円"],["電話","06-6576-6222"],["駐車場","天保山駐車場。平日200円／30分（特定日は250円）。入庫は23:00まで"]],
+ links:[{t:"紹介記事（るるぶ&more.）",u:"https://rurubu.jp/andmore/spot/80027916"}]},
+illumi:{t:"海遊館イルミネーション2026",sub:"海遊館の前の広場。無料で見られます",
+ enjoy:["壁を泳ぐ約16mのジンベエザメと、海の生きものたちの光のオブジェ","10分ごとに始まる、音楽と光の演出（1回約2分、3種類）","天保山マーケットプレースの入口にはクリスマスツリー。記念写真はここで"],
+ tips:["21:00で終わるので、観覧車を降りたらそのまま向かう","観覧車から歩いてすぐ"],
+ info:[["時間","17:00〜21:00"],["料金","無料"],["期間","2027年1月12日まで"]],
+ links:[{t:"大阪の公式観光情報",u:"https://osaka-info.jp/event/kaiyukan-2026/"}]},
+dinner:{t:"PISOLA 岸田堂店",sub:"東大阪にあるイタリアンのお店",
+ enjoy:["ピザやパスタを二人でシェア","ジュースやお茶の種類が多いドリンクバー"],
+ tips:["クリスマスイブは混むので、席の予約がおすすめ","遅めの夕食なので、行きの車で軽く食べておくと安心"],
+ info:[["営業","11:00〜23:00"],["住所","東大阪市岸田堂北町10-30"],["電話","06-6727-0388"]],
+ links:[]}
+};
+const sheet=document.getElementById("sheet"),sbody=document.getElementById("sbody");
+let lastFocus=null;
+const openInfo=k=>{const d=INFO[k];if(!d)return;lastFocus=document.activeElement;
+ sbody.innerHTML=`<p class="stag">${d.sub}</p><h2 id="stitle">${d.t}</h2><h3>${d.h?d.h[0]:"楽しみ方"}</h3><ul>${d.enjoy.map(x=>`<li>${x}</li>`).join("")}</ul><h3>${d.h?d.h[1]:"ポイント"}</h3><ul>${d.tips.map(x=>`<li>${x}</li>`).join("")}</ul><h3>基本情報</h3><dl>${d.info.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>${d.links.length?`<div class="slinks">${d.links.map(l=>`<a class="btn" href="${l.u}" target="_blank" rel="noopener">${l.t}<span aria-hidden="true">↗</span></a>`).join("")}</div>`:""}<p class="snote">内容は下調べ時点の情報です。営業時間などは当日に確認を。</p>`;
+ sheet.hidden=false;requestAnimationFrame(()=>sheet.classList.add("open"));document.body.style.overflow="hidden";sheet.querySelector(".sclose").focus();};
+const reduceM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const closeInfo=()=>{sheet.classList.remove("open");document.body.style.overflow="";setTimeout(()=>{sheet.hidden=true;},reduceM?0:260);if(lastFocus)lastFocus.focus();};
+sheet.addEventListener("click",e=>{if(e.target===sheet||e.target.closest(".sclose"))closeInfo();});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!sheet.hidden)closeInfo();});
+
+/* background scenes */
+const bg=document.getElementById("bgfx");
+const rn=seed=>{let s=seed;return()=>(s=s*16807%2147483647)/2147483647;};
+const lg=(id,a,b,v=1)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${v?0:1}" y2="${v?1:0}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const stars=(r,n,h)=>{let o="";for(let i=0;i<n;i++)o+=`<circle cx="${(r()*1000).toFixed(0)}" cy="${(r()*h).toFixed(0)}" r="${(0.6+r()*1.4).toFixed(1)}" fill="#fff" opacity="${(0.35+r()*0.6).toFixed(2)}"/>`;return o;};
+const rain=(r,n,op)=>{let o="";for(let i=0;i<n;i++){const x=r()*1040,y=r()*600;o+=`<path d="M${x.toFixed(0)} ${y.toFixed(0)}l-7 22" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="${op}"/>`;}return o;};
+const snow=(r,n)=>{let o="";for(let i=0;i<n;i++)o+=`<circle cx="${(r()*1000).toFixed(0)}" cy="${(r()*600).toFixed(0)}" r="${(1.5+r()*3).toFixed(1)}" fill="#fff" opacity="${(.35+r()*.5).toFixed(2)}"/>`;return o;};
+const tree=(x,y,h)=>{let o=`<rect x="${x-h*.05}" y="${y-h*.1}" width="${h*.1}" height="${h*.1}" fill="#6b4130"/>`;for(let i=0;i<3;i++){const w=h*(.42-i*.1),t=y-h*(.1+i*.25);o+=`<path d="M${x-w} ${t}L${x} ${t-h*.4}L${x+w} ${t}Z" fill="${["#1f5a40","#28704f","#33875f"][i]}"/>`;for(let k=0;k<4-i;k++)o+=`<circle cx="${x-w*.7+k*(w*1.4/Math.max(1,3-i))}" cy="${t-h*.03}" r="${h*.018}" fill="${["#ffd25e","#ff6b5e","#8fd3ff"][(k+i)%3]}"/>`;}return o+`<circle cx="${x}" cy="${y-h}" r="${h*.045}" fill="#ffe08a"/><circle cx="${x}" cy="${y-h}" r="${h*.1}" fill="#ffe08a" opacity=".3"/>`;};
+const nightCity=(r,base,col)=>{let c="",win="";for(let x=0;x<1000;){const w=26+r()*50,h=30+r()*120;c+=`<rect x="${x.toFixed(0)}" y="${(base-h).toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="${col}"/>`;for(let k=0;k<6;k++)if(r()<.65)win+=`<rect x="${(x+4+r()*(w-10)).toFixed(0)}" y="${(base-h+6+r()*(h-14)).toFixed(0)}" width="4" height="5" fill="#ffd27a" opacity=".85"/>`;x+=w+3;}return c+win;};
+const SC=[
+/* 0 start: Christmas eve in town */
+()=>{const r=rn(5);return `<defs>${lg("a0","#1a2547","#4b4470")}</defs><rect width="1000" height="600" fill="url(#a0)"/>${stars(r,40,260)}${nightCity(r,470,"#2a2f52")}<rect y="470" width="1000" height="130" fill="#e9eef6"/>${tree(180,500,230)}${tree(840,510,270)}${tree(520,490,150)}${snow(r,60)}`;},
+/* 1 ferris wheel by the bay */
+()=>{const r=rn(9);let w="";const cx=500,cy=250,R=205;for(let i=0;i<20;i++){const a=i/20*Math.PI*2,x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R;w+=`<path d="M${cx} ${cy}L${x.toFixed(1)} ${y.toFixed(1)}" stroke="#8fd3ff" stroke-width="2" opacity=".6"/>`;}for(let i=0;i<20;i++){const a=i/20*Math.PI*2,x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R;w+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12" fill="${["#ff6b5e","#ffd25e","#7ee0a8","#8fd3ff"][i%4]}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="22" fill="#fff" opacity=".1"/>`;}
+ let ref="";for(let i=0;i<34;i++)ref+=`<rect x="${(r()*1000).toFixed(0)}" y="${(492+r()*100).toFixed(0)}" width="${(20+r()*60).toFixed(0)}" height="3" rx="1.5" fill="${["#ffd27a","#8fd3ff","#ff8a7a"][i%3]}" opacity=".5"/>`;
+ return `<defs>${lg("a1","#0d1633","#2b3f74")}</defs><rect width="1000" height="600" fill="url(#a1)"/>${stars(r,70,300)}${nightCity(r,480,"#18213f")}<path d="M500 250L410 482M500 250L590 482" stroke="#dfe9f7" stroke-width="12" stroke-linecap="round"/><circle cx="500" cy="250" r="205" fill="none" stroke="#dfe9f7" stroke-width="7"/><circle cx="500" cy="250" r="172" fill="none" stroke="#8fd3ff" stroke-width="3" opacity=".8"/>${w}<circle cx="500" cy="250" r="18" fill="#fff"/><rect y="480" width="1000" height="120" fill="#14264d"/>${ref}`;},
+/* 2 sea-themed illumination */
+()=>{const r=rn(17);let dots="";for(let i=0;i<150;i++)dots+=`<circle cx="${(r()*1000).toFixed(0)}" cy="${(r()*470).toFixed(0)}" r="${(1.5+r()*3).toFixed(1)}" fill="${["#8fd3ff","#5fb4ff","#fff","#a7f0ff"][i%4]}" opacity="${(.3+r()*.6).toFixed(2)}"/>`;let sp="";for(let i=0;i<26;i++)sp+=`<circle cx="${(330+r()*330).toFixed(0)}" cy="${(190+r()*50).toFixed(0)}" r="4" fill="#eaf8ff"/>`;
+ return `<defs>${lg("a2","#071a3d","#12508a")}</defs><rect width="1000" height="600" fill="url(#a2)"/>${dots}<g transform="rotate(-8 500 220)"><path d="M250 225Q330 130 540 150Q690 165 770 215L850 150L835 225L860 300L765 240Q640 300 470 295Q310 290 250 225Z" fill="#3f8fd0" stroke="#bfe9ff" stroke-width="5"/><path d="M262 235Q340 285 480 290Q640 292 750 242Q600 262 470 258Q330 255 262 235Z" fill="#d6f1ff" opacity=".85"/><path d="M470 285L440 360L540 290Z" fill="#3f8fd0" stroke="#bfe9ff" stroke-width="4"/><path d="M560 155L610 95L630 170Z" fill="#3f8fd0" stroke="#bfe9ff" stroke-width="4"/><circle cx="305" cy="215" r="7" fill="#0b2244"/>${sp}</g><rect y="480" width="1000" height="120" fill="#0c2b55"/>${tree(140,520,250)}${tree(880,520,220)}`;},
+/* 3 cosy dinner */
+()=>{let bulbs="";for(let i=0;i<14;i++){const x=i*76+10,y=95+Math.sin(i*1.1)*18;bulbs+=`<circle cx="${x}" cy="${y.toFixed(0)}" r="9" fill="#ffd98a"/><circle cx="${x}" cy="${y.toFixed(0)}" r="26" fill="#ffd98a" opacity=".22"/>`;}
+ let top="";[[430,350],[520,335],[585,372],[470,392],[545,400]].forEach(([x,y])=>top+=`<ellipse cx="${x}" cy="${y}" rx="24" ry="10" fill="#c8372f"/>`);[[490,365],[560,350],[420,378]].forEach(([x,y])=>top+=`<ellipse cx="${x}" cy="${y}" rx="12" ry="5" fill="#3d8a55"/>`);
+ return `<defs>${lg("a3","#5a2f2a","#8c5038")}</defs><rect width="1000" height="600" fill="url(#a3)"/><path d="M0 80Q250 130 500 85T1000 90" stroke="#3a1d18" stroke-width="4" fill="none"/>${bulbs}<rect y="420" width="1000" height="180" fill="#7a4630"/><ellipse cx="500" cy="420" rx="430" ry="110" fill="#f6ead8"/><ellipse cx="500" cy="382" rx="190" ry="62" fill="#d99a4e"/><ellipse cx="500" cy="374" rx="165" ry="50" fill="#f6d27c"/>${top}<g><rect x="205" y="300" width="34" height="110" rx="6" fill="#fff6e8"/><path d="M222 260Q240 285 222 300Q204 285 222 260Z" fill="#ffb347"/><circle cx="222" cy="280" r="48" fill="#ffcf7a" opacity=".25"/></g><g transform="translate(790 395)"><path d="M-28 -95H28L20 -40Q0 -22 -20 -40Z" fill="#fff" opacity=".55"/><path d="M-25 -72H25L20 -40Q0 -22 -20 -40Z" fill="#b3262e" opacity=".85"/><path d="M0 -30V10M-22 12H22" stroke="#fff" stroke-width="5" opacity=".7"/></g>`;},
+/* 4 night drive home */
+()=>{const r=rn(33);return `<defs>${lg("a4","#0d1228","#2c2244")}</defs><rect width="1000" height="600" fill="url(#a4)"/>${stars(r,70,300)}${nightCity(r,450,"#20223a")}<rect y="450" width="1000" height="150" fill="#16172a"/><path d="M490 450H510L800 600H200Z" fill="#26263c"/><path d="M505 452Q560 520 760 600" stroke="#ff6b4a" stroke-width="5" fill="none" opacity=".8"/><path d="M495 452Q440 520 240 600" stroke="#ffe3a0" stroke-width="5" fill="none" opacity=".8"/>${snow(r,30)}`;}
+];
+bg.innerHTML=SC.map((f,i)=>`<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMax slice" data-s="${i}">${f()}</svg>`).join("");
+const scEls=[...bg.querySelectorAll("svg")];let curSc=-1;
+const setScene=k=>{if(k===curSc||k<0)return;curSc=k;scEls.forEach((e,i)=>e.classList.toggle("on",i===k));};
+setScene(0);
+const G="https://www.google.com/maps/",E=encodeURIComponent;
+const P=[
+{k:"S",n:"摂津市（千里丘）",ll:[135.5472,34.7902],q:"ファミリーマート 摂津千里丘二丁目店",id:"ChIJD71jcBTjAGARpScIyX-La8M",side:-1,ic:0,sc:0},
+{k:"1",n:"天保山",ll:[135.431,34.6563],q:"天保山大観覧車",id:"ChIJQ-VhVYvoAGARJsKgJKTie_4",side:-1,ic:1,sc:1},
+{k:"2",n:"PISOLA",ll:[135.5633,34.6561],q:"PISOLA 岸田堂店",id:"ChIJg_B4J_nfAGARx3NJWzcTC04",side:1,ic:2,sc:3}
+];
+const L=[
+{a:0,b:1,t:"約40分",v:"近畿道 → 阪神高速（有料）→ 天保山",pts:[[135.5472,34.7902],[135.562,34.782],[135.577,34.76],[135.586,34.73],[135.589,34.70],[135.58,34.684],[135.55,34.682],[135.515,34.683],[135.488,34.678],[135.463,34.67],[135.444,34.664],[135.431,34.6563]]},
+{a:1,b:2,t:"約25分",v:"阪神高速（有料）→ 東大阪",pts:[[135.431,34.6563],[135.45,34.655],[135.475,34.66],[135.5,34.667],[135.525,34.671],[135.548,34.668],[135.5633,34.6561]]},
+{a:2,b:0,t:"約30分",v:"近畿道（有料）で摂津市へ",home:1,pts:[[135.5633,34.6561],[135.588,34.664],[135.602,34.688],[135.602,34.72],[135.592,34.755],[135.572,34.779],[135.5472,34.7902]]}
+];
+const RIV=[
+{w:.0075,pts:[[135.4,34.689],[135.44,34.694],[135.475,34.703],[135.51,34.716],[135.545,34.735],[135.575,34.752],[135.605,34.785],[135.635,34.812],[135.66,34.84]]},
+{w:.003,pts:[[135.442,34.652],[135.468,34.66],[135.478,34.678],[135.5,34.693],[135.52,34.69],[135.522,34.71]]}
+];
+const SEA=[[135.0,34.73],[135.36,34.715],[135.395,34.695],[135.412,34.675],[135.424,34.662],[135.426,34.652],[135.436,34.645],[135.447,34.632],[135.45,34.615],[135.44,34.59],[135.42,34.5],[135.0,34.5]];
+const AREA=[["大阪市",[135.5,34.645]],["東大阪市",[135.6,34.632]],["淀川",[135.482,34.722]],["大阪湾",[135.385,34.632]]];
+const T=[
+{t:"19:30",p:0,name:"ファミマ千里丘で合流",say:"メリークリスマス！しゅっぱーつ",tag:"スタート",d:"温かい飲み物と、軽くつまめるものを買って出発。"},
+{t:"",drive:0,say:"海まで夜のドライブ",m:[1175,1210]},
+{t:"20:10",p:1,name:"天保山大観覧車",say:"15分の空の旅。夜景がきれい！",tag:"夜景",info:"ferris",d:"着いたらまず観覧車へ。大阪港と街の夜景を二人で。",li:["1周約15分、1人1,000円","乗車受付は20:45まで"],m:[1210,1235]},
+{t:"20:35",p:1,name:"海遊館イルミネーション",say:"ジンベエザメが光ってる！",tag:"イルミ",info:"illumi",sc:2,d:"海遊館の前の広場。クリスマスツリーで記念写真も。",li:["10分ごとに音楽と光の演出","無料・21:00まで"],q:"海遊館",id:"ChIJzakNjPToAGARzCwIriDFg28",m:[1235,1260]},
+{t:"21:00",drive:1,say:"おなかすいたね。ごはんへ！",m:[1260,1285]},
+{t:"21:25",p:2,name:"PISOLA 岸田堂店",say:"クリスマスディナー！かんぱーい",tag:"ごはん",info:"dinner",d:"東大阪のイタリアンでクリスマスディナー。",li:["ピザやパスタをシェア","23:00まで営業"],m:[1285,1345]},
+{t:"22:25",drive:2,say:"ゆっくり帰ろう",sc:4,m:[1345,1375]},
+{t:"22:55",p:0,name:"摂津市に到着",say:"とうちゃく！楽しかったね",tag:"ゴール",d:"おつかれさまでした。よいクリスマスを。",end:1,sc:4,m:[1375,1440]}
+];
+const ic={info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',pin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',nav:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 3 3 10.5l7 2.5 2.5 7z"/></svg>'};
+const place=(q,id,pre)=>`${pre}=${E(q)}`+(id?`&${pre}_place_id=${id}`:"");
+const mapUrl=o=>G+"search/?api=1&"+place(o.q,o.id,"query");
+const navUrl=o=>G+"dir/?api=1&travelmode=driving&"+place(o.q,o.id,"destination");
+
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const tl=document.getElementById("tl");
+tl.innerHTML=T.map((s,i)=>{
+ if(s.drive!==undefined){const l=L[s.drive];return `<li class="stop drive" data-i="${i}" data-leg="${s.drive}"><div class="dcard">${s.t?`<span class="tm">${s.t}</span>`:""}<span class="dtx"><b>車で${l.t}</b>${l.v}</span></div></li>`;}
+ const o=s.q?{q:s.q,id:s.id}:P[s.p];
+ const lst=s.li?`<ul>${s.li.map(x=>`<li>${x}</li>`).join("")}</ul>`:"";
+ let b=`<div class="btns"><a class="btn" href="${mapUrl(o)}" target="_blank" rel="noopener">${ic.pin}マップ</a>`;
+ if(s.info)b+=`<button class="btn" type="button" data-info="${s.info}">${ic.info}楽しみ方</button>`;
+ if(i>0)b+=`<a class="btn fill" href="${navUrl(o)}" target="_blank" rel="noopener">${ic.nav}ナビ</a>`;
+ b+="</div>";
+ return `<li class="stop" data-i="${i}" data-p="${s.p}"><div class="card"><div class="head"><span class="tm">${s.t}</span><span class="nb">${P[s.p].k}</span><span class="tag">${s.tag}</span><span class="badge">いまここ</span></div><h2>${s.name}</h2><p>${s.d}</p>${lst}${b}</div></li>`;
+}).join("");
+const allUrl=G+"dir/?api=1&travelmode=driving&"+place(P[0].q,P[0].id,"origin")+"&"+place(P[0].q,P[0].id,"destination")+"&waypoints="+E([1,2].map(i=>P[i].q).join("|"))+"&waypoint_place_ids="+E([1,2].map(i=>P[i].id).join("|"));
+document.querySelectorAll(".allr").forEach(a=>a.href=allUrl);
+/* map drawing shared by the top map, the mini map and the full-screen map */
+const cos=Math.cos(34.72*Math.PI/180),X0=135.36,X1=135.63,Y0=34.605,Y1=34.815;
+const smooth=pts=>{let d=`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];d+=`C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;}return d;};
+const ICON=[
+ '<path d="M-8 1L0 -7L8 1V8H-8Z" fill="#a4532c"/><rect x="-2.5" y="2" width="5" height="6" fill="#fff6e8"/>',
+ '<path d="M0 0L-5 10M0 0L5 10" stroke="#5b6b8a" stroke-width="2"/><circle r="8" fill="none" stroke="#2f7dd8" stroke-width="1.8"/><path d="M-8 0H8M0 -8V8M-5.6 -5.6L5.6 5.6M5.6 -5.6L-5.6 5.6" stroke="#2f7dd8" stroke-width="1"/><circle cy="-8" r="2" fill="#e2492a"/><circle cx="8" r="2" fill="#e3a12a"/><circle cx="-8" r="2" fill="#3d8a55"/><circle cy="8" r="2" fill="#e3a12a"/>',
+ '<path d="M0 9L-9 -6Q0 -11 9 -6Z" fill="#f2c25a" stroke="#c98a3a" stroke-width="2"/><circle cx="-3" cy="-4" r="2" fill="#c8372f"/><circle cx="3" cy="-3" r="2" fill="#c8372f"/><circle cy="2" r="1.8" fill="#3d8a55"/>'
+];
+const CAR='<g class="carin"><ellipse cx="0" cy="1" rx="15" ry="3" fill="#000" opacity=".15"/><path d="M-15 -4Q-15 -10 -9 -10L-6 -10Q-3 -17 4 -17Q10 -17 12 -10Q16 -9 16 -4V-1H-15Z" fill="#e2492a"/><path d="M-4 -10Q-2 -15 3 -15Q8 -15 9.5 -10Z" fill="#fff4e0"/><path d="M3 -15V-10" stroke="#e2492a" stroke-width="1.6"/><circle cx="13.5" cy="-6" r="1.6" fill="#ffe08a"/><circle cx="-8" cy="-1" r="4" fill="#3b2a24"/><circle cx="8" cy="-1" r="4" fill="#3b2a24"/><circle cx="-8" cy="-1" r="1.5" fill="#d8c8b8"/><circle cx="8" cy="-1" r="1.5" fill="#d8c8b8"/><path d="M-12 -7h3" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".7"/></g>';
+let F=0,FT=0,legF=[],startF=[],ME=null;
+const NL=L.length;
+const bubbleText=f=>{if(f>=0.995)return "ただいま！";for(let i=1;i<P.length;i++)if(Math.abs(f-startF[i])<0.006)return `${P[i].n}に到着！`;if(f<0.004)return "しゅっぱーつ！";if(f>startF[NL-1])return "おうちへ帰ろう";for(let i=1;i<P.length;i++)if(f<startF[i])return `次は ${P[i].n}`;return "";};
+const makeMap=(svg,mode)=>{
+ const M={svg,mode,k:1,W:0,H:0,lens:[],ls:[],TOT:1,cam:{x:0,y:0},facing:1,ok:false};
+ const pj=ll=>[(ll[0]-X0)*cos*M.k,(Y1-ll[1])*M.k];
+ M.draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H){M.ok=false;return;}M.W=W;M.H=H;
+  const pad=mode==="mini"?0:26,sw=(X1-X0)*cos,sh=Y1-Y0,kFit=Math.min((W-2*pad)/sw,(H-2*pad)/sh);
+  M.k=mode==="mini"?W/0.1:kFit;const fs=mode==="mini"?0:(W<420?13:14);
+  let hills="";[[135.42,34.79,1],[135.455,34.805,.9],[135.49,34.79,.8],[135.615,34.655,1],[135.622,34.69,1],[135.62,34.725,.9],[135.4,34.76,.7]].forEach(h=>{const [x,y]=pj(h),s=Math.max(8,13*h[2]*Math.sqrt(M.k/1100));hills+=`<path d="M${x-s} ${y}Q${x} ${y-s*1.5} ${x+s} ${y}Z" fill="var(--hill)"/>`;});
+  const sea=`<path d="${SEA.map((q,i)=>(i?"L":"M")+pj(q).map(v=>v.toFixed(1)).join(" ")).join("")}Z" fill="var(--lake1)" stroke="var(--lake1)" stroke-width="8" stroke-linejoin="round"/>`;const rivers=sea+RIV.map(r=>`<path d="${smooth(r.pts.map(pj))}" fill="none" stroke="var(--lake1)" stroke-width="${Math.max(3,r.w*M.k).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
+  const areas=fs?AREA.map(([t,ll],i)=>{const [x,y]=pj(ll);return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="${i>=2?fs:fs+1}" font-weight="900" fill="${i>=2?"#4a7fa6":"var(--sub)"}" opacity="${i>=2?1:.6}" style="letter-spacing:.2em">${t}</text>`;}).join(""):"";
+  const legs=L.map((l,i)=>`<path d="${smooth(l.pts.map(pj))}" fill="none" stroke="${l.home?"var(--sub)":"#d9b99a"}" stroke-width="${l.home?3:6}" stroke-linecap="round" stroke-linejoin="round" ${l.home?'stroke-dasharray="1 8"':""} data-l="${i}"/>`).join("");
+  const done=L.map((l,i)=>`<path d="${smooth(l.pts.map(pj))}" fill="none" stroke="var(--red)" stroke-width="${l.home?3.5:6}" stroke-linecap="round" stroke-linejoin="round" data-d="${i}"/>`).join("");
+  const pins=P.map((p,i)=>{const [x,y]=pj(p.ll);return `<g class="pin" data-p="${i}" transform="translate(${x} ${y})"><g class="ico"><circle r="15" fill="#fff" stroke="var(--red)" stroke-width="2.5"/>${ICON[p.ic]}</g><g transform="translate(11 -11)"><circle r="7.5" fill="var(--red)"/><text y="3.6" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">${p.k}</text></g>${fs?`<g class="lab" data-side="${p.side}"><rect rx="11" fill="#fff" stroke="var(--line)"/><text font-size="${fs}" font-weight="700" fill="var(--ink)">${p.n}</text></g>`:""}</g>`;}).join("");
+  svg.innerHTML=`<defs><pattern id="dt${mode}" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="var(--hill)"/></pattern></defs><rect width="${W}" height="${H}" fill="var(--land)"/><rect width="${W}" height="${H}" fill="url(#dt${mode})" opacity=".6"/><g class="world">${hills}${rivers}${areas}${legs}${done}${pins}<g class="me" style="display:none"><circle class="mepulse" r="16" fill="#2f7dd8" opacity=".2"/><circle r="7" fill="#2f7dd8" stroke="#fff" stroke-width="3"/></g><g class="car">${CAR}</g></g>${fs?`<g class="bub" opacity="0"><path fill="#fff" stroke="var(--red)" stroke-width="2"/><text font-size="${fs}" font-weight="900" fill="var(--ink)" text-anchor="middle"></text></g>`:""}`;
+  svg.querySelectorAll(".lab").forEach(gl=>{const t=gl.querySelector("text"),r=gl.querySelector("rect"),bb=t.getBBox(),side=+gl.dataset.side,w=bb.width+18,h=fs+10;const x=side>0?22:-22-w;r.setAttribute("x",x);r.setAttribute("y",-h/2);r.setAttribute("width",w);r.setAttribute("height",h);t.setAttribute("x",x+9);t.setAttribute("y",fs*0.36);});
+  M.world=svg.querySelector(".world");M.me=svg.querySelector(".me");M.car=svg.querySelector(".car");M.bub=svg.querySelector(".bub");M.pins=[...svg.querySelectorAll(".pin")];
+  M.legEls=[...svg.querySelectorAll("[data-l]")];M.doneEls=[...svg.querySelectorAll("[data-d]")];
+  M.lens=M.legEls.map(e=>e.getTotalLength());M.ls=[];let s=0;M.lens.forEach(l=>{M.ls.push(s);s+=l;});M.TOT=s;
+  if(!legF.length){legF=M.lens.map(l=>l/s);startF=M.ls.map(v=>v/s);}
+  const WW=sw*M.k,WH=sh*M.k;M.base={x:(W-WW)/2,y:(H-WH)/2};M.ok=true;M.cam=M.camFor(M.pos(F));M.render(F,true);};
+ M.pos=f=>{const v=Math.max(0,Math.min(f*M.TOT,M.TOT-0.01));let i=0;while(i<NL-1&&v>M.ls[i]+M.lens[i])i++;const pt=M.legEls[i].getPointAtLength(Math.max(0,v-M.ls[i]));return [pt.x,pt.y];};
+ M.camFor=([x,y])=>mode==="mini"?{x:M.W/2-x,y:M.H*0.58-y}:M.base;
+ M.render=(f,snap)=>{if(!M.ok)return;if(ME&&M.me){const [mx,my]=pj(ME);M.me.style.display="";M.me.setAttribute("transform",`translate(${mx.toFixed(1)} ${my.toFixed(1)})`);}const [x,y]=M.pos(f);const [x2]=M.pos(f+(FT>=f?0.004:-0.004));const dx=x2-x;if(Math.abs(dx)>0.2)M.facing=(FT>=f?dx:-dx)>=0?1:-1;
+  let dm=Math.abs(f-1);startF.forEach(v=>{dm=Math.min(dm,Math.abs(f-v));});const lift=(mode==="mini"?14:18)*Math.max(0,1-dm*M.TOT/30);
+  M.car.setAttribute("transform",`translate(${x.toFixed(1)} ${(y-3-lift).toFixed(1)}) scale(${M.facing} 1)`);
+  M.doneEls.forEach((e,i)=>{const d=Math.max(0,Math.min(M.lens[i],f*M.TOT-M.ls[i]));e.setAttribute("stroke-dasharray",`${d.toFixed(1)} ${M.lens[i]+1}`);});
+  M.pins.forEach((pn,i)=>pn.classList.toggle("done",i===0||f>=startF[i]-0.006));
+  const tc=M.camFor([x,y]);if(snap||reduce){M.cam=tc;}else{M.cam.x+=(tc.x-M.cam.x)*0.2;M.cam.y+=(tc.y-M.cam.y)*0.2;}
+  M.world.setAttribute("transform",`translate(${M.cam.x.toFixed(1)} ${M.cam.y.toFixed(1)})`);
+  if(M.bub){const t=bubbleText(f),tx=M.bub.querySelector("text");if(tx.textContent!==t)tx.textContent=t;const bx=x+M.cam.x,by=y+M.cam.y-34-lift,bw=tx.getBBox().width+22,bh=26;const cx=Math.max(bw/2+6,Math.min(M.W-bw/2-6,bx));
+   M.bub.querySelector("path").setAttribute("d",`M${cx-bw/2+12} ${by-bh}H${cx+bw/2-12}Q${cx+bw/2} ${by-bh} ${cx+bw/2} ${by-bh+12}V${by-12}Q${cx+bw/2} ${by} ${cx+bw/2-12} ${by}H${bx+6}L${bx} ${by+7}L${bx-6} ${by}H${cx-bw/2+12}Q${cx-bw/2} ${by} ${cx-bw/2} ${by-12}V${by-bh+12}Q${cx-bw/2} ${by-bh} ${cx-bw/2+12} ${by-bh}Z`);
+   tx.setAttribute("x",cx);tx.setAttribute("y",by-bh/2+5);M.bub.setAttribute("opacity",t?1:0);}};
+ return M;};
+const maps=[makeMap(document.getElementById("topSvg"),"top"),makeMap(document.getElementById("miniSvg"),"mini"),makeMap(document.getElementById("bigSvg"),"big")];
+/* scroll position -> car progress */
+const itemF=s=>s.end?1:startF[s.p];
+const computeTarget=()=>{if(!legF.length)return;const line=innerHeight*0.45;const A=[];
+ tl.querySelectorAll(".stop").forEach(li=>{const s=T[+li.dataset.i],r=li.getBoundingClientRect();if(s.drive!==undefined){A.push([r.top,startF[s.drive]]);A.push([r.bottom,startF[s.drive]+legF[s.drive]]);}else A.push([(r.top+r.bottom)/2,itemF(s)]);});
+ if(!A.length)return;if(line<=A[0][0]){FT=A[0][1];return;}
+ for(let i=0;i<A.length-1;i++){if(line>=A[i][0]&&line<=A[i+1][0]){const u=(line-A[i][0])/Math.max(1,A[i+1][0]-A[i][0]);FT=A[i][1]+(A[i+1][1]-A[i][1])*u;return;}}FT=A[A.length-1][1];};
+let running=false;
+const loop=()=>{F+=(FT-F)*(reduce?1:0.14);const mv=Math.abs(FT-F)>0.0015;maps.forEach(m=>{m.render(F);if(m.car)m.car.classList.toggle("moving",mv&&!reduce);});
+ if(Math.abs(FT-F)>0.0003)requestAnimationFrame(loop);else{F=FT;maps.forEach(m=>{m.render(F,true);m.car&&m.car.classList.remove("moving");});running=false;}};
+const kick=()=>{if(!running){running=true;requestAnimationFrame(loop);}};
+const mini=document.getElementById("mini"),topmap=document.getElementById("topmap");
+new IntersectionObserver(es=>{es.forEach(e=>mini.classList.toggle("show",!e.isIntersecting));},{threshold:0.05}).observe(topmap);
+const msheet=document.getElementById("msheet");
+const openBig=()=>{msheet.hidden=false;requestAnimationFrame(()=>{msheet.classList.add("open");maps[2].draw();});document.body.style.overflow="hidden";msheet.querySelector(".mclose").focus();};
+const closeBig=()=>{msheet.classList.remove("open");document.body.style.overflow="";setTimeout(()=>{msheet.hidden=true;},reduce?0:250);mini.focus();};
+mini.addEventListener("click",openBig);
+msheet.addEventListener("click",e=>{if(e.target===msheet||e.target.closest(".mclose"))closeBig();});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!msheet.hidden)closeBig();});
+let tick=false;addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;computeTarget();kick();});}},{passive:true});
+tl.addEventListener("click",e=>{const ib=e.target.closest("[data-info]");if(ib)openInfo(ib.dataset.info);});
+const ro=new ResizeObserver(()=>{maps.forEach(m=>{if(m.mode!=="big"||!msheet.hidden)m.draw();});computeTarget();kick();});
+maps.forEach(m=>ro.observe(m.svg));
+if(!reduce)setInterval(()=>{if(tl.getBoundingClientRect().top>innerHeight*0.7)setScene((curSc+1)%SC.length);},3800);
+
+/* comment bubble from the mini map */
+const mbub=document.getElementById("mbub");let lastSay=-1,sayTimer=0;
+const updateSay=()=>{if(!mini.classList.contains("show")){mbub.classList.remove("show");lastSay=-1;return;}
+ const line=innerHeight*0.45;let cur=null;for(const li of tl.querySelectorAll(".stop")){const r=li.getBoundingClientRect();if(r.top<=line&&r.bottom>=line){cur=li;break;}}
+ if(!cur)return;const i=+cur.dataset.i;if(i===lastSay)return;lastSay=i;const s=T[i];if(!s.say)return;
+ mbub.textContent=s.say;mbub.classList.add("show");clearTimeout(sayTimer);sayTimer=setTimeout(()=>mbub.classList.remove("show"),3200);};
+addEventListener("scroll",()=>requestAnimationFrame(updateSay),{passive:true});
+
+/* background scenes follow the item being read; scrolling adds speed */
+const scOf=s=>s.sc!==undefined?s.sc:s.drive!==undefined?P[L[s.drive].b].sc:P[s.p].sc;
+const sceneByScroll=()=>{const line=innerHeight*0.45;for(const li of tl.querySelectorAll(".stop")){const r=li.getBoundingClientRect();if(r.top<=line&&r.bottom>=line){setScene(scOf(T[+li.dataset.i]));return;}}};
+const speedEl=document.getElementById("speed");
+{let html="";const rr=rn(77);for(let i=0;i<16;i++)html+=`<i style="top:${(rr()*100).toFixed(1)}%;width:${(80+rr()*200).toFixed(0)}px;animation-delay:-${(rr()*0.55).toFixed(2)}s;animation-duration:${(0.35+rr()*0.35).toFixed(2)}s"></i>`;speedEl.innerHTML=html;}
+let lastY=scrollY,lastT=performance.now(),vel=0,velRun=false;
+const velLoop=()=>{const now=performance.now(),dt=Math.max(16,now-lastT),dy=Math.abs(scrollY-lastY);lastY=scrollY;lastT=now;
+ const target=Math.min(1,dy/dt*0.8);vel+=(target-vel)*(target>vel?0.12:0.05);
+ document.documentElement.style.setProperty("--v",vel.toFixed(3));speedEl.classList.toggle("go",vel>0.03);
+ if(vel>0.005)requestAnimationFrame(velLoop);else{vel=0;lastY=scrollY;document.documentElement.style.setProperty("--v","0");speedEl.classList.remove("go");velRun=false;}};
+if(!reduce)addEventListener("scroll",()=>{sceneByScroll();if(!velRun){velRun=true;lastT=performance.now()-16;requestAnimationFrame(velLoop);}},{passive:true});
+else addEventListener("scroll",sceneByScroll,{passive:true});
+
+/* on open: if we are near a stop, jump to it and show its details */
+const isDay=()=>{const d=new Date();return d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()===24;};
+const GEO={ferris:[34.6563,135.431],illumi:[34.6545,135.429],dinner:[34.6561,135.5633]};
+const distKm=(a,b)=>{const R=6371,t=Math.PI/180,dLa=(b[0]-a[0])*t,dLo=(b[1]-a[1])*t,x=Math.sin(dLa/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(x));};
+const detailHtml=k=>{const d=INFO[k];if(!d)return "";return `<div class="detail"><h4>${d.h?d.h[0]:"楽しみ方"}</h4><ul>${d.enjoy.map(x=>`<li>${x}</li>`).join("")}</ul><h4>${d.h?d.h[1]:"ポイント"}</h4><ul>${d.tips.map(x=>`<li>${x}</li>`).join("")}</ul><h4>基本情報</h4><dl>${d.info.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>${d.links.length?`<div class="slinks">${d.links.map(l=>`<a class="btn" href="${l.u}" target="_blank" rel="noopener">${l.t}<span aria-hidden="true">↗</span></a>`).join("")}</div>`:""}</div>`;};
+const showNear=i=>{const li=tl.querySelector(`.stop[data-i="${i}"]`);if(!li)return;const s=T[i],card=li.querySelector(".card");
+ if(!card.querySelector(".detail")){const btns=card.querySelector(".btns");btns.insertAdjacentHTML("beforebegin",detailHtml(s.info));}
+ const hd=card.querySelector(".head");if(hd&&!hd.querySelector(".here"))hd.insertAdjacentHTML("beforeend",'<span class="here">現在地の近く</span>');
+ setTimeout(()=>scrollTo({top:li.getBoundingClientRect().top+scrollY-16,behavior:reduce?"auto":"smooth"}),300);};
+let nearDone=false;
+if("geolocation" in navigator){navigator.geolocation.watchPosition(pos=>{const me=[pos.coords.latitude,pos.coords.longitude];ME=[me[1],me[0]];maps.forEach(m=>m.render(F,true));if(nearDone)return;nearDone=true;
+ const near=T.map((s,i)=>({s,i})).filter(o=>o.s.info&&GEO[o.s.info]).map(o=>({...o,km:distKm(me,GEO[o.s.info])})).filter(o=>o.km<=1.5);
+ if(!near.length)return;const best=Math.min(...near.map(o=>o.km));let group=near.filter(o=>Math.abs(o.km-best)<0.05);
+ const d=new Date(),now=d.getHours()*60+d.getMinutes();
+ let pick=group[0];if(isDay()){const past=group.filter(o=>o.s.m&&o.s.m[0]<=now);if(past.length)pick=past[past.length-1];}
+ showNear(pick.i);},()=>{},{enableHighAccuracy:false,timeout:10000,maximumAge:120000});}
+
+/* weather (Open-Meteo) */
+const DAYSTR="2026-12-24";
+const toMin=t=>{const [a,b]=t.split(":").map(Number);return a*60+b;};
+const WXLOC={start:[34.7902,135.5472],bay:[34.6563,135.431],east:[34.6561,135.5633]};
+const WXOF={ferris:"bay",illumi:"bay",dinner:"east",start:"start",end:"start"};
+const WXKEYS=Object.keys(WXLOC);
+let WX=null;
+const WCODE=c=>c===0?["☀","晴れ"]:c<=2?["⛅","晴れ時々くもり"]:c===3?["☁","くもり"]:c<=48?["🌫","霧"]:c<=67||(c>=80&&c<=82)?["☂","雨"]:c<=77||(c>=85&&c<=86)?["❄","雪"]:c>=95?["⚡","雷雨"]:["☁","くもり"];
+const RAIN_ADV={start:"雨の高速はスピード控えめに。",ferris:"駐車場から傘を。ゴンドラの中は濡れません。",illumi:"屋根のあるベンチの近くで見るのがおすすめ。",dinner:"帰りの運転はゆっくり。"};
+const idOf=(s,i)=>s.drive!==undefined?null:(i===0?"start":s.end?"end":s.info||null);
+async function loadWeather(){
+ try{
+  const lat=WXKEYS.map(k=>WXLOC[k][0]).join(","),lon=WXKEYS.map(k=>WXLOC[k][1]).join(",");
+  const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&start_date=${DAYSTR}&end_date=${DAYSTR}`;
+  const r=await fetch(u);if(!r.ok)throw 0;let d=await r.json();if(!Array.isArray(d))d=[d];
+  WX={};WXKEYS.forEach((k,i)=>WX[k]=d[i]);
+  const dl=WX.bay.daily,[ic,tx]=WCODE(dl.weather_code[0]);
+  document.getElementById("wxsum").innerHTML=`<span><b>${ic} ${tx}</b>（大阪港・24日）</span><span>最高${Math.round(dl.temperature_2m_max[0])}℃／最低${Math.round(dl.temperature_2m_min[0])}℃</span><span>降水確率 最大${dl.precipitation_probability_max[0]??"-"}%</span>`;
+  applyAll();
+ }catch(e){document.getElementById("wxsum").textContent="天気予報を読み込めませんでした（電波のよいところで開き直してください）";}
+}
+const wxAt=(id,min)=>{const loc=WXOF[id];if(!WX||!loc||!WX[loc])return null;const h=WX[loc].hourly,key=`${DAYSTR}T${String(Math.min(23,Math.floor(min/60))).padStart(2,"0")}:00`;const i=h.time.indexOf(key);if(i<0)return null;return {t:h.temperature_2m[i],p:h.precipitation_probability[i],c:h.weather_code[i]};};
+function applyAll(){
+ tl.querySelectorAll(".stop").forEach(li=>{
+  const i=+li.dataset.i,s=T[i];if(s.drive!==undefined)return;
+  const id=idOf(s,i),card=li.querySelector(".card"),head=card.querySelector(".head");
+  card.querySelectorAll(".wx,.rainadv").forEach(e=>e.remove());
+  const w=id&&wxAt(id,toMin(s.t));
+  if(w){const [ic,tx]=WCODE(w.c);head.insertAdjacentHTML("afterend",`<div class="wx"><b>${ic} ${Math.round(w.t)}℃</b><span>${tx}</span><span class="${w.p>=50?"rain":""}">降水${w.p??"-"}%</span></div>`);
+   if(w.p>=50&&RAIN_ADV[id]){const p=card.querySelector(":scope > p");(p||head).insertAdjacentHTML("afterend",`<div class="rainadv">☂ ${RAIN_ADV[id]}</div>`);}}
+ });
+}
+loadWeather();
+const mark=()=>{tl.querySelectorAll(".now").forEach(e=>e.classList.remove("now"));if(!isDay())return false;const d=new Date(),n=d.getHours()*60+d.getMinutes();const i=T.findIndex(s=>s.m&&n>=s.m[0]&&n<s.m[1]);if(i>=0){tl.querySelector(`[data-i="${i}"]`).classList.add("now");return T[i];}return false;};
+mark();setInterval(mark,60000);
+}
+</script>
+</body>
+</html>
