@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>12.24 クリスマスの海と観覧車</title>
+<title>12.24 クリスマスの海と夜景</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
@@ -155,7 +155,7 @@ footer p{background:rgba(255,255,255,.92);border-radius:14px;padding:12px 14px}
 <div class="bgfx" id="bgfx" aria-hidden="true"></div>
 <div class="speed" id="speed" aria-hidden="true"></div>
 <div class="page">
-<header class="head0"><p class="date">2026.12.24 木曜　クリスマスイブの夜ドライブ</p><br><h1>海辺の観覧車とイルミ</h1></header>
+<header class="head0"><p class="date">2026.12.24 木曜　クリスマスイブの夜ドライブ</p><br><h1>海辺のタワーと夜景</h1></header>
 <section class="topmap" id="topmap" aria-label="ルート地図">
 <div class="fig"><svg id="topSvg" role="img" aria-label="大阪のルート地図。予定をスクロールすると車が進みます"></svg></div>
 <div class="wxsum" id="wxsum">天気予報を読み込み中…</div>
@@ -165,8 +165,8 @@ footer p{background:rgba(255,255,255,.92);border-radius:14px;padding:12px 14px}
 <main>
 <ol class="tl" id="tl"></ol>
 <section class="notes">
-<div class="note"><h3>遅れたら</h3><ul><li>観覧車の乗車受付は<b>20:45まで</b>。着いたら先に観覧車へ</li><li>夕食のラストオーダーは<b>22:00</b>。海辺は<b>21:15まで</b>に出発</li><li>摂津を出るのが<b>19:45</b>を過ぎたら、近くの<b>さきしまコスモタワー展望台</b>に変更（22:00まで、最終入場21:30、大人1,500円）。夕食は近くのPISOLA 住之江店へ<br><a class="btn" style="margin-top:8px" href="https://www.google.com/maps/search/?api=1&query=%E3%81%95%E3%81%8D%E3%81%97%E3%81%BE%E3%82%B3%E3%82%B9%E3%83%A2%E3%82%BF%E3%83%AF%E3%83%BC%E5%B1%95%E6%9C%9B%E5%8F%B0&query_place_id=ChIJHar_rlPoAGARa7VE3n2F8WI" target="_blank" rel="noopener">コスモタワーをマップで</a></li></ul></div>
-<div class="note"><h3>持ち物・準備</h3><ul><li>手袋・マフラー（海沿いは風が冷たいです）</li><li>ETCカード（高速代）</li><li>スマホの充電器</li></ul></div>
+<div class="note"><h3>時間の目安</h3><ul><li>展望台は<b>21:10に出発</b>（最終入場 21:30）</li><li>夕食の注文は<b>22:00まで</b>。席に着いたら先に注文</li><li>遅れたときは、展望台を短くして夕食へ</li></ul></div>
+<div class="note"><h3>持ち物・準備</h3><ul><li>上着・マフラー（海沿いは風が冷たいです）</li><li>ETCカード（高速代）</li><li>スマホの充電器</li></ul></div>
 </section>
 </main>
 <footer><p>地図の道のりはイメージです。高速（近畿道・阪神高速）を使う前提の、渋滞なしの目安の時間です。営業時間・料金は下調べ時点の情報なので、当日に確認してください。</p></footer>
@@ -179,21 +179,16 @@ footer p{background:rgba(255,255,255,.92);border-radius:14px;padding:12px 14px}
 {
 const MP=(q,id)=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)+(id?"&query_place_id="+id:"");
 const INFO={
-ferris:{t:"天保山大観覧車",sub:"大阪港のそばにある、高さ112.5mの観覧車",
- enjoy:["1周約15分。二人だけのゴンドラで、大阪港と街の夜景をひとりじめ","海側には港の灯り、足元には海遊館のイルミネーション","照明の色は明日の天気予報になっています。何色か当ててみて"],
- tips:["乗車受付は20:45まで。着いたら最初に乗るのがおすすめ","床まで透明なゴンドラもあります（台数が少なく、待つことがあります）"],
- info:[["営業","平日 10:00〜21:00（乗車受付 20:45まで）"],["料金","1人 1,000円"],["電話","06-6576-6222"],["駐車場","天保山駐車場。平日200円／30分（特定日は250円）。入庫は23:00まで"]],
- links:[{t:"紹介記事（るるぶ&more.）",u:"https://rurubu.jp/andmore/spot/80027916"}]},
-illumi:{t:"海遊館イルミネーション2026",sub:"海遊館の前の広場。無料で見られます",
- enjoy:["壁を泳ぐ約16mのジンベエザメと、海の生きものたちの光のオブジェ","10分ごとに始まる、音楽と光の演出（1回約2分、3種類）","天保山マーケットプレースの入口にはクリスマスツリー。記念写真はここで"],
- tips:["21:00で終わるので、観覧車を降りたらそのまま向かう","観覧車から歩いてすぐ"],
- info:[["時間","17:00〜21:00"],["料金","無料"],["期間","2027年1月12日まで"]],
- links:[{t:"大阪の公式観光情報",u:"https://osaka-info.jp/event/kaiyukan-2026/"}]},
-dinner:{t:"PISOLA 岸田堂店",sub:"東大阪にあるイタリアンのお店",
- enjoy:["ピザやパスタを二人でシェア","ジュースやお茶の種類が多いドリンクバー"],
- tips:["クリスマスイブは混むので、席の予約がおすすめ","遅めの夕食なので、行きの車で軽く食べておくと安心"],
- info:[["営業","11:00〜23:00（ラストオーダー 22:00）"],["駐車場","31台。満車のときはお店の人に声をかける"],["住所","東大阪市岸田堂北町10-30"],["電話","06-6727-0388"]],
- links:[{t:"公式サイト（岸田堂店）",u:"https://pisola.jp/shop/kishidado"}]}
+tower:{t:"さきしまコスモタワー展望台",sub:"大阪湾のそば、地上252m・55階の展望台",
+ enjoy:["大阪の街と港、神戸のほうまで見える360度の夜景","55階に約3mのクリスマスツリーとイルミネーション、フォトコーナー（12月25日まで）","二人で座れるカップルシートを探して、ゆっくり夜景を"],
+ tips:["屋内なので暖かく、風も気になりません","車は地下の駐車場へ","窓に反射するので、写真はスマホをガラスに近づけて"],
+ info:[["営業","11:00〜22:00（最終入場 21:30）"],["料金","1人 1,500円"],["駐車場","地下1階・173台。30分300円、当日最大1,000円"],["電話","050-1726-0639"]],
+ links:[{t:"公式サイト",u:"https://sakishima-observatory.com/information/"}]},
+dinner:{t:"PISOLA 住之江店",sub:"窯焼きピザと生パスタのイタリアン（予約済み）",
+ enjoy:["窯焼きピザや生パスタを二人でシェア","ジュースやお茶の種類が多いドリンクバー","デザートでクリスマスのしめくくり"],
+ tips:["ラストオーダーは22:00。席に着いたら先に注文","展望台からは車で15〜20分ほど"],
+ info:[["営業","11:00〜23:00（ラストオーダー 22:00）"],["住所","大阪市住之江区北島2丁目7-38"],["駐車場","30台"],["電話","06-6657-4241"]],
+ links:[{t:"公式サイト（住之江店）",u:"https://pisola.jp/shop/suminoe"}]}
 };
 const sheet=document.getElementById("sheet"),sbody=document.getElementById("sbody");
 let lastFocus=null;
@@ -217,13 +212,13 @@ const nightCity=(r,base,col)=>{let c="",win="";for(let x=0;x<1000;){const w=26+r
 const SC=[
 /* 0 start: Christmas eve in town */
 ()=>{const r=rn(5);return `<defs>${lg("a0","#1a2547","#4b4470")}</defs><rect width="1000" height="600" fill="url(#a0)"/>${stars(r,40,260)}${nightCity(r,470,"#2a2f52")}<rect y="470" width="1000" height="130" fill="#e9eef6"/>${tree(180,500,230)}${tree(840,510,270)}${tree(520,490,150)}${snow(r,60)}`;},
-/* 1 ferris wheel by the bay */
-()=>{const r=rn(9);let w="";const cx=500,cy=250,R=205;for(let i=0;i<20;i++){const a=i/20*Math.PI*2,x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R;w+=`<path d="M${cx} ${cy}L${x.toFixed(1)} ${y.toFixed(1)}" stroke="#8fd3ff" stroke-width="2" opacity=".6"/>`;}for(let i=0;i<20;i++){const a=i/20*Math.PI*2,x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R;w+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12" fill="${["#ff6b5e","#ffd25e","#7ee0a8","#8fd3ff"][i%4]}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="22" fill="#fff" opacity=".1"/>`;}
+/* 1 tower by the bay */
+()=>{const r=rn(9);let win="";for(let y=0;y<26;y++)for(let x=0;x<7;x++)if(r()<.6)win+=`<rect x="${452+x*14}" y="${118+y*14}" width="8" height="7" fill="#ffd98a" opacity="${(.5+r()*.5).toFixed(2)}"/>`;
  let ref="";for(let i=0;i<34;i++)ref+=`<rect x="${(r()*1000).toFixed(0)}" y="${(492+r()*100).toFixed(0)}" width="${(20+r()*60).toFixed(0)}" height="3" rx="1.5" fill="${["#ffd27a","#8fd3ff","#ff8a7a"][i%3]}" opacity=".5"/>`;
- return `<defs>${lg("a1","#0d1633","#2b3f74")}</defs><rect width="1000" height="600" fill="url(#a1)"/>${stars(r,70,300)}${nightCity(r,480,"#18213f")}<path d="M500 250L410 482M500 250L590 482" stroke="#dfe9f7" stroke-width="12" stroke-linecap="round"/><circle cx="500" cy="250" r="205" fill="none" stroke="#dfe9f7" stroke-width="7"/><circle cx="500" cy="250" r="172" fill="none" stroke="#8fd3ff" stroke-width="3" opacity=".8"/>${w}<circle cx="500" cy="250" r="18" fill="#fff"/><rect y="480" width="1000" height="120" fill="#14264d"/>${ref}`;},
-/* 2 sea-themed illumination */
-()=>{const r=rn(17);let dots="";for(let i=0;i<150;i++)dots+=`<circle cx="${(r()*1000).toFixed(0)}" cy="${(r()*470).toFixed(0)}" r="${(1.5+r()*3).toFixed(1)}" fill="${["#8fd3ff","#5fb4ff","#fff","#a7f0ff"][i%4]}" opacity="${(.3+r()*.6).toFixed(2)}"/>`;let sp="";for(let i=0;i<26;i++)sp+=`<circle cx="${(330+r()*330).toFixed(0)}" cy="${(190+r()*50).toFixed(0)}" r="4" fill="#eaf8ff"/>`;
- return `<defs>${lg("a2","#071a3d","#12508a")}</defs><rect width="1000" height="600" fill="url(#a2)"/>${dots}<g transform="rotate(-8 500 220)"><path d="M250 225Q330 130 540 150Q690 165 770 215L850 150L835 225L860 300L765 240Q640 300 470 295Q310 290 250 225Z" fill="#3f8fd0" stroke="#bfe9ff" stroke-width="5"/><path d="M262 235Q340 285 480 290Q640 292 750 242Q600 262 470 258Q330 255 262 235Z" fill="#d6f1ff" opacity=".85"/><path d="M470 285L440 360L540 290Z" fill="#3f8fd0" stroke="#bfe9ff" stroke-width="4"/><path d="M560 155L610 95L630 170Z" fill="#3f8fd0" stroke="#bfe9ff" stroke-width="4"/><circle cx="305" cy="215" r="7" fill="#0b2244"/>${sp}</g><rect y="480" width="1000" height="120" fill="#0c2b55"/>${tree(140,520,250)}${tree(880,520,220)}`;},
+ return `<defs>${lg("a1","#0d1633","#2b3f74")}</defs><rect width="1000" height="600" fill="url(#a1)"/>${stars(r,80,320)}${nightCity(r,480,"#18213f")}<path d="M440 480V110H560V480Z" fill="#33446f"/><path d="M425 110L440 62H560L575 110Z" fill="#4a5f94"/><rect x="432" y="80" width="136" height="20" fill="#ffe7a8"/><rect x="380" y="60" width="240" height="60" fill="#ffe7a8" opacity=".1"/><path d="M500 62V20" stroke="#dfe9f7" stroke-width="5"/><circle cx="500" cy="18" r="6" fill="#ff6b5e"/>${win}<rect y="480" width="1000" height="120" fill="#14264d"/>${ref}`;},
+/* 2 observation deck with a tree */
+()=>{const r=rn(17);let far="";for(let i=0;i<260;i++)far+=`<circle cx="${(r()*1000).toFixed(0)}" cy="${(250+Math.pow(r(),1.4)*210).toFixed(0)}" r="${(1+r()*2.4).toFixed(1)}" fill="${["#ffd27a","#fff2c9","#ff9f6b","#8fd3ff"][i%4]}" opacity="${(.4+r()*.6).toFixed(2)}"/>`;let fr="";for(let i=0;i<6;i++)fr+=`<rect x="${i*200-6}" width="12" height="470" fill="#1b2036"/>`;
+ return `<defs>${lg("a2","#0b1330","#22325f")}</defs><rect width="1000" height="600" fill="url(#a2)"/>${stars(r,50,220)}<rect y="245" width="1000" height="225" fill="#101a38"/>${far}${fr}<rect width="1000" height="26" fill="#1b2036"/><rect y="460" width="1000" height="140" fill="#2a2638"/><ellipse cx="800" cy="540" rx="170" ry="26" fill="#ffd98a" opacity=".16"/>${tree(800,545,330)}<g transform="translate(330 470)"><rect x="-110" y="0" width="220" height="60" rx="16" fill="#8c3a3f"/><rect x="-120" y="40" width="240" height="40" rx="14" fill="#a5474c"/><circle cx="-34" cy="-22" r="24" fill="#2b2230"/><path d="M-68 44Q-66 2 -34 2Q-2 2 0 44Z" fill="#2f6b4a"/><circle cx="34" cy="-16" r="22" fill="#4a3026"/><path d="M4 44Q6 8 34 8Q62 8 66 44Z" fill="#e8d6c4"/></g>`;},
 /* 3 cosy dinner */
 ()=>{let bulbs="";for(let i=0;i<14;i++){const x=i*76+10,y=95+Math.sin(i*1.1)*18;bulbs+=`<circle cx="${x}" cy="${y.toFixed(0)}" r="9" fill="#ffd98a"/><circle cx="${x}" cy="${y.toFixed(0)}" r="26" fill="#ffd98a" opacity=".22"/>`;}
  let top="";[[430,350],[520,335],[585,372],[470,392],[545,400]].forEach(([x,y])=>top+=`<ellipse cx="${x}" cy="${y}" rx="24" ry="10" fill="#c8372f"/>`);[[490,365],[560,350],[420,378]].forEach(([x,y])=>top+=`<ellipse cx="${x}" cy="${y}" rx="12" ry="5" fill="#3d8a55"/>`);
@@ -238,29 +233,28 @@ setScene(0);
 const G="https://www.google.com/maps/",E=encodeURIComponent;
 const P=[
 {k:"S",n:"摂津市（千里丘）",ll:[135.5472,34.7902],q:"ファミリーマート 摂津千里丘二丁目店",id:"ChIJD71jcBTjAGARpScIyX-La8M",side:-1,ic:0,sc:0},
-{k:"1",n:"天保山",ll:[135.431,34.6563],q:"天保山大観覧車",id:"ChIJQ-VhVYvoAGARJsKgJKTie_4",side:-1,ic:1,sc:1},
-{k:"2",n:"PISOLA",ll:[135.5633,34.6561],q:"PISOLA 岸田堂店",id:"ChIJg_B4J_nfAGARx3NJWzcTC04",side:1,ic:2,sc:3}
+{k:"1",n:"コスモタワー",ll:[135.4147,34.6381],q:"さきしまコスモタワー展望台",id:"ChIJHar_rlPoAGARa7VE3n2F8WI",side:1,ic:1,sc:1},
+{k:"2",n:"PISOLA",ll:[135.4776,34.6032],q:"PISOLA 住之江店",id:"ChIJBZBKdADdAGAR8qiUZ-jzN7k",side:1,ic:2,sc:3}
 ];
 const L=[
-{a:0,b:1,t:"約45分",v:"近畿道 → 阪神高速（有料）→ 天保山",pts:[[135.5472,34.7902],[135.562,34.782],[135.577,34.76],[135.586,34.73],[135.589,34.70],[135.58,34.684],[135.55,34.682],[135.515,34.683],[135.488,34.678],[135.463,34.67],[135.444,34.664],[135.431,34.6563]]},
-{a:1,b:2,t:"約25分",v:"阪神高速（有料）→ 東大阪",pts:[[135.431,34.6563],[135.45,34.655],[135.475,34.66],[135.5,34.667],[135.525,34.671],[135.548,34.668],[135.5633,34.6561]]},
-{a:2,b:0,t:"約30分",v:"近畿道（有料）で摂津市へ",home:1,pts:[[135.5633,34.6561],[135.588,34.664],[135.602,34.688],[135.602,34.72],[135.592,34.755],[135.572,34.779],[135.5472,34.7902]]}
+{a:0,b:1,t:"約50分",v:"近畿道 → 阪神高速（有料）→ 南港",pts:[[135.5472,34.7902],[135.562,34.782],[135.577,34.76],[135.586,34.73],[135.587,34.70],[135.578,34.684],[135.55,34.682],[135.515,34.683],[135.488,34.678],[135.463,34.67],[135.444,34.662],[135.434,34.651],[135.4147,34.6381]]},
+{a:1,b:2,t:"約20分",v:"南港から住之江へ",pts:[[135.4147,34.6381],[135.423,34.626],[135.442,34.618],[135.462,34.612],[135.4776,34.6032]]},
+{a:2,b:0,t:"約45分",v:"阪神高速 → 近畿道（有料）で摂津市へ",home:1,pts:[[135.4776,34.6032],[135.488,34.625],[135.497,34.65],[135.52,34.668],[135.56,34.67],[135.596,34.68],[135.602,34.72],[135.592,34.755],[135.572,34.779],[135.5472,34.7902]]}
 ];
 const RIV=[
-{w:.0075,pts:[[135.4,34.689],[135.44,34.694],[135.475,34.703],[135.51,34.716],[135.545,34.735],[135.575,34.752],[135.605,34.785],[135.635,34.812],[135.66,34.84]]},
-{w:.003,pts:[[135.442,34.652],[135.468,34.66],[135.478,34.678],[135.5,34.693],[135.52,34.69],[135.522,34.71]]}
+{w:.0075,pts:[[135.4,34.689],[135.44,34.694],[135.475,34.703],[135.51,34.716],[135.545,34.735],[135.575,34.752],[135.605,34.785],[135.635,34.812],[135.66,34.84]]}
 ];
 const SEA=[[135.0,34.73],[135.36,34.715],[135.395,34.695],[135.412,34.675],[135.424,34.662],[135.426,34.652],[135.436,34.645],[135.447,34.632],[135.45,34.615],[135.44,34.59],[135.42,34.5],[135.0,34.5]];
-const AREA=[["大阪市",[135.5,34.645]],["東大阪市",[135.6,34.632]],["淀川",[135.482,34.722]],["大阪湾",[135.385,34.632]]];
+const ISL=[[135.396,34.643],[135.418,34.647],[135.434,34.638],[135.44,34.624],[135.432,34.61],[135.405,34.612],[135.392,34.626]];
+const AREA=[["大阪市",[135.53,34.647]],["南港",[135.412,34.62]],["淀川",[135.482,34.722]],["大阪湾",[135.385,34.665]]];
 const T=[
-{t:"19:30",p:0,name:"ファミマ千里丘で合流",say:"メリークリスマス！しゅっぱーつ",tag:"スタート",d:"19:35には出発。飲み物と軽くつまめるものは車の中で。"},
-{t:"19:35",drive:0,say:"海まで夜のドライブ",m:[1175,1220]},
-{t:"20:20",p:1,name:"天保山大観覧車",say:"15分の空の旅。夜景がきれい！",tag:"夜景",info:"ferris",d:"駐車場からまっすぐ観覧車へ。大阪港と街の夜景を二人で。",li:["1周約15分、1人1,000円","乗車受付は20:45まで"],m:[1220,1250]},
-{t:"20:50",p:1,name:"海遊館イルミネーション",say:"ジンベエザメが光ってる！",tag:"イルミ",info:"illumi",sc:2,d:"海遊館の前の広場。クリスマスツリーで記念写真も。",li:["10分ごとに音楽と光の演出","無料・21:00まで"],q:"海遊館",id:"ChIJzakNjPToAGARzCwIriDFg28",m:[1250,1275]},
-{t:"21:15",drive:1,say:"おなかすいたね。ごはんへ！",m:[1275,1300]},
-{t:"21:40",p:2,name:"PISOLA 岸田堂店",say:"クリスマスディナー！かんぱーい",tag:"ごはん",info:"dinner",d:"東大阪のイタリアンでクリスマスディナー。",li:["ピザやパスタをシェア","ラストオーダー22:00、閉店23:00"],m:[1300,1355]},
-{t:"22:35",drive:2,say:"ゆっくり帰ろう",sc:4,m:[1355,1385]},
-{t:"23:05",p:0,name:"摂津市に到着",say:"とうちゃく！楽しかったね",tag:"ゴール",d:"おつかれさまでした。よいクリスマスを。",end:1,sc:4,m:[1385,1440]}
+{t:"19:35",p:0,name:"ファミマ千里丘で合流",say:"メリークリスマス！しゅっぱーつ",tag:"スタート",d:"飲み物を買ったら、19:40に出発。"},
+{t:"19:40",drive:0,say:"海まで夜のドライブ",m:[1180,1230]},
+{t:"20:30",p:1,name:"さきしまコスモタワー展望台",say:"地上252m！夜景がきれい",tag:"夜景",info:"tower",sc:2,d:"55階の展望台で、クリスマスツリーと360度の夜景。",li:["1人1,500円、最終入場21:30","屋内なので暖かい","二人用のカップルシートも"],m:[1230,1270]},
+{t:"21:10",drive:1,say:"おなかすいたね。ごはんへ！",m:[1270,1290]},
+{t:"21:30",p:2,name:"PISOLA 住之江店",say:"クリスマスディナー！かんぱーい",tag:"ごはん",info:"dinner",d:"窯焼きピザと生パスタのイタリアン。予約済みです。",li:["注文は22:00まで","ピザやパスタをシェア"],m:[1290,1345]},
+{t:"22:25",drive:2,say:"ゆっくり帰ろう",sc:4,m:[1345,1390]},
+{t:"23:10",p:0,name:"摂津市に到着",say:"とうちゃく！楽しかったね",tag:"ゴール",d:"おつかれさまでした。よいクリスマスを。",end:1,sc:4,m:[1390,1440]}
 ];
 const ic={info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',pin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',nav:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 3 3 10.5l7 2.5 2.5 7z"/></svg>'};
 const place=(q,id,pre)=>`${pre}=${E(q)}`+(id?`&${pre}_place_id=${id}`:"");
@@ -282,11 +276,11 @@ tl.innerHTML=T.map((s,i)=>{
 const allUrl=G+"dir/?api=1&travelmode=driving&"+place(P[0].q,P[0].id,"origin")+"&"+place(P[0].q,P[0].id,"destination")+"&waypoints="+E([1,2].map(i=>P[i].q).join("|"))+"&waypoint_place_ids="+E([1,2].map(i=>P[i].id).join("|"));
 document.querySelectorAll(".allr").forEach(a=>a.href=allUrl);
 /* map drawing shared by the top map, the mini map and the full-screen map */
-const cos=Math.cos(34.72*Math.PI/180),X0=135.36,X1=135.63,Y0=34.605,Y1=34.815;
+const cos=Math.cos(34.72*Math.PI/180),X0=135.36,X1=135.63,Y0=34.585,Y1=34.815;
 const smooth=pts=>{let d=`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];d+=`C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;}return d;};
 const ICON=[
  '<path d="M-8 1L0 -7L8 1V8H-8Z" fill="#a4532c"/><rect x="-2.5" y="2" width="5" height="6" fill="#fff6e8"/>',
- '<path d="M0 0L-5 10M0 0L5 10" stroke="#5b6b8a" stroke-width="2"/><circle r="8" fill="none" stroke="#2f7dd8" stroke-width="1.8"/><path d="M-8 0H8M0 -8V8M-5.6 -5.6L5.6 5.6M5.6 -5.6L-5.6 5.6" stroke="#2f7dd8" stroke-width="1"/><circle cy="-8" r="2" fill="#e2492a"/><circle cx="8" r="2" fill="#e3a12a"/><circle cx="-8" r="2" fill="#3d8a55"/><circle cy="8" r="2" fill="#e3a12a"/>',
+ '<rect x="-4.5" y="-6" width="9" height="15" fill="#4a5f94"/><path d="M-6.5 -5L-5 -9H5L6.5 -5Z" fill="#33446f"/><path d="M0 -9V-12" stroke="#33446f" stroke-width="1.6"/><path d="M-2.5 -2h5M-2.5 1.5h5M-2.5 5h5" stroke="#ffd98a" stroke-width="1.8"/>',
  '<path d="M0 9L-9 -6Q0 -11 9 -6Z" fill="#f2c25a" stroke="#c98a3a" stroke-width="2"/><circle cx="-3" cy="-4" r="2" fill="#c8372f"/><circle cx="3" cy="-3" r="2" fill="#c8372f"/><circle cy="2" r="1.8" fill="#3d8a55"/>'
 ];
 const CAR='<g class="carin"><ellipse cx="0" cy="1" rx="15" ry="3" fill="#000" opacity=".15"/><path d="M-15 -4Q-15 -10 -9 -10L-6 -10Q-3 -17 4 -17Q10 -17 12 -10Q16 -9 16 -4V-1H-15Z" fill="#e2492a"/><path d="M-4 -10Q-2 -15 3 -15Q8 -15 9.5 -10Z" fill="#fff4e0"/><path d="M3 -15V-10" stroke="#e2492a" stroke-width="1.6"/><circle cx="13.5" cy="-6" r="1.6" fill="#ffe08a"/><circle cx="-8" cy="-1" r="4" fill="#3b2a24"/><circle cx="8" cy="-1" r="4" fill="#3b2a24"/><circle cx="-8" cy="-1" r="1.5" fill="#d8c8b8"/><circle cx="8" cy="-1" r="1.5" fill="#d8c8b8"/><path d="M-12 -7h3" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".7"/></g>';
@@ -300,7 +294,7 @@ const makeMap=(svg,mode)=>{
   const pad=mode==="mini"?0:26,sw=(X1-X0)*cos,sh=Y1-Y0,kFit=Math.min((W-2*pad)/sw,(H-2*pad)/sh);
   M.k=mode==="mini"?W/0.1:kFit;const fs=mode==="mini"?0:(W<420?13:14);
   let hills="";[[135.42,34.79,1],[135.455,34.805,.9],[135.49,34.79,.8],[135.615,34.655,1],[135.622,34.69,1],[135.62,34.725,.9],[135.4,34.76,.7]].forEach(h=>{const [x,y]=pj(h),s=Math.max(8,13*h[2]*Math.sqrt(M.k/1100));hills+=`<path d="M${x-s} ${y}Q${x} ${y-s*1.5} ${x+s} ${y}Z" fill="var(--hill)"/>`;});
-  const sea=`<path d="${SEA.map((q,i)=>(i?"L":"M")+pj(q).map(v=>v.toFixed(1)).join(" ")).join("")}Z" fill="var(--lake1)" stroke="var(--lake1)" stroke-width="8" stroke-linejoin="round"/>`;const rivers=sea+RIV.map(r=>`<path d="${smooth(r.pts.map(pj))}" fill="none" stroke="var(--lake1)" stroke-width="${Math.max(3,r.w*M.k).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
+  const sea=`<path d="${SEA.map((q,i)=>(i?"L":"M")+pj(q).map(v=>v.toFixed(1)).join(" ")).join("")}Z" fill="var(--lake1)" stroke="var(--lake1)" stroke-width="8" stroke-linejoin="round"/>`;const isl=`<path d="${ISL.map((q,i)=>(i?"L":"M")+pj(q).map(v=>v.toFixed(1)).join(" ")).join("")}Z" fill="var(--land)" stroke="var(--land)" stroke-width="6" stroke-linejoin="round"/>`;const rivers=sea+isl+RIV.map(r=>`<path d="${smooth(r.pts.map(pj))}" fill="none" stroke="var(--lake1)" stroke-width="${Math.max(3,r.w*M.k).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
   const areas=fs?AREA.map(([t,ll],i)=>{const [x,y]=pj(ll);return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="${i>=2?fs:fs+1}" font-weight="900" fill="${i>=2?"#4a7fa6":"var(--sub)"}" opacity="${i>=2?1:.6}" style="letter-spacing:.2em">${t}</text>`;}).join(""):"";
   const legs=L.map((l,i)=>`<path d="${smooth(l.pts.map(pj))}" fill="none" stroke="${l.home?"var(--sub)":"#d9b99a"}" stroke-width="${l.home?3:6}" stroke-linecap="round" stroke-linejoin="round" ${l.home?'stroke-dasharray="1 8"':""} data-l="${i}"/>`).join("");
   const done=L.map((l,i)=>`<path d="${smooth(l.pts.map(pj))}" fill="none" stroke="var(--red)" stroke-width="${l.home?3.5:6}" stroke-linecap="round" stroke-linejoin="round" data-d="${i}"/>`).join("");
@@ -373,7 +367,7 @@ else addEventListener("scroll",sceneByScroll,{passive:true});
 
 /* on open: if we are near a stop, jump to it and show its details */
 const isDay=()=>{const d=new Date();return d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()===24;};
-const GEO={ferris:[34.6563,135.431],illumi:[34.6545,135.429],dinner:[34.6561,135.5633]};
+const GEO={tower:[34.6381,135.4147],dinner:[34.6032,135.4776]};
 const distKm=(a,b)=>{const R=6371,t=Math.PI/180,dLa=(b[0]-a[0])*t,dLo=(b[1]-a[1])*t,x=Math.sin(dLa/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(x));};
 const detailHtml=k=>{const d=INFO[k];if(!d)return "";return `<div class="detail"><h4>${d.h?d.h[0]:"楽しみ方"}</h4><ul>${d.enjoy.map(x=>`<li>${x}</li>`).join("")}</ul><h4>${d.h?d.h[1]:"ポイント"}</h4><ul>${d.tips.map(x=>`<li>${x}</li>`).join("")}</ul><h4>基本情報</h4><dl>${d.info.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>${d.links.length?`<div class="slinks">${d.links.map(l=>`<a class="btn" href="${l.u}" target="_blank" rel="noopener">${l.t}<span aria-hidden="true">↗</span></a>`).join("")}</div>`:""}</div>`;};
 const showNear=i=>{const li=tl.querySelector(`.stop[data-i="${i}"]`);if(!li)return;const s=T[i],card=li.querySelector(".card");
@@ -391,12 +385,12 @@ if("geolocation" in navigator){navigator.geolocation.watchPosition(pos=>{const m
 /* weather (Open-Meteo) */
 const DAYSTR="2026-12-24";
 const toMin=t=>{const [a,b]=t.split(":").map(Number);return a*60+b;};
-const WXLOC={start:[34.7902,135.5472],bay:[34.6563,135.431],east:[34.6561,135.5633]};
-const WXOF={ferris:"bay",illumi:"bay",dinner:"east",start:"start",end:"start"};
+const WXLOC={start:[34.7902,135.5472],bay:[34.6381,135.4147],east:[34.6032,135.4776]};
+const WXOF={tower:"bay",dinner:"east",start:"start",end:"start"};
 const WXKEYS=Object.keys(WXLOC);
 let WX=null;
 const WCODE=c=>c===0?["☀","晴れ"]:c<=2?["⛅","晴れ時々くもり"]:c===3?["☁","くもり"]:c<=48?["🌫","霧"]:c<=67||(c>=80&&c<=82)?["☂","雨"]:c<=77||(c>=85&&c<=86)?["❄","雪"]:c>=95?["⚡","雷雨"]:["☁","くもり"];
-const RAIN_ADV={start:"雨の高速はスピード控えめに。",ferris:"駐車場から傘を。ゴンドラの中は濡れません。",illumi:"屋根のあるベンチの近くで見るのがおすすめ。",dinner:"帰りの運転はゆっくり。"};
+const RAIN_ADV={start:"雨の高速はスピード控えめに。",tower:"地下駐車場から屋内に入れます。",dinner:"帰りの運転はゆっくり。"};
 const idOf=(s,i)=>s.drive!==undefined?null:(i===0?"start":s.end?"end":s.info||null);
 async function loadWeather(){
  try{
